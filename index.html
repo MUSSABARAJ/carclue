@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarClue</title>
+<meta name="claude:search" content="CarClue is a daily car guessing game in the style of Wordle. Players guess a hidden car in six tries; each guess reveals coloured tiles comparing brand, country, body type, class and launch year, with arrows for the year. Dark asphalt look with a licence-plate logo, a covered mystery car, streak stats and a shareable emoji result grid. Category chips such as Supercars, JDM, American, European, SUVs, Classics and Electric each have their own daily car, plus an unlimited practice mode. Available in 14 languages including English, Arabic, Spanish, French, German, Japanese, Chinese and Hindi with a language picker.">
+<meta name="description" content="CarClue is a free daily car guessing game in 14 languages. Guess the hidden car in 6 tries using brand, country, body, class and year clues. New car every day, with Supercars, JDM, Classics and Electric categories.">
+<meta property="og:title" content="CarClue – the daily car guessing game">
+<meta property="og:description" content="Guess the hidden car in 6 tries. New car every day. Can you beat my score?">
+<meta property="og:image" content="https://playcarclue.to/og-image.png">
+<meta property="og:url" content="https://playcarclue.to/">
+<link rel="canonical" href="https://playcarclue.to/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='14' width='58' height='36' rx='7' fill='%23f4f1e6' stroke='%2315171c' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Impact,Arial' font-weight='900' font-size='26' fill='%2315171c'%3EC%3C/text%3E%3C/svg%3E">
+<!-- ADSENSE: after Google approves your site, paste the AdSense <script> code it gives you on the line below -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game, punchy and night-time
+   IDEA a car meet at night: asphalt, road paint, licence plates, a car under a cover
+   PICTURE the covered mystery car above the guess board, revealed on win
+   COLOUR asphalt #15171c, road yellow #ffc93c, go green #3ddc84, plate white, slate tiles
+   TYPE Anton display + Inter text
+   LAYOUT one centred column ~640px: plate title, car, input, board; same on phone */
+:root{color-scheme:dark;--bg:#15171c;--ink:#f2f3f5;--mute:#9aa1ac;--tile:#2c3038;--line:#30343c;--yel:#ffc93c;--grn:#3ddc84;--panel:#1d2026}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(900px 420px at 50% -80px,#2b2f4a,transparent),radial-gradient(700px 300px at 50% 110%,#3a2418,transparent),var(--bg);min-height:100%}
+button{font:inherit}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:linear-gradient(#ffd76a,#f5b82a);color:#15171c;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #a87400,0 10px 24px -8px #ffc93c88;transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a87400}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:680px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plate{display:inline-flex;align-items:center;gap:10px;background:#f4f1e6;color:#15171c;border:3px solid #15171c;outline:2px solid #f4f1e6;border-radius:8px;padding:2px 14px 0;font:36px/1.1 Anton,Impact,sans-serif;letter-spacing:.06em}
+.plate small{font:800 10px/1.1 Inter,sans-serif;letter-spacing:0;writing-mode:vertical-rl;transform:rotate(180deg);color:#2f6fd6}
+.tbtns{display:flex;gap:8px;align-items:center}
+.lsel{height:44px;max-width:120px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;padding:0 8px}
+.lsel:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:400px){.plate{font-size:30px;padding:2px 10px 0}.lsel{max-width:96px}}
+[dir=rtl] .opt{text-align:right}
+.ic{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
+.modes{max-width:680px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px}
+.mode{flex:1;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font-weight:600;cursor:pointer}
+.mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="top">
+  <div class="plate" aria-label="CarClue"><small>DAILY</small>CARCLUE</div>
+  <div class="tbtns"><select id="lang" class="lsel" aria-label="Language"></select><button class="ic" id="helpB" aria-label="How to play">?</button><button class="ic" id="statB" aria-label="Statistics">▤</button></div>
+</header>
+<style>
+.cats{max-width:680px;margin:10px auto 0;padding:0 16px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;scroll-snap-align:start;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.cat[aria-pressed=true]{background:linear-gradient(#ffd76a,#f5b82a);color:#15171c;border-color:transparent}
+.cat:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style>
+<div class="modes"><button class="mode" id="mDaily" aria-pressed="true"><span data-i="d">Daily</span> #<span id="dno">1</span></button><button class="mode" id="mFree" aria-pressed="false"><span data-i="p">Practice</span> ∞</button></div>
+<div class="cats" id="cats" aria-label="Car categories"></div>
+
+<style>
+.stage{max-width:680px;margin:0 auto;padding:6px 16px 0}
+.car{position:relative;height:clamp(190px,40vw,260px);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -20px rgb(0 0 0 / .8),inset 0 0 0 1px #ffffff14}
+.car svg{position:absolute;inset:0;width:100%;height:100%}
+.reveal{position:absolute;inset:14px 0 auto;text-shadow:0 2px 0 #15171c,0 0 18px rgb(0 0 0 / .6);text-align:center;font:clamp(26px,6vw,40px)/1.05 Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--yel);opacity:0;transform:translateY(8px);transition:.4s}
+.won .reveal{opacity:1;transform:none}
+.cover{transition:transform .8s cubic-bezier(.6,0,.3,1),opacity .8s}
+.won .cover{transform:translate(-60px,-160px) rotate(-18deg);opacity:0}
+.cover{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-2px)}}
+.won .cover{animation:none}
+.left{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 10px}
+.left b{color:var(--ink)}
+</style>
+<section class="stage">
+  <div class="car" id="car">
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset=".55" stop-color="#3b3a63"/><stop offset=".85" stop-color="#e2725b"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d35"/><stop offset="1" stop-color="#121418"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5468"/><stop offset=".5" stop-color="#2a3140"/><stop offset="1" stop-color="#161a22"/></linearGradient>
+        <linearGradient id="tarp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#d99a12"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c4"/><stop offset=".6" stop-color="#ffb347"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="600" height="240" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="60" cy="24" r="1.2"/><circle cx="140" cy="44" r="1"/><circle cx="230" cy="18" r="1.4"/><circle cx="380" cy="30" r="1"/><circle cx="470" cy="14" r="1.3"/><circle cx="555" cy="40" r="1"/><circle cx="320" cy="52" r="1"/></g>
+      <circle cx="430" cy="150" r="70" fill="url(#sun)"/>
+      <g fill="#241f3d" id="sky1"><rect x="0" y="108" width="40" height="70"/><rect x="44" y="90" width="30" height="88"/><rect x="78" y="118" width="46" height="60"/><rect x="128" y="76" width="24" height="102"/><rect x="156" y="104" width="40" height="74"/><rect x="200" y="96" width="28" height="82"/><rect x="232" y="122" width="52" height="56"/><rect x="288" y="84" width="22" height="94"/><rect x="314" y="110" width="44" height="68"/><rect x="362" y="70" width="26" height="108"/><rect x="392" y="116" width="40" height="62"/><rect x="436" y="98" width="34" height="80"/><rect x="474" y="124" width="48" height="54"/><rect x="526" y="88" width="30" height="90"/><rect x="560" y="112" width="40" height="66"/></g>
+      <g fill="#ffd76a" opacity=".55"><rect x="50" y="100" width="4" height="4"/><rect x="62" y="114" width="4" height="4"/><rect x="134" y="90" width="4" height="4"/><rect x="140" y="110" width="4" height="4"/><rect x="206" y="108" width="4" height="4"/><rect x="294" y="96" width="4" height="4"/><rect x="368" y="84" width="4" height="4"/><rect x="376" y="104" width="4" height="4"/><rect x="442" y="110" width="4" height="4"/><rect x="532" y="100" width="4" height="4"/><rect x="540" y="122" width="4" height="4"/></g>
+      <rect y="176" width="600" height="64" fill="url(#road)"/>
+      <rect y="174" width="600" height="3" fill="#ffb347" opacity=".35"/>
+      <g fill="#ffc93c"><rect x="20" y="222" width="80" height="5" rx="2"/><rect x="180" y="222" width="80" height="5" rx="2"/><rect x="340" y="222" width="80" height="5" rx="2"/><rect x="500" y="222" width="80" height="5" rx="2"/></g>
+      <g transform="translate(0,26)">
+      <ellipse cx="300" cy="166" rx="240" ry="12" fill="#000" opacity=".55"/>
+<g>
+        <path d="M95 150 C95 120 120 112 160 108 L215 74 C235 62 255 58 300 58 C350 58 372 64 400 84 L445 110 C490 114 515 124 515 150 L515 160 L95 160 Z" fill="url(#body)"/>
+        <path d="M228 80 C244 70 262 68 300 68 L300 106 L190 106 Z" fill="#8fb3d9" opacity=".55"/>
+        <path d="M312 68 C350 68 368 74 388 90 L402 106 L312 106 Z" fill="#8fb3d9" opacity=".45"/>
+        <path d="M110 128 L500 128" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+        <ellipse cx="505" cy="134" rx="12" ry="6" fill="#ffe9a8"/><circle cx="560" cy="134" r="60" fill="url(#glow)"/>
+        <rect x="96" y="130" width="12" height="8" rx="2" fill="#e8434a"/>
+        <g id="wheel"><circle r="28" fill="#0d0f13"/><circle r="15" fill="#6b7280"/><circle r="5" fill="#0d0f13"/></g>
+        <use href="#wheel" x="190" y="160"/><use href="#wheel" x="425" y="160"/>
+      </g>
+      <g class="cover">
+        <path d="M82 166 C84 118 110 106 152 100 C180 76 210 46 300 44 C390 46 420 70 450 100 C500 104 528 120 530 166 C470 172 420 160 380 168 C330 176 270 160 220 170 C170 178 130 160 82 166 Z" fill="url(#tarp)"/>
+        <path d="M150 104 C200 120 240 112 300 116 M330 60 C320 100 340 130 330 166 M240 56 C232 90 250 130 236 168" stroke="#7a5200" stroke-opacity=".35" stroke-width="3" fill="none"/>
+        <text x="300" y="132" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="56" fill="#15171c">?</text>
+      </g>
+      </g>
+    </svg>
+    <div class="reveal" id="reveal"></div>
+  </div>
+  <p class="left" id="left"><b>6</b> guesses left</p>
+</section>
+
+<style>
+.guess{max-width:680px;margin:0 auto;padding:0 16px;position:relative}
+.inrow{display:flex;gap:8px}
+#q{flex:1;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px}
+#q::placeholder{color:var(--mute)}
+.opts{position:absolute;left:16px;right:16px;top:56px;z-index:4;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgb(0 0 0 / .5)}
+.opts:empty{display:none}
+.opt{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:0 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt:hover,.opt.on{background:#2a2e36}
+.opt span{color:var(--mute);font-size:13px;align-self:center}
+.done-msg{text-align:center;padding:6px 0}
+</style>
+<section class="guess" id="guessBox">
+  <div class="inrow"><input id="q" type="text" autocomplete="off" placeholder="Type a car, e.g. Toyota Supra" aria-label="Guess a car"><button class="btn" id="go" data-i="g">Guess</button></div>
+  <div class="opts" id="opts" role="listbox"></div>
+</section>
+
+<style>
+.board{max-width:680px;margin:14px auto 0;padding:0 16px}
+.heads,.row .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.heads{font-size:12px;color:var(--mute);text-align:center;margin-bottom:6px}
+.row{margin-bottom:10px}
+.row .nm{font-weight:800;font-size:14px;margin:0 0 4px 2px}
+.t{hyphens:none;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:54px;padding:4px;border-radius:8px;background:var(--tile);font-weight:600;font-size:13px;line-height:1.15;text-align:center;overflow-wrap:normal;animation:flip .45s both}
+.t{box-shadow:inset 0 1px 0 #ffffff1f,inset 0 -3px 0 #00000040}.t.g{background:linear-gradient(#4be895,#2cc472);color:#0c2416}.t.y{background:linear-gradient(#ffd560,#f5b82a);color:#2b2000}
+.t i{font-style:normal;font-size:15px}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.empty{border:2px dashed var(--line);border-radius:10px;min-height:54px;margin-bottom:10px;background:repeating-linear-gradient(90deg,transparent 0 18px,#ffffff05 18px 36px)}
+.after{max-width:680px;margin:6px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.after:empty{display:none}
+.note{text-align:center;color:var(--mute);font-size:14px;width:100%;margin:2px 0}
+.note b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:420px){.t{font-size:12px;min-height:50px}.heads{font-size:11px}}
+</style>
+<section class="board" aria-live="polite">
+  <div class="heads" id="heads"><div>Brand</div><div>Country</div><div>Body</div><div>Class</div><div>Year</div></div>
+  <div id="rows"></div>
+</section>
+<div class="after" id="after"></div>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:10;background:rgb(0 0 0 / .6);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.open{display:flex}
+.card{width:min(460px,100%);max-height:90%;overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.card h2{font:28px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;margin:0 0 10px}
+.card p,.card li{color:#cfd3da;font-size:15px}
+.card ul{padding-left:18px;margin:8px 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin:10px 0 16px}
+.nums b{display:block;font:30px/1.1 Anton,Impact,sans-serif}
+.nums span{font-size:12px;color:var(--mute)}
+.dist div{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.dist i{font-style:normal;display:block;min-width:24px;background:var(--tile);border-radius:4px;padding:2px 6px;text-align:right;font-weight:800}
+.dist i.on{background:var(--grn);color:#0c2416}
+.close{float:right;margin:-6px -6px 0 0}
+footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+</style>
+<div class="dlg" id="help" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="card">
+  <button class="ic close" data-x aria-label="Close">✕</button>
+  <h2 id="hT" data-i="ht">How to play</h2>
+  <p data-i="h1">Guess the hidden car in 6 tries. A new car drops every day at midnight.</p>
+  <ul>
+    <li><span class="sw" style="background:var(--grn)"></span><span data-i="hg">Green: exact match.</span></li>
+    <li><span class="sw" style="background:var(--yel)"></span><span data-i="hy">Yellow: close.</span></li>
+    <li data-i="ha">↑ ↓ on the year.</li>
+  </ul>
+  <p data-i="h2">Pick a category.</p>
+  <button class="btn" data-x style="width:100%;margin-top:6px" data-i="go">Let's drive</button>
+</div></div>
+<div class="dlg" id="stats" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="card">
+  <button class="ic close" data-x aria-label="Close">✕</button>
+  <h2 id="sT" data-i="st">Your garage</h2>
+  <div class="nums" id="nums"></div>
+  <div class="dist" id="dist"></div>
+</div></div>
+
+<div id="ad-slot" style="max-width:680px;margin:18px auto 0;padding:0 16px"><!-- ADSENSE: optional display ad unit goes here --></div>
+<footer><nav style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px"><a href="about.html" style="color:var(--ink)">About</a><a href="privacy.html" style="color:var(--ink)">Privacy</a><a href="contact.html" style="color:var(--ink)">Contact</a></nav><b style="color:var(--ink)">Intellectual Property Rights – Mussab Jawad Alaraj</b><br>© 2026 Mussab Jawad Alaraj. All rights reserved. The CarClue name, design, artwork, code and puzzle content are the property of Mussab Jawad Alaraj and may not be copied, reproduced or redistributed without written permission.<br>CarClue is an independent game, not affiliated with any car maker. Brand and model names belong to their owners.</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// [model, brand, country, body, class, first launch year]
+const RAW=[
+["Corolla","Toyota","Japan","Sedan","Standard",1966],["Camry","Toyota","Japan","Sedan","Standard",1982],["Land Cruiser","Toyota","Japan","SUV","Premium",1951],["Hilux","Toyota","Japan","Pickup","Standard",1968],["Prius","Toyota","Japan","Hatchback","Standard",1997],["Supra","Toyota","Japan","Coupe","Premium",1978],["RAV4","Toyota","Japan","SUV","Standard",1994],["Yaris","Toyota","Japan","Hatchback","Budget",1999],["FJ Cruiser","Toyota","Japan","SUV","Standard",2006],["Tacoma","Toyota","USA","Pickup","Standard",1995],
+["LX","Lexus","Japan","SUV","Luxury",1995],["ES","Lexus","Japan","Sedan","Premium",1989],
+["Patrol","Nissan","Japan","SUV","Premium",1951],["GT-R","Nissan","Japan","Coupe","Supercar",2007],["Sunny","Nissan","Japan","Sedan","Budget",1966],["Altima","Nissan","Japan","Sedan","Standard",1992],
+["Civic","Honda","Japan","Sedan","Standard",1972],["Accord","Honda","Japan","Sedan","Standard",1976],["NSX","Honda","Japan","Coupe","Supercar",1990],
+["MX-5","Mazda","Japan","Convertible","Standard",1989],["RX-7","Mazda","Japan","Coupe","Standard",1978],
+["Pajero","Mitsubishi","Japan","SUV","Standard",1982],["Lancer Evolution","Mitsubishi","Japan","Sedan","Premium",1992],["Jimny","Suzuki","Japan","SUV","Budget",1970],
+["Elantra","Hyundai","South Korea","Sedan","Budget",1990],["Tucson","Hyundai","South Korea","SUV","Standard",2004],["Accent","Hyundai","South Korea","Sedan","Budget",1994],
+["Sportage","Kia","South Korea","SUV","Standard",1993],["Picanto","Kia","South Korea","Hatchback","Budget",2004],
+["Mustang","Ford","USA","Coupe","Standard",1964],["F-150","Ford","USA","Pickup","Standard",1975],["Bronco","Ford","USA","SUV","Standard",1965],["Focus","Ford","USA","Hatchback","Standard",1998],["Explorer","Ford","USA","SUV","Standard",1990],
+["Corvette","Chevrolet","USA","Coupe","Premium",1953],["Camaro","Chevrolet","USA","Coupe","Standard",1966],["Suburban","Chevrolet","USA","SUV","Standard",1935],["Silverado","Chevrolet","USA","Pickup","Standard",1998],
+["Challenger","Dodge","USA","Coupe","Standard",1970],["Charger","Dodge","USA","Sedan","Standard",1966],["Viper","Dodge","USA","Coupe","Supercar",1992],
+["Wrangler","Jeep","USA","SUV","Standard",1986],["Grand Cherokee","Jeep","USA","SUV","Standard",1992],["Escalade","Cadillac","USA","SUV","Luxury",1998],["H1","Hummer","USA","SUV","Premium",1992],
+["Model S","Tesla","USA","Sedan","Premium",2012,1],["Model 3","Tesla","USA","Sedan","Standard",2017,1],["Model Y","Tesla","USA","SUV","Standard",2020,1],["Cybertruck","Tesla","USA","Pickup","Premium",2023,1],
+["Golf","Volkswagen","Germany","Hatchback","Standard",1974],["Transporter","Volkswagen","Germany","Van","Standard",1950],
+["911","Porsche","Germany","Coupe","Luxury",1964],["Cayenne","Porsche","Germany","SUV","Luxury",2002],
+["3 Series","BMW","Germany","Sedan","Premium",1975],["M3","BMW","Germany","Coupe","Premium",1986],["X5","BMW","Germany","SUV","Premium",1999],
+["G-Class","Mercedes-Benz","Germany","SUV","Luxury",1979],["S-Class","Mercedes-Benz","Germany","Sedan","Luxury",1972],["C-Class","Mercedes-Benz","Germany","Sedan","Premium",1993],["SLS AMG","Mercedes-Benz","Germany","Coupe","Supercar",2010],
+["A4","Audi","Germany","Sedan","Premium",1994],["R8","Audi","Germany","Coupe","Supercar",2006],["Q7","Audi","Germany","SUV","Premium",2005],
+["F40","Ferrari","Italy","Coupe","Supercar",1987],["LaFerrari","Ferrari","Italy","Coupe","Supercar",2013],
+["Countach","Lamborghini","Italy","Coupe","Supercar",1974],["Aventador","Lamborghini","Italy","Coupe","Supercar",2011],["Urus","Lamborghini","Italy","SUV","Supercar",2018],
+["500","Fiat","Italy","Hatchback","Budget",1957],
+["Veyron","Bugatti","France","Coupe","Supercar",2005],["Chiron","Bugatti","France","Coupe","Supercar",2016],["Clio","Renault","France","Hatchback","Budget",1990],["208","Peugeot","France","Hatchback","Budget",2012],
+["Range Rover","Land Rover","UK","SUV","Luxury",1970],["Cooper","Mini","UK","Hatchback","Standard",1959],["Cullinan","Rolls-Royce","UK","SUV","Luxury",2018],["Continental GT","Bentley","UK","Coupe","Luxury",2003],
+["DB5","Aston Martin","UK","Coupe","Luxury",1963],["F1","McLaren","UK","Coupe","Supercar",1992],["P1","McLaren","UK","Coupe","Supercar",2013],["E-Type","Jaguar","UK","Coupe","Luxury",1961],["Elise","Lotus","UK","Convertible","Premium",1996],
+["XC90","Volvo","Sweden","SUV","Premium",2002],["Seal","BYD","China","Sedan","Standard",2022,1],["Atto 3","BYD","China","SUV","Standard",2022,1],
+["Taycan","Porsche","Germany","Sedan","Luxury",2019,1],["Leaf","Nissan","Japan","Hatchback","Standard",2010,1],["R1T","Rivian","USA","Pickup","Premium",2021,1],["Air","Lucid","USA","Sedan","Luxury",2021,1],["Mustang Mach-E","Ford","USA","SUV","Standard",2020,1],["Ioniq 5","Hyundai","South Korea","SUV","Standard",2021,1],["Hummer EV","GMC","USA","Pickup","Luxury",2021,1]];
+const CARS=RAW.map(r=>({name:r[1]+" "+r[0],brand:r[1],country:r[2],body:r[3],cls:r[4],year:r[5],ev:!!r[6]}));
+const REG={Japan:"Asia","South Korea":"Asia",China:"Asia",USA:"America",Germany:"Europe",Italy:"Europe",France:"Europe",UK:"Europe",Sweden:"Europe"};
+const BG={Sedan:"car",Hatchback:"car",Coupe:"sport",Convertible:"sport",SUV:"util",Pickup:"util",Van:"util"};
+const CL=["Budget","Standard","Premium","Luxury","Supercar"];
+const CO_K=["Japan","South Korea","China","USA","Germany","Italy","France","UK","Sweden"],BO_K=["Sedan","Hatchback","SUV","Coupe","Convertible","Pickup","Van"],CL_K=["Budget","Standard","Premium","Luxury","Supercar"];
+const LN={
+en:{nm:"English",d:"Daily",p:"Practice",ph:"Type a car, e.g. Toyota Supra",g:"Guess",h:["Brand","Country","Body","Class","Year"],left:"Guesses left: {n}",solved:"Solved in {n}/6",out:"Out of guesses",win:"You got it!",was:"It was: {c}",share:"Share result",copied:"Copied!",pp:"Play practice",next:"Next car",nin:"Next car in",ht:"How to play",h1:"Guess the hidden car in 6 tries. A new car every day.",hg:"Green: exact match.",hy:"Yellow: close (same region, similar body, one class away, or within 5 years).",ha:"↑ ↓ on the year: the hidden car launched later or earlier.",h2:"Pick a category for its own daily car, or play unlimited Practice.",go:"Let's drive",st:"Your garage",s:["Played","Win %","Streak","Best"],cats:["All cars","Supercars","JDM","American","European","SUVs & trucks","Classics","Electric"],co:CO_K,bo:BO_K,cl:CL_K},
+ar:{nm:"العربية",rtl:1,d:"يومي",p:"تدريب",ph:"اكتب اسم سيارة، مثلاً Toyota Supra",g:"خمّن",h:["الماركة","البلد","الهيكل","الفئة","السنة"],left:"المحاولات المتبقية: {n}",solved:"حلّيتها بـ {n}/6",out:"خلصت المحاولات",win:"عرفتها!",was:"الجواب: {c}",share:"شارك النتيجة",copied:"تم النسخ!",pp:"العب تدريب",next:"سيارة جديدة",nin:"السيارة الجاية بعد",ht:"طريقة اللعب",h1:"خمّن السيارة المخفية بـ ٦ محاولات. كل يوم سيارة جديدة.",hg:"الأخضر: مطابق تماماً.",hy:"الأصفر: قريب (نفس المنطقة، هيكل مشابه، فرق فئة وحدة، أو خلال ٥ سنين).",ha:"↑ ↓ على السنة: السيارة المخفية نزلت بعد أو قبل.",h2:"اختار تصنيف إله سيارة يومية خاصة، أو العب تدريب بلا حدود.",go:"يلا نسوق",st:"كراجك",s:["لعبت","نسبة الفوز","السلسلة","الأفضل"],cats:["كل السيارات","سيارات خارقة","يابانية JDM","أمريكية","أوروبية","دفع رباعي وبيك أب","كلاسيكية","كهربائية"],co:["اليابان","كوريا الجنوبية","الصين","أمريكا","ألمانيا","إيطاليا","فرنسا","بريطانيا","السويد"],bo:["سيدان","هاتشباك","SUV","كوبيه","مكشوفة","بيك أب","فان"],cl:["اقتصادية","عادية","ممتازة","فاخرة","خارقة"]},
+es:{nm:"Español",d:"Diario",p:"Práctica",ph:"Escribe un coche, p. ej. Toyota Supra",g:"Adivinar",h:["Marca","País","Carrocería","Clase","Año"],left:"Intentos restantes: {n}",solved:"Resuelto en {n}/6",out:"Sin intentos",win:"¡Lo tienes!",was:"Era: {c}",share:"Compartir resultado",copied:"¡Copiado!",pp:"Jugar práctica",next:"Siguiente coche",nin:"Próximo coche en",ht:"Cómo jugar",h1:"Adivina el coche oculto en 6 intentos. Un coche nuevo cada día.",hg:"Verde: coincidencia exacta.",hy:"Amarillo: cerca (misma región, carrocería similar, una clase de diferencia o menos de 5 años).",ha:"↑ ↓ en el año: el coche oculto salió después o antes.",h2:"Elige una categoría con su propio coche diario, o juega sin límite en Práctica.",go:"¡A conducir!",st:"Tu garaje",s:["Jugadas","% victorias","Racha","Mejor"],cats:["Todos","Superdeportivos","JDM","Americanos","Europeos","SUV y pickups","Clásicos","Eléctricos"],co:["Japón","Corea del Sur","China","EE. UU.","Alemania","Italia","Francia","Reino Unido","Suecia"],bo:["Sedán","Hatchback","SUV","Coupé","Descapotable","Pickup","Furgoneta"],cl:["Económico","Estándar","Premium","Lujo","Superdeportivo"]},
+pt:{nm:"Português",d:"Diário",p:"Treino",ph:"Digite um carro, ex.: Toyota Supra",g:"Chutar",h:["Marca","País","Carroceria","Classe","Ano"],left:"Tentativas restantes: {n}",solved:"Resolvido em {n}/6",out:"Sem tentativas",win:"Acertou!",was:"Era: {c}",share:"Compartilhar resultado",copied:"Copiado!",pp:"Jogar treino",next:"Próximo carro",nin:"Próximo carro em",ht:"Como jogar",h1:"Adivinhe o carro escondido em 6 tentativas. Um carro novo por dia.",hg:"Verde: acerto exato.",hy:"Amarelo: perto (mesma região, carroceria parecida, uma classe de diferença ou até 5 anos).",ha:"↑ ↓ no ano: o carro escondido saiu depois ou antes.",h2:"Escolha uma categoria com seu próprio carro do dia, ou jogue sem limite no Treino.",go:"Bora dirigir",st:"Sua garagem",s:["Jogos","% vitórias","Sequência","Melhor"],cats:["Todos","Superesportivos","JDM","Americanos","Europeus","SUVs e picapes","Clássicos","Elétricos"],co:["Japão","Coreia do Sul","China","EUA","Alemanha","Itália","França","Reino Unido","Suécia"],bo:["Sedã","Hatch","SUV","Cupê","Conversível","Picape","Van"],cl:["Econômico","Padrão","Premium","Luxo","Superesportivo"]},
+fr:{nm:"Français",d:"Quotidien",p:"Entraînement",ph:"Tape une voiture, ex. Toyota Supra",g:"Deviner",h:["Marque","Pays","Carrosserie","Gamme","Année"],left:"Essais restants : {n}",solved:"Trouvé en {n}/6",out:"Plus d'essais",win:"Trouvé !",was:"C'était : {c}",share:"Partager le résultat",copied:"Copié !",pp:"Jouer en entraînement",next:"Voiture suivante",nin:"Prochaine voiture dans",ht:"Comment jouer",h1:"Devine la voiture cachée en 6 essais. Une nouvelle voiture chaque jour.",hg:"Vert : correspondance exacte.",hy:"Jaune : proche (même région, carrosserie similaire, une gamme d'écart ou moins de 5 ans).",ha:"↑ ↓ sur l'année : la voiture cachée est sortie plus tard ou plus tôt.",h2:"Choisis une catégorie avec sa propre voiture du jour, ou joue sans limite en Entraînement.",go:"C'est parti",st:"Ton garage",s:["Parties","% victoires","Série","Record"],cats:["Toutes","Supercars","JDM","Américaines","Européennes","SUV et pick-up","Classiques","Électriques"],co:["Japon","Corée du Sud","Chine","États-Unis","Allemagne","Italie","France","Royaume-Uni","Suède"],bo:["Berline","Compacte","SUV","Coupé","Cabriolet","Pick-up","Fourgon"],cl:["Économique","Standard","Premium","Luxe","Supercar"]},
+de:{nm:"Deutsch",d:"Täglich",p:"Training",ph:"Auto eingeben, z. B. Toyota Supra",g:"Raten",h:["Marke","Land","Karosserie","Klasse","Jahr"],left:"Versuche übrig: {n}",solved:"Gelöst in {n}/6",out:"Keine Versuche mehr",win:"Richtig!",was:"Lösung: {c}",share:"Ergebnis teilen",copied:"Kopiert!",pp:"Training spielen",next:"Nächstes Auto",nin:"Nächstes Auto in",ht:"So wird gespielt",h1:"Errate das versteckte Auto in 6 Versuchen. Jeden Tag ein neues Auto.",hg:"Grün: exakter Treffer.",hy:"Gelb: nah dran (gleiche Region, ähnliche Karosserie, eine Klasse daneben oder bis 5 Jahre).",ha:"↑ ↓ beim Jahr: Das gesuchte Auto kam später oder früher.",h2:"Wähle eine Kategorie mit eigenem Tagesauto oder spiele unbegrenzt im Training.",go:"Los geht's",st:"Deine Garage",s:["Gespielt","Siegquote","Serie","Rekord"],cats:["Alle Autos","Supersportwagen","JDM","Amerikaner","Europäer","SUVs & Pick-ups","Klassiker","Elektro"],co:["Japan","Südkorea","China","USA","Deutschland","Italien","Frankreich","Großbritannien","Schweden"],bo:["Limousine","Schrägheck","SUV","Coupé","Cabrio","Pick-up","Transporter"],cl:["Einsteiger","Standard","Premium","Luxus","Supersportler"]},
+it:{nm:"Italiano",d:"Giornaliero",p:"Allenamento",ph:"Scrivi un'auto, es. Toyota Supra",g:"Indovina",h:["Marca","Paese","Carrozzeria","Classe","Anno"],left:"Tentativi rimasti: {n}",solved:"Risolto in {n}/6",out:"Tentativi finiti",win:"Indovinato!",was:"Era: {c}",share:"Condividi risultato",copied:"Copiato!",pp:"Gioca allenamento",next:"Prossima auto",nin:"Prossima auto tra",ht:"Come si gioca",h1:"Indovina l'auto nascosta in 6 tentativi. Un'auto nuova ogni giorno.",hg:"Verde: corrispondenza esatta.",hy:"Giallo: vicino (stessa regione, carrozzeria simile, una classe di differenza o entro 5 anni).",ha:"↑ ↓ sull'anno: l'auto nascosta è uscita dopo o prima.",h2:"Scegli una categoria con la sua auto del giorno, o gioca senza limiti in Allenamento.",go:"Si parte",st:"Il tuo garage",s:["Giocate","% vittorie","Serie","Record"],cats:["Tutte","Supercar","JDM","Americane","Europee","SUV e pick-up","Classiche","Elettriche"],co:["Giappone","Corea del Sud","Cina","USA","Germania","Italia","Francia","Regno Unito","Svezia"],bo:["Berlina","Hatchback","SUV","Coupé","Cabriolet","Pick-up","Furgone"],cl:["Economica","Standard","Premium","Lusso","Supercar"]},
+tr:{nm:"Türkçe",d:"Günlük",p:"Antrenman",ph:"Bir araba yaz, örn. Toyota Supra",g:"Tahmin et",h:["Marka","Ülke","Kasa","Sınıf","Yıl"],left:"Kalan tahmin: {n}",solved:"{n}/6 tahminde bildin",out:"Tahmin hakkın bitti",win:"Bildin!",was:"Cevap: {c}",share:"Sonucu paylaş",copied:"Kopyalandı!",pp:"Antrenman oyna",next:"Sonraki araba",nin:"Sonraki araba:",ht:"Nasıl oynanır",h1:"Gizli arabayı 6 tahminde bul. Her gün yeni bir araba.",hg:"Yeşil: tam eşleşme.",hy:"Sarı: yakın (aynı bölge, benzer kasa, bir sınıf fark veya 5 yıl içinde).",ha:"Yılda ↑ ↓: gizli araba daha sonra veya daha önce çıktı.",h2:"Kendi günlük arabası olan bir kategori seç ya da Antrenman'da sınırsız oyna.",go:"Hadi sürelim",st:"Garajın",s:["Oynanan","Kazanma %","Seri","En iyi"],cats:["Tüm arabalar","Süper arabalar","JDM","Amerikan","Avrupa","SUV ve pikap","Klasikler","Elektrikli"],co:["Japonya","Güney Kore","Çin","ABD","Almanya","İtalya","Fransa","Birleşik Krallık","İsveç"],bo:["Sedan","Hatchback","SUV","Coupe","Cabrio","Pikap","Van"],cl:["Ekonomik","Standart","Premium","Lüks","Süper araba"]},
+ru:{nm:"Русский",d:"Ежедневно",p:"Тренировка",ph:"Введите авто, напр. Toyota Supra",g:"Угадать",h:["Марка","Страна","Кузов","Класс","Год"],left:"Осталось попыток: {n}",solved:"Угадано за {n}/6",out:"Попытки закончились",win:"Угадал!",was:"Ответ: {c}",share:"Поделиться",copied:"Скопировано!",pp:"Тренировка",next:"Следующее авто",nin:"Следующее авто через",ht:"Как играть",h1:"Угадай скрытый автомобиль за 6 попыток. Каждый день новая машина.",hg:"Зелёный: точное совпадение.",hy:"Жёлтый: близко (тот же регион, похожий кузов, соседний класс или в пределах 5 лет).",ha:"↑ ↓ у года: загаданная машина вышла позже или раньше.",h2:"Выбери категорию со своей машиной дня или играй без ограничений в Тренировке.",go:"Поехали",st:"Твой гараж",s:["Игр","% побед","Серия","Рекорд"],cats:["Все авто","Суперкары","JDM","Американские","Европейские","SUV и пикапы","Классика","Электро"],co:["Япония","Южная Корея","Китай","США","Германия","Италия","Франция","Великобритания","Швеция"],bo:["Седан","Хэтчбек","SUV","Купе","Кабриолет","Пикап","Фургон"],cl:["Бюджет","Стандарт","Премиум","Люкс","Суперкар"]},
+hi:{nm:"हिन्दी",d:"दैनिक",p:"अभ्यास",ph:"कार का नाम लिखें, जैसे Toyota Supra",g:"अनुमान",h:["ब्रांड","देश","बॉडी","क्लास","साल"],left:"बचे हुए प्रयास: {n}",solved:"{n}/6 में हल किया",out:"प्रयास खत्म",win:"सही जवाब!",was:"जवाब: {c}",share:"नतीजा शेयर करें",copied:"कॉपी हो गया!",pp:"अभ्यास खेलें",next:"अगली कार",nin:"अगली कार:",ht:"कैसे खेलें",h1:"छिपी हुई कार को 6 प्रयासों में पहचानें। हर दिन एक नई कार।",hg:"हरा: बिल्कुल सही।",hy:"पीला: करीब (एक ही क्षेत्र, मिलती-जुलती बॉडी, एक क्लास का फर्क, या 5 साल के अंदर)।",ha:"साल पर ↑ ↓: छिपी कार बाद में या पहले लॉन्च हुई।",h2:"अपनी दैनिक कार वाली कोई श्रेणी चुनें, या अभ्यास में बिना सीमा खेलें।",go:"चलो चलें",st:"आपका गैराज",s:["खेले","जीत %","लगातार","बेस्ट"],cats:["सभी कारें","सुपरकार","JDM","अमेरिकी","यूरोपीय","SUV और पिकअप","क्लासिक","इलेक्ट्रिक"],co:["जापान","दक्षिण कोरिया","चीन","अमेरिका","जर्मनी","इटली","फ्रांस","ब्रिटेन","स्वीडन"],bo:["सेडान","हैचबैक","SUV","कूपे","कन्वर्टिबल","पिकअप","वैन"],cl:["बजट","स्टैंडर्ड","प्रीमियम","लग्ज़री","सुपरकार"]},
+id:{nm:"Bahasa Indonesia",d:"Harian",p:"Latihan",ph:"Ketik mobil, mis. Toyota Supra",g:"Tebak",h:["Merek","Negara","Bodi","Kelas","Tahun"],left:"Sisa tebakan: {n}",solved:"Terjawab dalam {n}/6",out:"Tebakan habis",win:"Benar!",was:"Jawabannya: {c}",share:"Bagikan hasil",copied:"Disalin!",pp:"Main latihan",next:"Mobil berikutnya",nin:"Mobil berikutnya dalam",ht:"Cara bermain",h1:"Tebak mobil tersembunyi dalam 6 kali. Mobil baru setiap hari.",hg:"Hijau: tepat sama.",hy:"Kuning: dekat (wilayah sama, bodi mirip, beda satu kelas, atau selisih maks. 5 tahun).",ha:"↑ ↓ pada tahun: mobil rahasia rilis lebih baru atau lebih lama.",h2:"Pilih kategori dengan mobil hariannya sendiri, atau main sepuasnya di Latihan.",go:"Ayo jalan",st:"Garasimu",s:["Dimainkan","% menang","Beruntun","Terbaik"],cats:["Semua mobil","Supercar","JDM","Amerika","Eropa","SUV & pikap","Klasik","Listrik"],co:["Jepang","Korea Selatan","Tiongkok","AS","Jerman","Italia","Prancis","Inggris","Swedia"],bo:["Sedan","Hatchback","SUV","Coupe","Convertible","Pikap","Van"],cl:["Hemat","Standar","Premium","Mewah","Supercar"]},
+ja:{nm:"日本語",d:"デイリー",p:"練習",ph:"車名を入力（例：Toyota Supra）",g:"回答",h:["ブランド","国","ボディ","クラス","年"],left:"残り回数：{n}",solved:"{n}/6で正解",out:"回数切れ",win:"正解！",was:"正解は {c}",share:"結果をシェア",copied:"コピーしました！",pp:"練習する",next:"次の車",nin:"次の車まで",ht:"遊び方",h1:"隠された車を6回以内で当てよう。毎日新しい車が登場。",hg:"緑：完全一致。",hy:"黄：惜しい（同じ地域、似たボディ、クラスが1つ違い、または5年以内）。",ha:"年の ↑ ↓：正解の車はもっと後／前に登場。",h2:"カテゴリーを選んで専用のデイリー車に挑戦、または練習モードで無制限に遊ぼう。",go:"スタート",st:"あなたのガレージ",s:["プレイ数","勝率","連勝","最高"],cats:["すべて","スーパーカー","JDM","アメ車","欧州車","SUV・ピックアップ","クラシック","EV"],co:["日本","韓国","中国","アメリカ","ドイツ","イタリア","フランス","イギリス","スウェーデン"],bo:["セダン","ハッチバック","SUV","クーペ","オープン","ピックアップ","バン"],cl:["エコノミー","スタンダード","プレミアム","ラグジュアリー","スーパーカー"]},
+ko:{nm:"한국어",d:"데일리",p:"연습",ph:"차 이름 입력 (예: Toyota Supra)",g:"추측",h:["브랜드","국가","차체","등급","연도"],left:"남은 기회: {n}",solved:"{n}/6 만에 정답",out:"기회 소진",win:"정답!",was:"정답: {c}",share:"결과 공유",copied:"복사됨!",pp:"연습하기",next:"다음 차",nin:"다음 차까지",ht:"게임 방법",h1:"숨겨진 차를 6번 안에 맞혀 보세요. 매일 새로운 차가 나옵니다.",hg:"초록: 정확히 일치.",hy:"노랑: 근접 (같은 지역, 비슷한 차체, 한 등급 차이, 또는 5년 이내).",ha:"연도의 ↑ ↓: 정답 차가 더 나중 또는 더 먼저 출시.",h2:"카테고리를 골라 전용 데일리 차에 도전하거나, 연습 모드로 무제한 플레이하세요.",go:"출발",st:"내 차고",s:["플레이","승률","연승","최고"],cats:["전체","슈퍼카","JDM","미국차","유럽차","SUV·픽업","클래식","전기차"],co:["일본","한국","중국","미국","독일","이탈리아","프랑스","영국","스웨덴"],bo:["세단","해치백","SUV","쿠페","컨버터블","픽업","밴"],cl:["경제형","일반","프리미엄","럭셔리","슈퍼카"]},
+zh:{nm:"中文",d:"每日",p:"练习",ph:"输入车型，例如 Toyota Supra",g:"猜",h:["品牌","国家","车身","级别","年份"],left:"剩余次数：{n}",solved:"{n}/6 次猜中",out:"次数用完",win:"猜对了！",was:"答案：{c}",share:"分享结果",copied:"已复制！",pp:"玩练习模式",next:"下一辆",nin:"下一辆车还有",ht:"玩法",h1:"在 6 次内猜出隐藏的汽车。每天一辆新车。",hg:"绿色：完全匹配。",hy:"黄色：接近（同一地区、类似车身、差一个级别或相差 5 年内）。",ha:"年份上的 ↑ ↓：答案车型更晚或更早推出。",h2:"选择一个分类挑战专属每日车型，或在练习模式中无限畅玩。",go:"出发",st:"我的车库",s:["局数","胜率","连胜","最佳"],cats:["全部","超跑","JDM","美系","欧系","SUV和皮卡","经典","电动"],co:["日本","韩国","中国","美国","德国","意大利","法国","英国","瑞典"],bo:["轿车","两厢车","SUV","轿跑","敞篷车","皮卡","厢式车"],cl:["经济","标准","高端","豪华","超跑"]}};
+let LG="en";try{const l=localStorage.getItem("cardle-lang");if(LN[l])LG=l;else{const n=(navigator.language||"en").slice(0,2).toLowerCase();if(LN[n])LG=n}}catch(e){}
+const L=()=>LN[LG];
+const T=(k,v={})=>String(L()[k]).replace(/\{(\w)\}/g,(m,x)=>v[x]);
+const TV=(kind,val)=>{const K={co:CO_K,bo:BO_K,cl:CL_K}[kind],i=K.indexOf(val);return i<0?val:L()[kind][i]};
+const CATS=[
+ {id:"all",n:"All cars",f:()=>true},
+ {id:"super",n:"Supercars",f:c=>c.cls==="Supercar"},
+ {id:"jdm",n:"JDM",f:c=>c.country==="Japan"},
+ {id:"usa",n:"American",f:c=>c.country==="USA"},
+ {id:"euro",n:"European",f:c=>["Germany","Italy","France","UK","Sweden"].includes(c.country)},
+ {id:"offroad",n:"SUVs & trucks",f:c=>["SUV","Pickup","Van"].includes(c.body)},
+ {id:"classic",n:"Classics",f:c=>c.year<1980},
+ {id:"ev",n:"Electric",f:c=>c.ev}];
+const MAX=6,START=new Date(2026,11,9);
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const order=(c,len,salt)=>{const r=rng(9173+c*7919+salt*104729),a=Array.from({length:len},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dayIdx=Math.max(0,Math.round((today-START)/864e5));
+const pool=id=>CARS.filter(CATS.find(x=>x.id===id).f);
+const dailyFor=id=>{const p=pool(id),salt=CATS.findIndex(x=>x.id===id);return p[order(Math.floor(dayIdx/p.length),p.length,salt)[dayIdx%p.length]]};
+let cat="all";try{const c=localStorage.getItem("cardle-cat");if(CATS.some(x=>x.id===c))cat=c}catch(e){}
+const dkey=()=>cat==="all"?dayIdx:cat+":"+dayIdx;
+const catName=()=>L().cats[CATS.findIndex(x=>x.id===cat)];
+const KEY="cardle-v1";
+let S={days:{},played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:-2};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let mode="daily",target=null,guesses=[],over=false;
+const $=id=>document.getElementById(id);
+const q=$('q'),opts=$('opts'),rows=$('rows'),after=$('after'),carEl=$('car');
+$('dno').textContent=dayIdx+1;
+
+const cmp=(g,t)=>{
+  const yd=t.year-g.year;
+  return [
+    [g.brand,g.brand===t.brand?"g":""],
+    [g.country,g.country===t.country?"g":REG[g.country]===REG[t.country]?"y":""],
+    [g.body,g.body===t.body?"g":BG[g.body]===BG[t.body]?"y":""],
+    [g.cls,g.cls===t.cls?"g":Math.abs(CL.indexOf(g.cls)-CL.indexOf(t.cls))===1?"y":""],
+    [g.year+(yd>0?" <i>↑</i>":yd<0?" <i>↓</i>":""),yd===0?"g":Math.abs(yd)<=5?"y":""]];
+};
+const find=n=>CARS.find(c=>c.name===n);
+const drawRows=()=>{
+  rows.innerHTML=guesses.map(n=>{const g=find(n);return `<div class="row"><p class="nm">${esc(g.name)}</p><div class="tiles">${cmp(g,target).map((c,i)=>`<div class="t ${c[1]}" style="animation-delay:${i*.08}s">${i===4?c[0]:esc(i===1?TV('co',c[0]):i===2?TV('bo',c[0]):i===3?TV('cl',c[0]):c[0])}</div>`).join('')}</div></div>`}).join('')+(over?'':Array.from({length:MAX-guesses.length},()=>'<div class="empty"></div>').join(''));
+  const l=MAX-guesses.length;
+  $('left').textContent=catName()+' · '+(over?(guesses.at(-1)===target.name?T('solved',{n:guesses.length}):T('out')):T('left',{n:l}));
+};
+const nextIn=()=>{const t=new Date(today);t.setDate(t.getDate()+1);const s=Math.max(0,Math.floor((t-new Date())/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+let timer=null;
+const finish=()=>{
+  const win=guesses.at(-1)===target.name;
+  carEl.classList.toggle('won',true);
+  $('reveal').textContent=target.name;
+  $('guessBox').style.display='none';
+  const msg=win?T('win'):T('was',{c:target.name});
+  after.innerHTML=`<p class="note"><b>${esc(msg)}</b></p>`+(mode==="daily"?`<button class="btn" id="share">${esc(T('share'))}</button><button class="btn ghost" id="toFree">${esc(T('pp'))}</button><p class="note">${esc(T('nin'))} <b id="cd">${nextIn()}</b></p>`:`<button class="btn" id="again">${esc(T('next'))}</button>`);
+  if(mode==="daily"){clearInterval(timer);timer=setInterval(()=>{const e=$('cd');if(e)e.textContent=nextIn()},1000)}
+};
+const record=()=>{
+  if(mode!=="daily")return;
+  const win=guesses.at(-1)===target.name;
+  const k=dkey(),d=S.days[k];if(d&&d.counted)return;
+  if(cat!=="all"){S.days[k]={g:guesses.slice(),done:true,counted:true};save();return}
+  S.played++;if(win){S.wins++;S.dist[guesses.length-1]++;S.streak=S.last===dayIdx-1?S.streak+1:1;S.max=Math.max(S.max,S.streak)}else S.streak=0;
+  S.last=win?dayIdx:S.last;S.days[dayIdx]={g:guesses.slice(),done:true,counted:true};save();
+};
+const guess=n=>{
+  if(over)return;const c=find(n);if(!c||guesses.includes(n))return;
+  guesses.push(n);q.value='';opts.innerHTML='';
+  if(n===target.name||guesses.length>=MAX){over=true;record();drawRows();setTimeout(finish,500);if(mode==="daily"&&cat==="all")setTimeout(()=>openD('stats'),1600)}
+  else{drawRows();if(mode==="daily"){S.days[dkey()]={g:guesses.slice()};save()}}
+};
+let hi=0;
+const showOpts=()=>{
+  const v=q.value.trim().toLowerCase();
+  if(!v){opts.innerHTML='';return}
+  const m=CARS.filter(c=>!guesses.includes(c.name)&&(c.name.toLowerCase().includes(v)||c.country.toLowerCase().startsWith(v))).slice(0,6);
+  hi=0;opts.innerHTML=m.map((c,i)=>`<button class="opt${i===0?' on':''}" role="option" data-n="${esc(c.name)}">${esc(c.name)}<span>${esc(TV('co',c.country))}</span></button>`).join('');
+};
+q.addEventListener('input',showOpts);
+q.addEventListener('keydown',e=>{
+  const b=[...opts.querySelectorAll('.opt')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!b.length)return;e.preventDefault();b[hi].classList.remove('on');hi=(hi+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b[hi].classList.add('on')}
+  else if(e.key==='Enter'){e.preventDefault();if(b[hi])guess(b[hi].dataset.n)}
+  else if(e.key==='Escape')opts.innerHTML='';
+});
+opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)guess(b.dataset.n)});
+$('go').addEventListener('click',()=>{const b=opts.querySelector('.opt.on')||opts.querySelector('.opt');if(b)guess(b.dataset.n);else q.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.guess'))opts.innerHTML=''});
+
+const start=m=>{
+  mode=m;over=false;guesses=[];clearInterval(timer);
+  $('mDaily').setAttribute('aria-pressed',m==="daily");$('mFree').setAttribute('aria-pressed',m!=="daily");
+  const dc=dailyFor(cat),p=pool(cat);
+  if(m==="daily"){target=dc;const d=S.days[dkey()];if(d)guesses=d.g.slice();over=!!(d&&d.done)}
+  else{let t,i=0;do{t=p[Math.floor(Math.random()*p.length)]}while(t===dc&&p.length>1&&i++<20);target=t}
+  drawCats();
+  carEl.classList.remove('won');$('reveal').textContent='';after.innerHTML='';$('guessBox').style.display='';
+  drawRows();if(over)finish();
+};
+$('mDaily').addEventListener('click',()=>start("daily"));
+$('mFree').addEventListener('click',()=>start("free"));
+after.addEventListener('click',async e=>{
+  if(e.target.id==='again'||e.target.id==='toFree')start("free");
+  if(e.target.id==='share'){
+    const win=guesses.at(-1)===target.name;
+    const em={g:"🟩",y:"🟨","":"⬛"};
+    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+(/^https?:/.test(location.origin)&&!/claude/.test(location.hostname)?'\n'+location.origin:'');
+    try{await navigator.clipboard.writeText(txt);e.target.textContent=T('copied')}catch(err){e.target.textContent="Copy failed";const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
+  }
+});
+
+const openD=id=>{if(id==='stats')drawStats();$(id).classList.add('open')};
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
+$('helpB').addEventListener('click',()=>openD('help'));
+$('statB').addEventListener('click',()=>openD('stats'));
+const drawStats=()=>{
+  const pct=S.played?Math.round(S.wins/S.played*100):0;
+  $('nums').innerHTML=[[S.played,L().s[0]],[pct+"%",L().s[1]],[S.streak,L().s[2]],[S.max,L().s[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const mx=Math.max(1,...S.dist),cur=cat==="all"&&S.days[dayIdx]&&S.days[dayIdx].done&&guesses.at(-1)===target.name?guesses.length-1:-1;
+  $('dist').innerHTML=S.dist.map((v,i)=>`<div>${i+1}<i class="${i===cur?'on':''}" style="width:${Math.max(8,v/mx*100)}%">${v}</i></div>`).join('');
+};
+
+const catsEl=$('cats');
+const drawCats=()=>{catsEl.innerHTML=CATS.map(c=>{const st=S.days[c.id==="all"?dayIdx:c.id+":"+dayIdx];return `<button class="cat" type="button" aria-pressed="${c.id===cat}" data-c="${c.id}">${esc(L().cats[CATS.indexOf(c)])}${st&&st.done?' ✓':''}</button>`}).join('')};
+catsEl.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;try{localStorage.setItem("cardle-cat",cat)}catch(err){}start(mode);b.scrollIntoView({block:'nearest',inline:'nearest'})});
+const lsel=$('lang');
+lsel.innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${esc(v.nm)}</option>`).join('');
+const applyLang=()=>{
+  const h=document.documentElement;h.lang=LG;h.dir=L().rtl?"rtl":"ltr";lsel.value=LG;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
+  $('heads').innerHTML=L().h.map(x=>`<div>${esc(x)}</div>`).join('');
+  q.placeholder=T('ph');q.setAttribute('aria-label',T('ph'));
+  drawCats();drawRows();if(over)finish();showOpts();
+};
+lsel.addEventListener('change',()=>{LG=lsel.value;try{localStorage.setItem("cardle-lang",LG)}catch(e){}applyLang()});
+start("daily");
+applyLang();
+if(!S.played&&!S.days[dayIdx])openD('help');
+}
+</script>
+</body>
+</html>
