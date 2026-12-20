@@ -19,6 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"CarClue","alternateName":"CarClue Daily Car Guessing Game","url":"https://playcarclue.to/","description":"CarClue is a free daily car guessing game in the style of Wordle. Guess the hidden car in six tries from brand, country, body, class and launch-year clues. A new car every day, plus Supercars, JDM, American, European, SUV, Classic and Electric categories, in 14 languages.","genre":["Puzzle","Trivia","Word game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","ar","es","fr","de","ja","zh","hi","pt","it","ru","tr","id","ko"],"author":{"@type":"Person","name":"Mussab Jawad Alaraj"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is CarClue?","acceptedAnswer":{"@type":"Answer","text":"CarClue is a free daily car guessing game in the style of Wordle. Each day there is one hidden car and you have six tries to guess it. Every guess reveals coloured clues comparing brand, country, body type, class and launch year."}},{"@type":"Question","name":"Is CarClue free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. CarClue is completely free to play in your web browser, with no download or sign-up required."}},{"@type":"Question","name":"How often is there a new car?","acceptedAnswer":{"@type":"Answer","text":"A new mystery car is released every day at midnight. There is also an unlimited practice mode and separate daily cars for categories such as Supercars, JDM, Classics and Electric."}},{"@type":"Question","name":"What languages does CarClue support?","acceptedAnswer":{"@type":"Answer","text":"CarClue is available in 14 languages, including English, Arabic, Spanish, French, German, Japanese, Chinese and Hindi."}}]}
+</script>
 <style>
 /* VOICE occasion: a game, punchy and night-time
    IDEA a car meet at night: asphalt, road paint, licence plates, a car under a cover
@@ -42,7 +48,7 @@ button{font:inherit}
 
 <style>
 .top{max-width:680px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.plate{display:inline-flex;align-items:center;gap:10px;background:#f4f1e6;color:#15171c;border:3px solid #15171c;outline:2px solid #f4f1e6;border-radius:8px;padding:2px 14px 0;font:36px/1.1 Anton,Impact,sans-serif;letter-spacing:.06em}
+.plate{display:inline-flex;align-items:center;gap:10px;background:#f4f1e6;color:#15171c;border:3px solid #15171c;outline:2px solid #f4f1e6;border-radius:8px;padding:2px 14px 0;font:36px/1.1 Anton,Impact,sans-serif;letter-spacing:.06em;margin:0}
 .plate small{font:800 10px/1.1 Inter,sans-serif;letter-spacing:0;writing-mode:vertical-rl;transform:rotate(180deg);color:#2f6fd6}
 .tbtns{display:flex;gap:8px;align-items:center}
 .lsel{height:44px;max-width:120px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;padding:0 8px}
@@ -55,7 +61,7 @@ button{font:inherit}
 .mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <header class="top">
-  <div class="plate" aria-label="CarClue"><small>DAILY</small>CARCLUE</div>
+  <h1 class="plate" aria-label="CarClue"><small>DAILY</small>CARCLUE</h1>
   <div class="tbtns"><select id="lang" class="lsel" aria-label="Language"></select><button class="ic" id="helpB" aria-label="How to play">?</button><button class="ic" id="statB" aria-label="Statistics">▤</button></div>
 </header>
 <style>
@@ -203,6 +209,13 @@ footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px 
 </div></div>
 
 <div id="ad-slot" style="max-width:680px;margin:18px auto 0;padding:0 16px"><!-- ADSENSE: optional display ad unit goes here --></div>
+<section style="max-width:680px;margin:30px auto 0;padding:0 16px;color:var(--mute);font-size:14px;line-height:1.7">
+  <h2 style="color:var(--ink);font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0 0 6px">About CarClue</h2>
+  <p style="margin:0 0 12px"><b style="color:var(--ink)">CarClue</b> is a free daily car guessing game in the style of Wordle. Every day there is one hidden car, and you get six tries to find it. Each guess reveals colour-coded clues — green for an exact match, yellow for close — comparing the car's brand, country, body type, class and launch year, with up and down arrows for the year.</p>
+  <p style="margin:0 0 12px">Beat the daily car, keep your streak alive, and share your result as an emoji grid. Prefer a theme? Play category modes for <b style="color:var(--ink)">Supercars, JDM, American, European, SUVs, Classics and Electric</b> cars, each with its own daily puzzle, plus an unlimited practice mode. CarClue runs free in any browser, needs no download or sign-up, and is available in 14 languages.</p>
+  <h2 style="color:var(--ink);font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0 0 6px">How to play</h2>
+  <p style="margin:0">Type the name of any car and submit your guess. The tiles show how close you are on each clue. Use the hints to narrow down the brand, era and body style until you crack today's car in six guesses or fewer. A brand-new mystery car arrives every day at midnight.</p>
+</section>
 <footer><nav style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px"><a href="about.html" style="color:var(--ink)">About</a><a href="privacy.html" style="color:var(--ink)">Privacy</a><a href="contact.html" style="color:var(--ink)">Contact</a></nav><b style="color:var(--ink)">Intellectual Property Rights – Mussab Jawad Alaraj</b><br>© 2026 Mussab Jawad Alaraj. All rights reserved. The CarClue name, design, artwork, code and puzzle content are the property of Mussab Jawad Alaraj and may not be copied, reproduced or redistributed without written permission.<br>CarClue is an independent game, not affiliated with any car maker. Brand and model names belong to their owners.</footer>
 
 <script>
@@ -241,6 +254,10 @@ const REG={Japan:"Asia","South Korea":"Asia",China:"Asia",USA:"America",Germany:
 const BG={Sedan:"car",Hatchback:"car",Coupe:"sport",Convertible:"sport",SUV:"util",Pickup:"util",Van:"util"};
 const CL=["Budget","Standard","Premium","Luxury","Supercar"];
 const CO_K=["Japan","South Korea","China","USA","Germany","Italy","France","UK","Sweden"],BO_K=["Sedan","Hatchback","SUV","Coupe","Convertible","Pickup","Van"],CL_K=["Budget","Standard","Premium","Luxury","Supercar"];
+// === AliExpress affiliate: put your AliExpress tracking ID between the quotes to start earning ===
+// Sign up free at https://portals.aliexpress.com then replace YOURTRACKINGID below.
+const AE_TRACK="YOURTRACKINGID";
+const shopUrl=name=>"https://www.aliexpress.com/wholesale?SearchText="+encodeURIComponent(name+" diecast model 1:18")+(AE_TRACK&&AE_TRACK!=="YOURTRACKINGID"?"&aff_fcid="+encodeURIComponent(AE_TRACK):"");
 const LN={
 en:{nm:"English",d:"Daily",p:"Practice",ph:"Type a car, e.g. Toyota Supra",g:"Guess",h:["Brand","Country","Body","Class","Year"],left:"Guesses left: {n}",solved:"Solved in {n}/6",out:"Out of guesses",win:"You got it!",was:"It was: {c}",share:"Share result",copied:"Copied!",pp:"Play practice",next:"Next car",nin:"Next car in",ht:"How to play",h1:"Guess the hidden car in 6 tries. A new car every day.",hg:"Green: exact match.",hy:"Yellow: close (same region, similar body, one class away, or within 5 years).",ha:"↑ ↓ on the year: the hidden car launched later or earlier.",h2:"Pick a category for its own daily car, or play unlimited Practice.",go:"Let's drive",st:"Your garage",s:["Played","Win %","Streak","Best"],cats:["All cars","Supercars","JDM","American","European","SUVs & trucks","Classics","Electric"],co:CO_K,bo:BO_K,cl:CL_K},
 ar:{nm:"العربية",rtl:1,d:"يومي",p:"تدريب",ph:"اكتب اسم سيارة، مثلاً Toyota Supra",g:"خمّن",h:["الماركة","البلد","الهيكل","الفئة","السنة"],left:"المحاولات المتبقية: {n}",solved:"حلّيتها بـ {n}/6",out:"خلصت المحاولات",win:"عرفتها!",was:"الجواب: {c}",share:"شارك النتيجة",copied:"تم النسخ!",pp:"العب تدريب",next:"سيارة جديدة",nin:"السيارة الجاية بعد",ht:"طريقة اللعب",h1:"خمّن السيارة المخفية بـ ٦ محاولات. كل يوم سيارة جديدة.",hg:"الأخضر: مطابق تماماً.",hy:"الأصفر: قريب (نفس المنطقة، هيكل مشابه، فرق فئة وحدة، أو خلال ٥ سنين).",ha:"↑ ↓ على السنة: السيارة المخفية نزلت بعد أو قبل.",h2:"اختار تصنيف إله سيارة يومية خاصة، أو العب تدريب بلا حدود.",go:"يلا نسوق",st:"كراجك",s:["لعبت","نسبة الفوز","السلسلة","الأفضل"],cats:["كل السيارات","سيارات خارقة","يابانية JDM","أمريكية","أوروبية","دفع رباعي وبيك أب","كلاسيكية","كهربائية"],co:["اليابان","كوريا الجنوبية","الصين","أمريكا","ألمانيا","إيطاليا","فرنسا","بريطانيا","السويد"],bo:["سيدان","هاتشباك","SUV","كوبيه","مكشوفة","بيك أب","فان"],cl:["اقتصادية","عادية","ممتازة","فاخرة","خارقة"]},
@@ -256,6 +273,8 @@ id:{nm:"Bahasa Indonesia",d:"Harian",p:"Latihan",ph:"Ketik mobil, mis. Toyota Su
 ja:{nm:"日本語",d:"デイリー",p:"練習",ph:"車名を入力（例：Toyota Supra）",g:"回答",h:["ブランド","国","ボディ","クラス","年"],left:"残り回数：{n}",solved:"{n}/6で正解",out:"回数切れ",win:"正解！",was:"正解は {c}",share:"結果をシェア",copied:"コピーしました！",pp:"練習する",next:"次の車",nin:"次の車まで",ht:"遊び方",h1:"隠された車を6回以内で当てよう。毎日新しい車が登場。",hg:"緑：完全一致。",hy:"黄：惜しい（同じ地域、似たボディ、クラスが1つ違い、または5年以内）。",ha:"年の ↑ ↓：正解の車はもっと後／前に登場。",h2:"カテゴリーを選んで専用のデイリー車に挑戦、または練習モードで無制限に遊ぼう。",go:"スタート",st:"あなたのガレージ",s:["プレイ数","勝率","連勝","最高"],cats:["すべて","スーパーカー","JDM","アメ車","欧州車","SUV・ピックアップ","クラシック","EV"],co:["日本","韓国","中国","アメリカ","ドイツ","イタリア","フランス","イギリス","スウェーデン"],bo:["セダン","ハッチバック","SUV","クーペ","オープン","ピックアップ","バン"],cl:["エコノミー","スタンダード","プレミアム","ラグジュアリー","スーパーカー"]},
 ko:{nm:"한국어",d:"데일리",p:"연습",ph:"차 이름 입력 (예: Toyota Supra)",g:"추측",h:["브랜드","국가","차체","등급","연도"],left:"남은 기회: {n}",solved:"{n}/6 만에 정답",out:"기회 소진",win:"정답!",was:"정답: {c}",share:"결과 공유",copied:"복사됨!",pp:"연습하기",next:"다음 차",nin:"다음 차까지",ht:"게임 방법",h1:"숨겨진 차를 6번 안에 맞혀 보세요. 매일 새로운 차가 나옵니다.",hg:"초록: 정확히 일치.",hy:"노랑: 근접 (같은 지역, 비슷한 차체, 한 등급 차이, 또는 5년 이내).",ha:"연도의 ↑ ↓: 정답 차가 더 나중 또는 더 먼저 출시.",h2:"카테고리를 골라 전용 데일리 차에 도전하거나, 연습 모드로 무제한 플레이하세요.",go:"출발",st:"내 차고",s:["플레이","승률","연승","최고"],cats:["전체","슈퍼카","JDM","미국차","유럽차","SUV·픽업","클래식","전기차"],co:["일본","한국","중국","미국","독일","이탈리아","프랑스","영국","스웨덴"],bo:["세단","해치백","SUV","쿠페","컨버터블","픽업","밴"],cl:["경제형","일반","프리미엄","럭셔리","슈퍼카"]},
 zh:{nm:"中文",d:"每日",p:"练习",ph:"输入车型，例如 Toyota Supra",g:"猜",h:["品牌","国家","车身","级别","年份"],left:"剩余次数：{n}",solved:"{n}/6 次猜中",out:"次数用完",win:"猜对了！",was:"答案：{c}",share:"分享结果",copied:"已复制！",pp:"玩练习模式",next:"下一辆",nin:"下一辆车还有",ht:"玩法",h1:"在 6 次内猜出隐藏的汽车。每天一辆新车。",hg:"绿色：完全匹配。",hy:"黄色：接近（同一地区、类似车身、差一个级别或相差 5 年内）。",ha:"年份上的 ↑ ↓：答案车型更晚或更早推出。",h2:"选择一个分类挑战专属每日车型，或在练习模式中无限畅玩。",go:"出发",st:"我的车库",s:["局数","胜率","连胜","最佳"],cats:["全部","超跑","JDM","美系","欧系","SUV和皮卡","经典","电动"],co:["日本","韩国","中国","美国","德国","意大利","法国","英国","瑞典"],bo:["轿车","两厢车","SUV","轿跑","敞篷车","皮卡","厢式车"],cl:["经济","标准","高端","豪华","超跑"]}};
+const SHOP={en:'🛒 Shop a model of this car',ar:'🛒 اشترِ مجسم هالسيارة',es:'🛒 Compra un modelo de este coche',pt:'🛒 Compre um modelo deste carro',fr:'🛒 Achète une miniature',de:'🛒 Modell dieses Autos kaufen',it:'🛒 Compra un modellino',tr:'🛒 Bu arabanın modelini al',ru:'🛒 Купить модель этой машины',hi:'🛒 इस कार का मॉडल खरीदें',id:'🛒 Beli miniatur mobil ini',ja:'🛒 このクルマのミニカーを買う',ko:'🛒 이 차 모델 사기',zh:'🛒 购买这辆车的模型'};
+Object.keys(SHOP).forEach(k=>{if(LN[k])LN[k].shop=SHOP[k]});
 let LG="en";try{const l=localStorage.getItem("cardle-lang");if(LN[l])LG=l;else{const n=(navigator.language||"en").slice(0,2).toLowerCase();if(LN[n])LG=n}}catch(e){}
 const L=()=>LN[LG];
 const T=(k,v={})=>String(L()[k]).replace(/\{(\w)\}/g,(m,x)=>v[x]);
@@ -311,7 +330,7 @@ const finish=()=>{
   $('reveal').textContent=target.name;
   $('guessBox').style.display='none';
   const msg=win?T('win'):T('was',{c:target.name});
-  after.innerHTML=`<p class="note"><b>${esc(msg)}</b></p>`+(mode==="daily"?`<button class="btn" id="share">${esc(T('share'))}</button><button class="btn ghost" id="toFree">${esc(T('pp'))}</button><p class="note">${esc(T('nin'))} <b id="cd">${nextIn()}</b></p>`:`<button class="btn" id="again">${esc(T('next'))}</button>`);
+  after.innerHTML=`<p class="note"><b>${esc(msg)}</b></p>`+(mode==="daily"?`<a class="btn" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a><button class="btn" id="share">${esc(T('share'))}</button><button class="btn ghost" id="toFree">${esc(T('pp'))}</button><p class="note">${esc(T('nin'))} <b id="cd">${nextIn()}</b></p>`:`<a class="btn" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a><button class="btn" id="again">${esc(T('next'))}</button>`);
   if(mode==="daily"){clearInterval(timer);timer=setInterval(()=>{const e=$('cd');if(e)e.textContent=nextIn()},1000)}
 };
 const record=()=>{
