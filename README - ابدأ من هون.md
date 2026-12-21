@@ -14,16 +14,19 @@
 | MARKETING - دليل الدعاية.md | كل نصوص الدعاية وخطة النشر |
 
 ## الخطوة ١: الدومين
-الدومين: playcarclue.to
+الدومين: getcarclue.com. احجزه من https://porkbun.com (حوالي ١٢$ بالسنة).
 
-## الخطوة ٢: ارفع الموقع ببلاش على Netlify (٥ دقائق)
-1. افتح https://app.netlify.com/drop
-2. فك ضغط هاد المجلد، واسحب المجلد كامل وافلته على الصفحة.
-3. سجّل دخول عشان يضل الموقع محفوظ.
-4. من Domain settings اربط الدومين اللي حجزته، واتبع التعليمات.
+## الخطوة ٢: الموقع شغّال على GitHub Pages
+الموقع منشور من ريبو MUSSABARAJ/carclue على https://mussabaraj.github.io/carclue/ ، وأي تعديل بتعمله على الريبو بينزل لحاله.
+لربط الدومين بعد ما تحجزه:
+1. بـ Porkbun، افتح DNS تبع getcarclue.com واحذف السجلات الافتراضية، وبعدين ضيف:
+   - أربع سجلات A للاسم الفاضي (@): 185.199.108.153 و 185.199.109.153 و 185.199.110.153 و 185.199.111.153
+   - سجل CNAME للاسم www قيمته mussabaraj.github.io
+2. بـ GitHub، افتح Settings ثم Pages، واكتب getcarclue.com بخانة Custom domain واكبس Save.
+3. بعد ما يشتغل الدومين (من دقائق لساعات)، فعّل خيار Enforce HTTPS.
 
 ## الخطوة ٣: حدّث robots.txt و sitemap.xml
-افتحهم بأي محرر نصوص، وبدّل playcarclue.to بالدومين تبعك، وارفع المجلد مرة ثانية.
+جاهزين على getcarclue.com، ما بدهم إشي.
 
 ## الخطوة ٤: قدّم على Google AdSense
 1. https://adsense.google.com/start/ وحط الدومين تبعك.

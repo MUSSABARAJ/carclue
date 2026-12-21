@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://playcarclue.to/sitemap.xml
+Sitemap: https://getcarclue.com/sitemap.xml
