@@ -247,8 +247,26 @@ const RAW=[
 ["Range Rover","Land Rover","UK","SUV","Luxury",1970],["Cooper","Mini","UK","Hatchback","Standard",1959],["Cullinan","Rolls-Royce","UK","SUV","Luxury",2018],["Continental GT","Bentley","UK","Coupe","Luxury",2003],
 ["DB5","Aston Martin","UK","Coupe","Luxury",1963],["F1","McLaren","UK","Coupe","Supercar",1992],["P1","McLaren","UK","Coupe","Supercar",2013],["E-Type","Jaguar","UK","Coupe","Luxury",1961],["Elise","Lotus","UK","Convertible","Premium",1996],
 ["XC90","Volvo","Sweden","SUV","Premium",2002],["Seal","BYD","China","Sedan","Standard",2022,1],["Atto 3","BYD","China","SUV","Standard",2022,1],
-["Taycan","Porsche","Germany","Sedan","Luxury",2019,1],["Leaf","Nissan","Japan","Hatchback","Standard",2010,1],["R1T","Rivian","USA","Pickup","Premium",2021,1],["Air","Lucid","USA","Sedan","Luxury",2021,1],["Mustang Mach-E","Ford","USA","SUV","Standard",2020,1],["Ioniq 5","Hyundai","South Korea","SUV","Standard",2021,1],["Hummer EV","GMC","USA","Pickup","Luxury",2021,1]];
+["Taycan","Porsche","Germany","Sedan","Luxury",2019,1],["Leaf","Nissan","Japan","Hatchback","Standard",2010,1],["R1T","Rivian","USA","Pickup","Premium",2021,1],["Air","Lucid","USA","Sedan","Luxury",2021,1],["Mustang Mach-E","Ford","USA","SUV","Standard",2020,1],["Ioniq 5","Hyundai","South Korea","SUV","Standard",2021,1],["Hummer EV","GMC","USA","Pickup","Luxury",2021,1],
+// Added 2026-12-24. Guessable at once; they join the daily rotation on NEW_FROM so days already played keep their car.
+["Celica","Toyota","Japan","Coupe","Standard",1970],["MR2","Toyota","Japan","Coupe","Standard",1984],["CR-V","Honda","Japan","SUV","Standard",1995],["S2000","Honda","Japan","Convertible","Premium",1999],["Impreza","Subaru","Japan","Sedan","Standard",1992],["Forester","Subaru","Japan","SUV","Standard",1997],["Juke","Nissan","Japan","SUV","Budget",2010],["370Z","Nissan","Japan","Coupe","Premium",2008],["Vitara","Suzuki","Japan","SUV","Budget",1988],
+["Santa Fe","Hyundai","South Korea","SUV","Standard",2000],["Sonata","Hyundai","South Korea","Sedan","Standard",1985],["Sorento","Kia","South Korea","SUV","Standard",2002],["Stinger","Kia","South Korea","Sedan","Premium",2017],["EV6","Kia","South Korea","SUV","Standard",2021,1],["G80","Genesis","South Korea","Sedan","Premium",2016],
+["GT","Ford","USA","Coupe","Supercar",2004],["Fiesta","Ford","USA","Hatchback","Budget",1976],["Durango","Dodge","USA","SUV","Standard",1997],["DMC-12","DeLorean","USA","Coupe","Premium",1981],["Model X","Tesla","USA","SUV","Premium",2015,1],
+["Beetle","Volkswagen","Germany","Sedan","Budget",1938],["Polo","Volkswagen","Germany","Hatchback","Budget",1975],["Passat","Volkswagen","Germany","Sedan","Standard",1973],["Tiguan","Volkswagen","Germany","SUV","Standard",2007],["ID.4","Volkswagen","Germany","SUV","Standard",2020,1],
+["Boxster","Porsche","Germany","Convertible","Premium",1996],["Panamera","Porsche","Germany","Sedan","Luxury",2009],["918 Spyder","Porsche","Germany","Convertible","Supercar",2013],["5 Series","BMW","Germany","Sedan","Premium",1972],["7 Series","BMW","Germany","Sedan","Luxury",1977],["i8","BMW","Germany","Coupe","Supercar",2014],["i3","BMW","Germany","Hatchback","Premium",2013,1],
+["E-Class","Mercedes-Benz","Germany","Sedan","Premium",1993],["300 SL","Mercedes-Benz","Germany","Coupe","Luxury",1954],["AMG GT","Mercedes-Benz","Germany","Coupe","Supercar",2014],["A3","Audi","Germany","Hatchback","Premium",1996],["TT","Audi","Germany","Coupe","Premium",1998],["Q5","Audi","Germany","SUV","Premium",2008],
+["Testarossa","Ferrari","Italy","Coupe","Supercar",1984],["Enzo","Ferrari","Italy","Coupe","Supercar",2002],["458 Italia","Ferrari","Italy","Coupe","Supercar",2009],["Miura","Lamborghini","Italy","Coupe","Supercar",1966],["Diablo","Lamborghini","Italy","Coupe","Supercar",1990],["Gallardo","Lamborghini","Italy","Coupe","Supercar",2003],["Huracan","Lamborghini","Italy","Coupe","Supercar",2014],
+["Zonda","Pagani","Italy","Coupe","Supercar",1999],["GranTurismo","Maserati","Italy","Coupe","Luxury",2007],["Giulia","Alfa Romeo","Italy","Sedan","Premium",1962],["Panda","Fiat","Italy","Hatchback","Budget",1980],["Stratos","Lancia","Italy","Coupe","Supercar",1973],
+["205","Peugeot","France","Hatchback","Budget",1983],["DS","Citroen","France","Sedan","Premium",1955],["2CV","Citroen","France","Sedan","Budget",1948],
+["Phantom","Rolls-Royce","UK","Sedan","Luxury",1925],["Ghost","Rolls-Royce","UK","Sedan","Luxury",2009],["Evoque","Land Rover","UK","SUV","Premium",2011],["F-Type","Jaguar","UK","Coupe","Luxury",2013],["XJ","Jaguar","UK","Sedan","Luxury",1968],["DB11","Aston Martin","UK","Coupe","Luxury",2016],["720S","McLaren","UK","Coupe","Supercar",2017],["Esprit","Lotus","UK","Coupe","Supercar",1976],
+["240","Volvo","Sweden","Sedan","Standard",1974],["900","Saab","Sweden","Hatchback","Premium",1978],["Dolphin","BYD","China","Hatchback","Budget",2021,1]];
 const CARS=RAW.map(r=>({name:r[1]+" "+r[0],brand:r[1],country:r[2],body:r[3],cls:r[4],year:r[5],ev:!!r[6]}));
+const OLD=RAW.findIndex(r=>r[0]==="Celica"),NEW_FROM=30; // day index 30 = 8 January 2027
+// Arabic spellings, so players can type "تويوتا كورولا". Names without an entry still match in Latin letters.
+const AR_BRAND={Toyota:"تويوتا",Lexus:"لكزس ليكزس",Nissan:"نيسان",Honda:"هوندا",Mazda:"مازدا",Mitsubishi:"ميتسوبيشي متسوبيشي",Suzuki:"سوزوكي",Subaru:"سوبارو",Hyundai:"هيونداي هونداي هيوندي",Kia:"كيا",Genesis:"جينيسيس جنسس",Ford:"فورد",Chevrolet:"شيفروليه شفر شيفورليه",Dodge:"دودج",Jeep:"جيب",Cadillac:"كاديلاك كدلك",Hummer:"همر هامر",GMC:"جمس جي ام سي",Tesla:"تسلا تيسلا",DeLorean:"ديلوريان",Rivian:"ريفيان",Lucid:"لوسيد",Volkswagen:"فولكسفاجن فولكس واجن",Porsche:"بورش بورشه",BMW:"بي ام دبليو بمو",Audi:"اودي","Mercedes-Benz":"مرسيدس بنز",Ferrari:"فيراري",Lamborghini:"لامبورجيني لمبرجيني لامبورغيني",Pagani:"باجاني باغاني",Maserati:"مازيراتي",Fiat:"فيات","Alfa Romeo":"الفا روميو",Lancia:"لانسيا لانشيا",Bugatti:"بوجاتي بوغاتي",Renault:"رينو",Peugeot:"بيجو",Citroen:"ستروين سيتروين","Land Rover":"لاند روفر",Mini:"ميني","Rolls-Royce":"رولز رويس",Bentley:"بنتلي","Aston Martin":"استون مارتن",McLaren:"ماكلارين مكلارين",Jaguar:"جاكوار جاغوار",Lotus:"لوتس",Volvo:"فولفو",Saab:"ساب",BYD:"بي واي دي"};
+const AR_MODEL={Corolla:"كورولا",Camry:"كامري","Land Cruiser":"لاند كروزر",Hilux:"هايلكس هايلوكس",Prius:"بريوس",Supra:"سوبرا",RAV4:"راف فور راف4",Yaris:"يارس ياريس","FJ Cruiser":"اف جي كروزر",Tacoma:"تاكوما",Celica:"سيليكا",Patrol:"باترول",Sunny:"صني ساني",Altima:"التيما","GT-R":"جي تي ار",Leaf:"ليف",Juke:"جوك",Civic:"سيفيك",Accord:"اكورد",Impreza:"امبريزا",Forester:"فورستر",Pajero:"باجيرو","Lancer Evolution":"لانسر",Jimny:"جيمني",Vitara:"فيتارا",Elantra:"النترا",Tucson:"توسان",Accent:"اكسنت","Santa Fe":"سنتافي سانتا في",Sonata:"سوناتا","Ioniq 5":"ايونيك",Sportage:"سبورتاج",Picanto:"بيكانتو",Sorento:"سورنتو",Stinger:"ستينجر ستنجر",Mustang:"موستنج موستانج","Mustang Mach-E":"موستنج موستانج",Bronco:"برونكو",Focus:"فوكس",Explorer:"اكسبلورر",Fiesta:"فييستا فيستا",Corvette:"كورفيت",Camaro:"كامارو كمارو",Suburban:"سوبربان",Silverado:"سلفرادو سيلفرادو",Challenger:"تشالنجر",Charger:"تشارجر",Viper:"فايبر",Durango:"دورانجو",Wrangler:"رانجلر رانغلر","Grand Cherokee":"جراند شيروكي",Escalade:"اسكاليد","Model S":"موديل اس","Model 3":"موديل 3","Model Y":"موديل واي","Model X":"موديل اكس",Cybertruck:"سايبرتراك سايبر",Golf:"جولف غولف",Beetle:"بيتل خنفساء",Polo:"بولو",Passat:"باسات",Tiguan:"تيجوان",Transporter:"ترانسبورتر",Cayenne:"كايين",Taycan:"تايكان",Boxster:"بوكستر",Panamera:"باناميرا","3 Series":"الفئة 3","5 Series":"الفئة 5","7 Series":"الفئة 7","G-Class":"جي كلاس جي واغن","S-Class":"اس كلاس","C-Class":"سي كلاس","E-Class":"اي كلاس",Testarossa:"تيستاروسا",Enzo:"انزو",LaFerrari:"لا فيراري",Countach:"كونتاش",Aventador:"افنتادور",Urus:"اوروس",Miura:"ميورا",Diablo:"ديابلو",Gallardo:"جالاردو",Huracan:"هوراكان",Zonda:"زوندا",Giulia:"جوليا",Panda:"باندا",Veyron:"فيرون",Chiron:"شيرون",Clio:"كليو","Range Rover":"رنج روفر رينج",Evoque:"ايفوك رنج روفر",Cooper:"كوبر",Cullinan:"كولينان",Phantom:"فانتوم",Ghost:"جوست",Dolphin:"دولفين",Seal:"سيل"};
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[-.]/g,"");
+CARS.forEach((c,i)=>{c.find=norm(`${c.name} ${AR_BRAND[c.brand]||""} ${AR_MODEL[RAW[i][0]]||""}`)});
 const REG={Japan:"Asia","South Korea":"Asia",China:"Asia",USA:"America",Germany:"Europe",Italy:"Europe",France:"Europe",UK:"Europe",Sweden:"Europe"};
 const BG={Sedan:"car",Hatchback:"car",Coupe:"sport",Convertible:"sport",SUV:"util",Pickup:"util",Van:"util"};
 const CL=["Budget","Standard","Premium","Luxury","Supercar"];
@@ -311,7 +329,16 @@ const order=(c,len,salt)=>{const r=rng(9173+c*7919+salt*104729),a=Array.from({le
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const dayIdx=Math.max(0,Math.round((today-START)/864e5));
 const pool=id=>CARS.filter(CATS.find(x=>x.id===id).f);
-const dailyFor=id=>{const p=pool(id),salt=CATS.findIndex(x=>x.id===id);return p[order(Math.floor(dayIdx/p.length),p.length,salt)[dayIdx%p.length]]};
+const dailyFor=id=>{
+  const salt=CATS.findIndex(x=>x.id===id),all=pool(id),old=all.filter(c=>CARS.indexOf(c)<OLD);
+  const pick=(p,d,s)=>p[order(Math.floor(d/p.length),p.length,s)[d%p.length]];
+  if(dayIdx<NEW_FROM)return pick(old,dayIdx,salt);
+  const d=dayIdx-NEW_FROM,n=all.length;
+  if(d>=n)return pick(all,d,salt+50);
+  // first round of the bigger list: cars from the 30 days before it come last
+  const seen=new Set(Array.from({length:NEW_FROM},(_,i)=>pick(old,i,salt))),o=order(0,n,salt+50).map(i=>all[i]);
+  return [...o.filter(c=>!seen.has(c)),...o.filter(c=>seen.has(c))][d];
+};
 let cat="all";try{const c=localStorage.getItem("cardle-cat");if(CATS.some(x=>x.id===c))cat=c}catch(e){}
 const dkey=()=>cat==="all"?dayIdx:cat+":"+dayIdx;
 const catName=()=>L().cats[CATS.findIndex(x=>x.id===cat)];
@@ -340,6 +367,9 @@ const drawRows=()=>{
   $('left').textContent=catName()+' · '+(over?(guesses.at(-1)===target.name?T('solved',{n:guesses.length}):T('out')):T('left',{n:l}));
 };
 const nextIn=()=>{const t=new Date(today);t.setDate(t.getDate()+1);const s=Math.max(0,Math.floor((t-new Date())/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+const newDay=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())>today};
+// A tab left open overnight picks up the new car, unless a round is half played.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&(over||!guesses.length))location.reload()});
 let timer=null;
 const finish=()=>{
   const win=guesses.at(-1)===target.name;
@@ -348,7 +378,7 @@ const finish=()=>{
   $('guessBox').style.display='none';
   const msg=win?T('win'):T('was',{c:target.name});
   after.innerHTML=`<p class="note"><b>${esc(msg)}</b></p>`+(mode==="daily"?`<a class="btn" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a><button class="btn" id="share">${esc(T('share'))}</button><button class="btn ghost" id="toFree">${esc(T('pp'))}</button><p class="note">${esc(T('nin'))} <b id="cd">${nextIn()}</b></p>`:`<a class="btn" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a><button class="btn" id="again">${esc(T('next'))}</button>`);
-  if(mode==="daily"){clearInterval(timer);timer=setInterval(()=>{const e=$('cd');if(e)e.textContent=nextIn()},1000)}
+  if(mode==="daily"){clearInterval(timer);timer=setInterval(()=>{const e=$('cd');if(newDay()){clearInterval(timer);location.reload()}else if(e)e.textContent=nextIn()},1000)}
 };
 const record=()=>{
   if(mode!=="daily")return;
@@ -366,9 +396,9 @@ const guess=n=>{
 };
 let hi=0;
 const showOpts=()=>{
-  const v=q.value.trim().toLowerCase();
+  const v=norm(q.value).trim();
   if(!v){opts.innerHTML='';return}
-  const m=CARS.filter(c=>!guesses.includes(c.name)&&(c.name.toLowerCase().includes(v)||c.country.toLowerCase().startsWith(v))).slice(0,6);
+  const m=CARS.filter(c=>!guesses.includes(c.name)&&(v.split(/\s+/).every(w=>c.find.includes(w))||norm(c.country).startsWith(v)||norm(TV('co',c.country)).startsWith(v))).slice(0,6);
   hi=0;opts.innerHTML=m.map((c,i)=>`<button class="opt${i===0?' on':''}" role="option" data-n="${esc(c.name)}">${esc(c.name)}<span>${esc(TV('co',c.country))}</span></button>`).join('');
 };
 q.addEventListener('input',showOpts);
@@ -399,11 +429,13 @@ after.addEventListener('click',async e=>{
   if(e.target.id==='share'){
     const win=guesses.at(-1)===target.name;
     const em={g:"🟩",y:"🟨","":"⬛"};
-    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+(/^https?:/.test(location.origin)&&!/claude/.test(location.hostname)?'\n'+location.origin:'');
-    try{await navigator.clipboard.writeText(txt);e.target.textContent=T('copied')}catch(err){e.target.textContent="Copy failed";const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
+    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+'\n'+SHARE_URL;
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt});return}catch(err){if(err.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(txt);e.target.textContent=T('copied')}catch(err){const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
   }
 });
 
+const SHARE_URL='https://playcarclue.to/'; // the itch.io frame has its own address, so results link to the site
 const openD=id=>{if(id==='stats')drawStats();$(id).classList.add('open')};
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.classList.remove('open')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
@@ -411,7 +443,7 @@ $('helpB').addEventListener('click',()=>openD('help'));
 $('statB').addEventListener('click',()=>openD('stats'));
 const drawStats=()=>{
   const pct=S.played?Math.round(S.wins/S.played*100):0;
-  $('nums').innerHTML=[[S.played,L().s[0]],[pct+"%",L().s[1]],[S.streak,L().s[2]],[S.max,L().s[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('nums').innerHTML=[[S.played,L().s[0]],[pct+"%",L().s[1]],[S.last>=dayIdx-1?S.streak:0,L().s[2]],[S.max,L().s[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   const mx=Math.max(1,...S.dist),cur=cat==="all"&&S.days[dayIdx]&&S.days[dayIdx].done&&guesses.at(-1)===target.name?guesses.length-1:-1;
   $('dist').innerHTML=S.dist.map((v,i)=>`<div>${i+1}<i class="${i===cur?'on':''}" style="width:${Math.max(8,v/mx*100)}%">${v}</i></div>`).join('');
 };

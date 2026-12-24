@@ -1,6 +1,9 @@
 /* Shared behaviour for the sample sites.
-   Add ?c=sa to any link for the Saudi version (riyals, Riyadh). Default is Amman (dinars). */
-const SA = new URLSearchParams(location.search).get('c') === 'sa';
+   Add ?c=sa to any link for the Saudi version (riyals, Riyadh). Default is Amman (dinars).
+   Add ?n=<shop name> to show the sample under that shop's name (a proposal, and it says so on top). */
+const QUERY = new URLSearchParams(location.search);
+const SA = QUERY.get('c') === 'sa';
+const SHOP = (QUERY.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const pick = (jo, sa) => (SA ? sa : jo);
@@ -15,7 +18,26 @@ const localNow = () => new Date(Date.now() + 3 * 36e5);
 // Text that differs in the Saudi version: <span data-sa="الرياض">عمّان</span>
 if (SA) {
   $$('[data-sa]').forEach(e => { e.textContent = e.dataset.sa; });
-  $$('a[data-keep]').forEach(a => { a.href += '?c=sa'; });
+  $$('a[data-price]').forEach(a => { a.href += '#sa'; });
+}
+const keep = new URLSearchParams();
+if (SA) keep.set('c', 'sa');
+if (SHOP) keep.set('n', SHOP);
+if (keep.toString()) $$('a[data-keep]').forEach(a => { a.href += '?' + keep; });
+
+// The invented shop name in this sample, and how to swap it for the visitor's own
+const SAMPLE_NAME = $('.top b')?.textContent || '';
+const named = t => (SHOP && SAMPLE_NAME ? t.replaceAll(SAMPLE_NAME, SHOP) : t);
+if (SHOP && SAMPLE_NAME) {
+  $('.top b').textContent = SHOP;
+  document.title = `${SHOP} | نموذج مقترح من كار كلو`;
+  $('.strip').textContent = `نموذج مقترح لـ«${SHOP}» من فريق كار كلو، وليس الموقع الرسمي. الأصناف والأسعار أمثلة.`;
+  $('.pitch h2').textContent = pick(`هيك ممكن يكون موقع «${SHOP}»`, `كذا ممكن يكون موقع «${SHOP}»`);
+}
+if (CARCLUE_WA) {
+  const ask = 'نموذج' + (SHOP ? `: ${SHOP}` : '');
+  $('.pitch .others, main .all')?.insertAdjacentHTML('beforebegin',
+    `<p style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CARCLUE_WA}?text=${encodeURIComponent(ask)}">${pick('احكي معنا واتساب', 'كلمنا واتساب')}</a></p>`);
 }
 
 // "Open now" label: <span data-open="12-24">
@@ -37,6 +59,7 @@ document.body.insertAdjacentHTML('beforeend', `
 
 function whatsapp(text) {
   const d = $('#wa');
+  text = named(text);
   $('.wa-m', d).textContent = text;
   // No number on purpose: this is a sample, so WhatsApp asks the visitor who to send it to.
   $('.wa-f a', d).href = 'https://wa.me/?text=' + encodeURIComponent(text);
