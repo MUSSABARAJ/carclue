@@ -8,19 +8,20 @@
 <meta name="description" content="CarClue is a free daily car guessing game in 32 languages. Guess the hidden car in 6 tries using brand, country, body, class and year clues. New car every day, with Supercars, JDM, Classics and Electric categories.">
 <meta property="og:title" content="CarClue – the daily car guessing game">
 <meta property="og:description" content="Guess the hidden car in 6 tries. New car every day. Can you beat my score?">
-<meta property="og:image" content="https://getcarclue.com/og-image.png">
-<meta property="og:url" content="https://getcarclue.com/">
-<link rel="canonical" href="https://getcarclue.com/">
+<meta property="og:image" content="https://playcarclue.to/og-image.png">
+<meta property="og:url" content="https://playcarclue.to/">
+<link rel="canonical" href="https://playcarclue.to/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15171c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='14' width='58' height='36' rx='7' fill='%23f4f1e6' stroke='%2315171c' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Impact,Arial' font-weight='900' font-size='26' fill='%2315171c'%3EC%3C/text%3E%3C/svg%3E">
-<!-- ADSENSE: after Google approves your site, paste the AdSense <script> code it gives you on the line below -->
+<meta name="google-adsense-account" content="ca-pub-2073979957196071">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2073979957196071" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"CarClue","alternateName":"CarClue Daily Car Guessing Game","url":"https://getcarclue.com/","description":"CarClue is a free daily car guessing game in the style of Wordle. Guess the hidden car in six tries from brand, country, body, class and launch-year clues. A new car every day, plus Supercars, JDM, American, European, SUV, Classic and Electric categories, in 32 languages.","genre":["Puzzle","Trivia","Word game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","ar","es","fr","de","ja","zh","hi","pt","it","ru","tr","id","ko","bn","ur","fa","vi","th","pl","nl","uk","ms","tl","sw","am","ha","yo","ig","zu","so","af"],"author":{"@type":"Person","name":"Mussab Jawad Alaraj"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"CarClue","alternateName":"CarClue Daily Car Guessing Game","url":"https://playcarclue.to/","description":"CarClue is a free daily car guessing game in the style of Wordle. Guess the hidden car in six tries from brand, country, body, class and launch-year clues. A new car every day, plus Supercars, JDM, American, European, SUV, Classic and Electric categories, in 32 languages.","genre":["Puzzle","Trivia","Word game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","ar","es","fr","de","ja","zh","hi","pt","it","ru","tr","id","ko","bn","ur","fa","vi","th","pl","nl","uk","ms","tl","sw","am","ha","yo","ig","zu","so","af"],"author":{"@type":"Person","name":"Mussab Jawad Alaraj"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is CarClue?","acceptedAnswer":{"@type":"Answer","text":"CarClue is a free daily car guessing game in the style of Wordle. Each day there is one hidden car and you have six tries to guess it. Every guess reveals coloured clues comparing brand, country, body type, class and launch year."}},{"@type":"Question","name":"Is CarClue free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. CarClue is completely free to play in your web browser, with no download or sign-up required."}},{"@type":"Question","name":"How often is there a new car?","acceptedAnswer":{"@type":"Answer","text":"A new mystery car is released every day at midnight. There is also an unlimited practice mode and separate daily cars for categories such as Supercars, JDM, Classics and Electric."}},{"@type":"Question","name":"What languages does CarClue support?","acceptedAnswer":{"@type":"Answer","text":"CarClue is available in 32 languages, including English, Arabic, Spanish, French, Chinese, Hindi, Swahili, Amharic, Hausa, Yoruba and Zulu."}}]}
@@ -59,11 +60,22 @@ button{font:inherit}
 .modes{max-width:680px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px}
 .mode{flex:1;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font-weight:600;cursor:pointer}
 .mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.site-nav{max-width:680px;margin:10px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center}
+.site-nav a{color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+.site-nav a:hover,.site-nav a[aria-current=page]{color:var(--yel)}
 </style>
 <header class="top">
   <h1 class="plate" aria-label="CarClue"><small>DAILY</small>CARCLUE</h1>
   <div class="tbtns"><select id="lang" class="lsel" aria-label="Language"></select><button class="ic" id="helpB" aria-label="How to play">?</button><button class="ic" id="statB" aria-label="Statistics">▤</button></div>
 </header>
+<nav class="site-nav" aria-label="Site">
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="guides.html">Guides</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Use</a>
+  <a href="contact.html">Contact</a>
+</nav>
 <style>
 .cats{max-width:680px;margin:10px auto 0;padding:0 16px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 .cats::-webkit-scrollbar{display:none}
@@ -188,6 +200,12 @@ button{font:inherit}
 .dist i.on{background:var(--grn);color:#0c2416}
 .close{float:right;margin:-6px -6px 0 0}
 footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+.guide{max-width:680px;margin:30px auto 0;padding:0 16px;color:var(--mute);font-size:15px;line-height:1.7}
+.guide h2{color:var(--ink);font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:22px 0 8px}
+.guide h3{color:var(--ink);font-size:16px;margin:16px 0 6px}
+.guide p,.guide li{margin:0 0 12px}
+.guide a{color:var(--yel)}
+.guide ul{padding-left:18px;margin:0 0 12px}
 </style>
 <div class="dlg" id="help" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="card">
   <button class="ic close" data-x aria-label="Close">✕</button>
@@ -209,14 +227,41 @@ footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px 
 </div></div>
 
 <div id="ad-slot" style="max-width:680px;margin:18px auto 0;padding:0 16px"><!-- ADSENSE: optional display ad unit goes here --></div>
-<section style="max-width:680px;margin:30px auto 0;padding:0 16px;color:var(--mute);font-size:14px;line-height:1.7">
-  <h2 style="color:var(--ink);font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0 0 6px">About CarClue</h2>
-  <p style="margin:0 0 12px"><b style="color:var(--ink)">CarClue</b> is a free daily car guessing game in the style of Wordle. Every day there is one hidden car, and you get six tries to find it. Each guess reveals colour-coded clues — green for an exact match, yellow for close — comparing the car's brand, country, body type, class and launch year, with up and down arrows for the year.</p>
-  <p style="margin:0 0 12px">Beat the daily car, keep your streak alive, and share your result as an emoji grid. Prefer a theme? Play category modes for <b style="color:var(--ink)">Supercars, JDM, American, European, SUVs, Classics and Electric</b> cars, each with its own daily puzzle, plus an unlimited practice mode. CarClue runs free in any browser, needs no download or sign-up, and is available in 32 languages.</p>
-  <h2 style="color:var(--ink);font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0 0 6px">How to play</h2>
-  <p style="margin:0">Type the name of any car and submit your guess. The tiles show how close you are on each clue. Use the hints to narrow down the brand, era and body style until you crack today's car in six guesses or fewer. A brand-new mystery car arrives every day at midnight.</p>
+<section class="guide" id="guides">
+  <h2>How to Play CarClue</h2>
+  <p><b style="color:var(--ink)">CarClue</b> is a free daily car guessing game created by Mussab Jawad Alaraj. Every day the site hides one production car. You have six guesses. Type a name, choose it from the list, and read the five tiles: brand, country, body, class and launch year. Green means an exact match. Yellow means close — the same region, a similar body family, one class away, or a year within five years. The arrow on the year tile tells you whether the hidden car launched later (↑) or earlier (↓).</p>
+  <p>Daily mode gives every player the same car until local midnight. Category chips for Supercars, JDM, American, European, SUVs and trucks, Classics and Electric each hide their own daily car. Practice mode draws unlimited cars if you want to train. Progress stays in your browser; there is no account. The longer rules, worked examples and era notes live on the <a href="guides.html">Guides</a> page.</p>
+  <h2>Strategy tips for guessing cars by specs</h2>
+  <p>The board never shows a photograph until the round ends, so treat each guess as a specification test. Open with a familiar car from a large manufacturer — a Corolla, Civic, Golf or Focus — rather than the rarest supercar you know. That first row tells you which continent to stay on and whether the answer sits in the everyday part of the class ladder.</p>
+  <ul>
+    <li><b style="color:var(--ink)">Origin.</b> A yellow country tile means Asia, America or Europe. Stay inside that region on the next guess. Japan, South Korea and China share the Asia group; Germany, Italy, France, the UK and Sweden share Europe.</li>
+    <li><b style="color:var(--ink)">Layout and body.</b> Yellow body means a neighbouring shape: sedan with hatchback, coupe with convertible, or SUV with pickup and van. Once Body turns green, stop changing silhouette.</li>
+    <li><b style="color:var(--ink)">Class and era.</b> Classes run Budget → Standard → Premium → Luxury → Supercar. Move one step at a time. Use the year arrow to change decade: a 1960s coupe is a poor follow-up to a 2010s electric SUV unless other tiles already point there.</li>
+    <li><b style="color:var(--ink)">Engine clues in memory.</b> The game does not print horsepower, but remembering typical layouts still helps. Classic European and American sports cars are often front-engine coupes; late-1980s and 1990s Japanese performance cars cluster in Premium and Supercar; modern EVs almost always carry recent launch years.</li>
+  </ul>
+  <h2>Automotive history and iconic eras</h2>
+  <p>CarClue’s catalogue is a short timeline of production cars. The Chevrolet Suburban nameplate reaches back to 1935, and early Land Cruiser and Patrol launches in 1951 sit in the same utility tradition. The 1950s add the Corvette (1953) and Fiat 500 (1957). The 1960s poster-car years include the E-Type, DB5, 911 and Mustang. The 1970s pair oil-shock hatchbacks such as the Golf with theatre such as the Countach. The 1980s and 1990s bring JDM confidence — NSX, MX-5, Lancer Evolution — and the SUV boom. The 2000s add the Veyron and R8. From the Leaf (2010) and Model S (2012) onward, electric cars become regular daily answers. Knowing the decade makes the year tile far more useful than memorising every badge.</p>
+  <h2>FAQ</h2>
+  <h3>Is CarClue free?</h3>
+  <p>Yes. It runs in the browser with no download or sign-up. Ads may appear so the site can stay free. Cookie choices are explained in the <a href="privacy.html">Privacy Policy</a>.</p>
+  <h3>Why is the year different from the generation I know?</h3>
+  <p>The year is the first launch of the model name, not a later facelift. Classes are puzzle groups, not official price bands.</p>
+  <h3>Where is my streak saved?</h3>
+  <p>On your device, in localStorage. Clearing site data resets progress. There is no player account on our servers.</p>
+  <h3>Who publishes the game?</h3>
+  <p>Mussab Jawad Alaraj in Amman, Jordan. Read <a href="about.html">About</a>, the <a href="terms.html">Terms of Use</a>, or write through <a href="contact.html">Contact</a>.</p>
 </section>
-<footer><nav style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px"><a href="about.html" style="color:var(--ink)">About</a><a href="privacy.html" style="color:var(--ink)">Privacy</a><a href="contact.html" style="color:var(--ink)">Contact</a></nav><b style="color:var(--ink)">Intellectual Property Rights – Mussab Jawad Alaraj</b><br>© 2026 Mussab Jawad Alaraj. All rights reserved. The CarClue name, design, artwork, code and puzzle content are the property of Mussab Jawad Alaraj and may not be copied, reproduced or redistributed without written permission.<br>CarClue is an independent game, not affiliated with any car maker. Brand and model names belong to their owners.</footer>
+<footer>
+  <nav class="site-nav" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="guides.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <b style="color:var(--ink)">Intellectual Property Rights – Mussab Jawad Alaraj</b><br>© 2026 Mussab Jawad Alaraj. All rights reserved. The CarClue name, design, artwork, code and puzzle content are the property of Mussab Jawad Alaraj and may not be copied, reproduced or redistributed without written permission.<br>CarClue is an independent game, not affiliated with any car maker. Brand and model names belong to their owners.
+</footer>
 
 <script>
 {

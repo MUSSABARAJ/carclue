@@ -1,3 +1,10 @@
 User-agent: *
 Allow: /
-Sitemap: https://getcarclue.com/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://playcarclue.to/sitemap.xml
