@@ -16,8 +16,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;700&display=swap">
 <link rel="stylesheet" href="shared.css">
 <style>
-:root{--head:"El Messiri",Tahoma,sans-serif;--body:Tajawal,Tahoma,sans-serif;--bg:#fff;--ink:#111;--btn:#111;--btn-ink:#fff}
-.btn[href^="https://wa.me/"]::before{content:"★";content:"★"/"";color:#ffd447;font-size:22px;line-height:1}
+:root{--head:"El Messiri",Tahoma,sans-serif;--body:Tajawal,Tahoma,sans-serif;--bg:#fff;--ink:#111;--btn-ink:#111}
+/* زر واتساب على شكل نجمة */
+.btn[href^="https://wa.me/"]{width:230px;height:218px;padding:14px 58px 0;border-radius:24px;text-align:center;line-height:1.35;font-size:19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 190'%3E%3Cpath d='M100.0 8.0L130.6 57.9L187.5 71.6L149.5 116.1L154.1 174.4L100.0 152.0L45.9 174.4L50.5 116.1L12.5 71.6L69.4 57.9z' fill='%23ffd447' stroke='%23ffd447' stroke-width='14' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 h1{font-size:clamp(34px,5vw,58px);margin-bottom:10px}
 .all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
 .all a{text-decoration:none}.all img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:18px;margin-bottom:12px}
