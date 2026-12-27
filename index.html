@@ -86,6 +86,7 @@ button{font:inherit}
 .cat[aria-pressed=true]{background:linear-gradient(#ffd76a,#f5b82a);color:#15171c;border-color:transparent}
 .cat:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 </style>
+<p class="contest" id="contest" hidden></p>
 <div class="modes"><button class="mode" id="mDaily" aria-pressed="true"><span data-i="d">Daily</span> #<span id="dno">1</span></button><button class="mode" id="mFree" aria-pressed="false"><span data-i="p">Practice</span> ∞</button></div>
 <div class="cats" id="cats" aria-label="Car categories"></div>
 
@@ -158,6 +159,10 @@ button{font:inherit}
 .hintT:empty{display:none}
 .chal{max-width:680px;margin:10px auto 0;padding:10px 16px;text-align:center;font-weight:800;color:#15171c;background:linear-gradient(#ffd76a,#f5b82a);border-radius:12px}
 .chal:empty{display:none}
+.contest{box-sizing:border-box;max-width:648px;margin:12px auto 0;padding:10px 14px;border:1.5px solid var(--yel);border-radius:12px;background:var(--panel);color:var(--ink);font-size:14px;line-height:1.5;text-align:center}
+.contest[hidden]{display:none}
+.contest a{display:inline-block;padding:4px 6px;color:var(--yel);font-weight:700}
+@media(max-width:680px){.contest{margin-inline:16px}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .badges span{padding:6px 10px;border-radius:999px;background:var(--tile);font-weight:800;font-size:13px;opacity:.35}
 .badges span.on{opacity:1;background:linear-gradient(#ffd76a,#f5b82a);color:#15171c}
@@ -511,7 +516,7 @@ after.addEventListener('click',async e=>{
   if(e.target.id==='share'){
     const win=guesses.at(-1)===target.name;
     const em={g:"🟩",y:"🟨","":"⬛"};
-    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6${hinted?' 💡':''} 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+'\n'+SHARE_URL;
+    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6${hinted?' 💡':''} 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+'\n#CarClue\n'+SHARE_URL;
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt});return}catch(err){if(err.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(txt);e.target.textContent=T('copied')}catch(err){const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
   }
@@ -538,7 +543,17 @@ const drawCats=()=>{catsEl.innerHTML=CATS.map(c=>{const st=S.days[c.id==="all"?d
 catsEl.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;try{localStorage.setItem("cardle-cat",cat)}catch(err){}start(mode);b.scrollIntoView({block:'nearest',inline:'nearest'})});
 const lsel=$('lang');
 lsel.innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${esc(v.nm)}</option>`).join('');
+// Contest line, shown only while the contest in rules.html runs (Amman time) and only in the two languages its rules exist in.
+const CONTEST={from:Date.parse('2026-12-15T00:00:00+03:00'),to:Date.parse('2027-01-15T00:00:00+03:00'),
+  en:['🏁 Contest until 14 January: post your daily result publicly with #CarClue to enter the draw. 18+, Arab League residents.','Prizes and rules','rules.html'],
+  ar:['🏁 مسابقة لغاية 14 يناير: انشر نتيجتك اليومية على حساب عام مع \u2066#CarClue\u2069 وادخل السحب. لعمر 18+ بالدول العربية.','الجوائز والشروط','rules.html#ar']};
+const drawContest=()=>{
+  const c=CONTEST[LG],now=Date.now(),on=!!c&&now>=CONTEST.from&&now<CONTEST.to;
+  $('contest').hidden=!on;
+  if(on)$('contest').innerHTML=`${esc(c[0])} <a href="${c[2]}">${esc(c[1])}</a>`;
+};
 const applyLang=()=>{
+  drawContest();
   const h=document.documentElement;h.lang=LG;h.dir=L().rtl?"rtl":"ltr";lsel.value=LG;
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
   $('heads').innerHTML=L().h.map(x=>`<div>${esc(x)}</div>`).join('');
