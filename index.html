@@ -409,7 +409,13 @@ const dkey=()=>cat==="all"?dayIdx:cat+":"+dayIdx;
 const catName=()=>L().cats[CATS.findIndex(x=>x.id===cat)];
 const KEY="cardle-v1";
 let S={days:{},played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:-2};
-try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)S=Object.assign(S,o)}catch(e){}
+// Saved progress can be damaged or from an old version: keep what is usable instead of failing to start
+const readSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||typeof o!=="object")return;
+  const n=v=>Number.isInteger(v)&&v>=0?v:0,days={},names=new Set(CARS.map(c=>c.name));
+  Object.entries(o.days&&typeof o.days==="object"?o.days:{}).forEach(([k,d])=>{if(d&&Array.isArray(d.g))days[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});
+  S={days,played:n(o.played),wins:n(o.wins),streak:n(o.streak),max:n(o.max),dist:[0,1,2,3,4,5].map(i=>n(o.dist&&o.dist[i])),last:Number.isInteger(o.last)?o.last:-2}}catch(e){}};
+readSave();
+addEventListener('storage',e=>{if(e.key===KEY)readSave()}); // another open window finished a game: don't save older numbers over it
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let mode="daily",target=null,guesses=[],over=false,hinted=false,chalN=null;
 const SHAPES={
