@@ -132,7 +132,7 @@ const PATCH = {'index.html': [
       const garage = await p.evaluate(() => { try { return {ok: true, keys: Object.keys(__cc.S.days), late: Object.keys(__cc.S.late || {}), cars: __cc.garage().length}; } catch (e) { return {ok: false, error: e.message}; } });
       G.damagedSaves.push({save: v, gameStarts: ok, errors: errs.length, garage}); await c.close();
       assert(ok && errs.length === 0 && garage.ok, 'damaged save not recovered: ' + v + ' ' + JSON.stringify({ok, errs, garage}));
-      const expectKeys = {'{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}': ['5']}[v] || (v.includes('"bad"') ? ['20'] : []);
+      const expectKeys = {'{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}': ['5']}[v] || (v.includes('"bad"') ? ['20', '99999', 'ev:99999'] : []) // a future-dated round is kept (a clock set back must not lose it) but garage() ignores it;
       assert.deepEqual([garage.keys, garage.late], [expectKeys, []], 'unexpected saved keys for ' + v);
     }
   }
