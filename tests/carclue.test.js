@@ -160,7 +160,7 @@ const PATCH = {'index.html': [
   // ---------- F. accessibility (axe-core) ----------
   {
     const c = await ctx({viewport: {width: 1366, height: 768}}); const p = await open(c); await closeHelp(p);
-    await p.addScriptTag({path: path.join(__dirname, 'node_modules/axe-core/axe.min.js')});
+    await p.addScriptTag({path: (() => { try { return require.resolve('axe-core/axe.min.js'); } catch (e) { return path.join(__dirname, 'node_modules/axe-core/axe.min.js'); } })()});
     const run = async () => { const r = await p.evaluate(async () => await axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']})); return r.violations.map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help, sample: v.nodes[0] && v.nodes[0].target.join(' ')})); };
     R.a11y.en = await run();
     await p.selectOption('#lang', 'ar'); await p.waitForTimeout(100); R.a11y.ar = await run();
