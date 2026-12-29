@@ -94,7 +94,7 @@ const PATCH = {'index.html': [
     await p.selectOption('#lang', 'ar'); await p.waitForTimeout(100);
     await p.evaluate(() => { window.__shared = []; navigator.share = d => { window.__shared.push(d.text); return Promise.resolve(); }; });
     const target = await p.evaluate(() => __cc.target.name);
-    await p.fill('#q', target.slice(0, 5)); await p.waitForTimeout(100);
+    await p.fill('#q', target); await p.waitForTimeout(100); // the full name: a short prefix can match more cars than the suggestion list shows (Toyota RAV4 on 30 Dec)
     const opts = await p.$$eval('#opts .opt', o => o.map(x => x.textContent.trim()));
     const idx = opts.findIndex(o => o.includes(target)); await (await p.$$('#opts .opt'))[idx >= 0 ? idx : 0].click(); await p.waitForTimeout(600);
     await p.waitForSelector('#share', {timeout: 5000});
@@ -126,14 +126,15 @@ const PATCH = {'index.html': [
     G.damagedSaves = [];
     for (const v of ['{"days":null,"dist":null}', '[1,2]', '"text"', '{broken', '{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}',
       // keys that are not day numbers (a garage/stats crash on an earlier build): they must be dropped, and the garage must still open
-      '{"days":{"bad":{"g":["Toyota Corolla"],"done":true},"-1":{"g":[],"done":true},"euro:x":{"g":[],"done":true},"nope:5":{"g":[],"done":true},"ev:99999":{"g":[],"done":true},"99999":{"g":[],"done":true},"20":{"g":["Toyota Corolla"],"done":true}},"late":{"abc":{"g":[],"done":true}}}']) {
+      '{"days":{"bad":{"g":["Toyota Corolla"],"done":true},"-1":{"g":[],"done":true},"euro:x":{"g":[],"done":true},"nope:5":{"g":[],"done":true},"ev:99999":{"g":[],"done":true},"99999":{"g":["Toyota Corolla"],"done":true,"counted":true},"20":{"g":["Toyota Corolla"],"done":true}},"late":{"abc":{"g":[],"done":true}}}']) {
       const errs = []; const c = await ctx(); await c.addInitScript(v => { if (!sessionStorage.x) { sessionStorage.x = 1; localStorage['cardle-v1'] = v; } }, v); const p = await open(c, '', errs); await closeHelp(p);
       const ok = await p.evaluate(() => !!document.getElementById('q') && !!__cc.target && Array.isArray(__cc.S.dist) && __cc.S.dist.length === 6);
-      const garage = await p.evaluate(() => { try { return {ok: true, keys: Object.keys(__cc.S.days), late: Object.keys(__cc.S.late || {}), cars: __cc.garage().length}; } catch (e) { return {ok: false, error: e.message}; } });
+      const garage = await p.evaluate(() => { try { return {ok: true, keys: Object.keys(__cc.S.days), late: Object.keys(__cc.S.late || {}), cars: __cc.garage().length, futureCounted: !!(__cc.S.days['99999'] && __cc.S.days['99999'].counted)}; } catch (e) { return {ok: false, error: e.message}; } });
       G.damagedSaves.push({save: v, gameStarts: ok, errors: errs.length, garage}); await c.close();
       assert(ok && errs.length === 0 && garage.ok, 'damaged save not recovered: ' + v + ' ' + JSON.stringify({ok, errs, garage}));
       const expectKeys = {'{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}': ['5']}[v] || (v.includes('"bad"') ? ['20', '99999', 'ev:99999'] : []) // a future-dated round is kept (a clock set back must not lose it) but garage() ignores it;
       assert.deepEqual([garage.keys, garage.late], [expectKeys, []], 'unexpected saved keys for ' + v);
+      if (v.includes('"99999"')) assert(garage.futureCounted, 'a finished round dated after today (device clock set back) lost its counted flag');
     }
   }
 
