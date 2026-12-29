@@ -64,7 +64,8 @@ const DAYS = 400, JOIN_DAY = 100; // JOIN_DAY: the simulated join day of a car a
   // 9. the saved baseline (tests/CarClue daily baseline.json, taken from the live page before V2): days 0..36 in every category, and the main car up to day 120, must match the patched page
   // every frozen cell must be present in the baseline and equal on the patched page: all categories for days 0-36, the main car for days 0-399
   { const base = fs.existsSync(SAVED) ? JSON.parse(fs.readFileSync(SAVED, 'utf8')).days : {}; let cells = 0; const bad = [], missing = []; const cats = Object.keys(v2.pools);
-    for (let d = 0; d < DAYS; d++) for (const k of (d < 37 ? cats : ['all'])) { cells++; const want = base[d] && base[d][k]; if (want === undefined) missing.push([d, k]); else if (v2.t[d][k] !== want) bad.push([d, k, want, v2.t[d][k]]); }
+    const REQUIRED = ['all', 'super', 'jdm', 'usa', 'euro', 'offroad', 'classic', 'ev']; for (const k of REQUIRED) assert(cats.includes(k), 'the page no longer exposes category ' + k);
+    for (let d = 0; d < DAYS; d++) for (const k of (d < 37 ? REQUIRED : ['all'])) { cells++; const want = base[d] && base[d][k]; if (want === undefined) missing.push([d, k]); else if (v2.t[d][k] !== want) bad.push([d, k, want, v2.t[d][k]]); }
     R.savedBaseline = {file: SAVED, cellsChecked: cells, missing: missing.length, missingSample: missing.slice(0, 5), differences: bad}; }
   await browser.close();
   fs.writeFileSync('results/category-selection-v2.json', JSON.stringify(R, null, 1));
