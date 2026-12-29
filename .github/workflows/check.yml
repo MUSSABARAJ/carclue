@@ -18,7 +18,8 @@ jobs:
       - run: ./build.sh
       - run: npm install --no-save playwright@1.63.0 axe-core@4 @playwright/test@1.63.0 && npx playwright install --with-deps chromium
       # the suites launch the browser Playwright installed; CHROME_PATH overrides the hard-coded /usr/bin/google-chrome
-      - run: sed -i "s#executablePath: *'/usr/bin/google-chrome'#executablePath: process.env.CHROME_PATH || require('playwright').chromium.executablePath()#" tests/*.test.js
+      - run: |
+          sed -i "s#executablePath: *'/usr/bin/google-chrome'#executablePath: process.env.CHROME_PATH || require('playwright').chromium.executablePath()#" tests/*.test.js
       - run: mkdir -p results && node tests/smoke.js
       - run: node tests/crawl.test.js _site
       - run: node tests/carclue.test.js _site results/carclue.json
@@ -29,7 +30,8 @@ jobs:
       # Category Selection V2 must leave days 0-36 exactly as the saved baseline (the page before V2)
       - run: node tests/category-selection.test.js _site _site results/baseline-copy.json
       # ChatGPT's two V3 specs, as written
-      - run: (node tests/serve.js _site 4173 &) && sleep 2 && cd "tests/chatgpt specs" && TEST_BASE_URL=http://127.0.0.1:4173/ npx playwright test --config playwright.config.mjs
+      - run: |
+          (node tests/serve.js _site 4173 &) && sleep 2 && cd "tests/chatgpt specs" && TEST_BASE_URL=http://127.0.0.1:4173/ npx playwright test --config playwright.config.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: test-results, path: results}
