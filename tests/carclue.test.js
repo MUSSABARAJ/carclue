@@ -1,6 +1,6 @@
 // CarClue real-browser test suite (headless Chrome via Playwright). Run: node carclue.test.js <site folder> <results json>
 // Everything here is an actual browser run, not a simulation. External hosts (fonts, ads) are blocked so numbers describe the site itself.
-const path = require('path'), fs = require('fs'), {chromium} = require('playwright'), zlib = require('zlib');
+const assert = require('assert/strict'), path = require('path'), fs = require('fs'), {chromium} = require('playwright'), zlib = require('zlib');
 const {serve} = require('./server');
 const ROOT = path.resolve(process.argv[2] || '_site'), OUT = process.argv[3] || 'results/carclue.json';
 const SHOTS = path.join(path.dirname(OUT), 'shots-carclue'); fs.mkdirSync(SHOTS, {recursive: true});
@@ -131,6 +131,8 @@ const PATCH = {'index.html': [
       const ok = await p.evaluate(() => !!document.getElementById('q') && !!__cc.target && Array.isArray(__cc.S.dist) && __cc.S.dist.length === 6);
       const garage = await p.evaluate(() => { try { return {ok: true, keys: Object.keys(__cc.S.days), late: Object.keys(__cc.S.late || {}), cars: __cc.garage().length}; } catch (e) { return {ok: false, error: e.message}; } });
       G.damagedSaves.push({save: v, gameStarts: ok, errors: errs.length, garage}); await c.close();
+      assert(ok && errs.length === 0 && garage.ok, 'damaged save not recovered: ' + v + ' ' + JSON.stringify({ok, errs, garage}));
+      assert(![...garage.keys, ...garage.late].some(k => !/^(\d{1,5}|[a-z]+:\d{1,5})$/.test(k)), 'an invalid saved key survived: ' + JSON.stringify(garage.keys));
     }
   }
 

@@ -29,6 +29,11 @@ for(const [name,kv] of [...Object.entries(CASES),[CASE_F,null],[CASE_F2,null]]){
   r.bottle=await p.evaluate(()=>{try{__game.hud.bottle(3);return 'ok'}catch(e){return 'threw: '+e.message}});
   r.statsPanelText=await p.evaluate(()=>{DAILY.open(1);document.getElementById('dStats').click();const t=document.getElementById('daily').innerText.replace(/\s+/g,' ').slice(0,120);document.getElementById('dBack').click();return t});
   r.saveAfter=await p.evaluate(()=>{try{const s=JSON.parse(localStorage.getItem('apricot-pirates-1'));return {v:s&&s.v,ownIsArray:Array.isArray(s&&s.own),goldType:typeof (s&&s.gold)}}catch(e){return 'unreadable'}});
+ r.dayDigsAfter=await p.evaluate(()=>{try{const d=JSON.parse(localStorage.getItem('kanz.day'));return d&&Array.isArray(d.digs)?d.digs.length:null}catch(e){return 'unreadable'}});
  }catch(e){r.error=e.message.slice(0,200)}
  R[name]=r;await c.close();}
-fs.writeFileSync('results/mofi-damaged-save.json',JSON.stringify(R,null,1));console.log(JSON.stringify(R,null,1));await b.close();server.close()})();
+const failures=[];for(const [name,r] of Object.entries(R)){const want=name.startsWith('F1')?2:name.startsWith('F2')?1:null; // F1: the one valid dig is rebuilt (+1 made by the test); F2: the record is rejected (only the test's dig)
+ const bad=[];if(!r.boot)bad.push('boot');if(!(r.sail>0))bad.push('sail');if(!r.daily||!(r.daily.marked>=1))bad.push('daily');if(r.port!==true)bad.push('port');if(r.bottle!=='ok')bad.push('bottle');if(r.pageErrors.length)bad.push('pageErrors');if(r.error)bad.push('error');if(want!==null&&r.dayDigsAfter!==want)bad.push('dayDigs '+r.dayDigsAfter+' wanted '+want);
+ if(bad.length)failures.push(name+': '+bad.join(', '))}
+R.failures=failures;
+fs.mkdirSync('results',{recursive:true});fs.writeFileSync('results/mofi-damaged-save.json',JSON.stringify(R,null,1));console.log(JSON.stringify(R,null,1));await b.close();server.close();if(failures.length){console.error('FAILED',failures);process.exit(1)}console.log('ALL CASES PASSED')})();

@@ -6,7 +6,7 @@ const path = require('path'), fs = require('fs'), assert = require('assert/stric
 const {serve} = require('./server');
 const PATCHED = path.resolve(process.argv[2]), ORIGINAL = path.resolve(process.argv[3]), BASE_OUT = process.argv[4] || 'results/CarClue daily baseline.json';
 const EXPOSE = [['if(!openVs())start("daily");', 'window.__cc={CARS,CATS,carOn,carOnV2:typeof carOnV2==="function"?carOnV2:null,pool,GAP,JOINS,fairPlan,uniqueDays:typeof uniqueDays==="object"?uniqueDays:null,dayIdx,MJADay:window.MJADay};if(!openVs())start("daily");']];
-const DAYS = 400;
+const DAYS = 400, JOIN_DAY = 100; // JOIN_DAY: the simulated join day of a car added later
 (async () => {
   const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox']});
   const table = async (root, locale, order) => { // {day: {cat: name}} for days 0..DAYS-1
@@ -16,7 +16,10 @@ const DAYS = 400;
     const pools = await p.evaluate(() => Object.fromEntries(__cc.CATS.map(c => [c.id, __cc.pool(c.id).length])));
     await c.close(); server.close(); return {t, pools, errs};
   };
-  const R = {days: DAYS}; fs.mkdirSync(path.dirname(BASE_OUT), {recursive: true});
+  const SAVED = path.join(__dirname, 'CarClue daily baseline.json');
+  // the committed baseline is regenerated only on purpose (WRITE_BASELINE=1 with an original site); a validation run never overwrites it
+  if (path.resolve(BASE_OUT) === path.resolve(SAVED) && process.env.WRITE_BASELINE !== '1') { console.error('refusing to overwrite the saved baseline; set WRITE_BASELINE=1 to regenerate it from an original site'); process.exit(2); }
+  const R = {days: DAYS}; fs.mkdirSync(path.dirname(BASE_OUT), {recursive: true}); fs.mkdirSync('results', {recursive: true});
   const orig = await table(ORIGINAL, 'en-US', 'asc'), v2 = await table(PATCHED, 'en-US', 'asc'), v2ar = await table(PATCHED, 'ar', 'asc'), v2desc = await table(PATCHED, 'en-US', 'desc'), v2rev = await table(PATCHED, 'en-US', 'cats-reversed');
   R.pageErrors = [orig.errs, v2.errs, v2ar.errs, v2desc.errs, v2rev.errs].flat();
   R.pools = v2.pools;
@@ -50,21 +53,27 @@ const DAYS = 400;
     await p.reload(); await p.evaluate(() => 0);
     const second = await p.evaluate(() => [...Array(80).keys()].map(d => __cc.CATS.map(c => __cc.carOnV2(c.id, d).name).join('|')));
     R.sameAfterReload = JSON.stringify(first) === JSON.stringify(second);
-    const joins = await p.evaluate(() => { const before = [...Array(120).keys()].map(d => __cc.CATS.map(c => __cc.carOnV2(c.id, d).name).join('|'));
-      const extra = {name: 'Test Car ZZ', brand: 'Test', country: 'Germany', body: 'SUV', cls: 'Premium', year: 2026, ev: true}; __cc.CARS.push(extra); __cc.JOINS['Test Car ZZ'] = 100;
+    const joins = await p.evaluate(JOIN_DAY => { const before = [...Array(120).keys()].map(d => __cc.CATS.map(c => __cc.carOnV2(c.id, d).name).join('|'));
+      const extra = {name: 'Test Car ZZ', brand: 'Test', country: 'Germany', body: 'SUV', cls: 'Premium', year: 2026, ev: true}; __cc.CARS.push(extra); __cc.JOINS['Test Car ZZ'] = JOIN_DAY;
       for (const k in __cc.fairPlan) delete __cc.fairPlan[k]; for (const k in __cc.uniqueDays) delete __cc.uniqueDays[k];
       const after = [...Array(120).keys()].map(d => __cc.CATS.map(c => __cc.carOnV2(c.id, d).name).join('|'));
       let firstChange = -1; for (let d = 0; d < 120; d++) if (before[d] !== after[d]) { firstChange = d; break; }
-      return {firstChangedDay: firstChange, newCarAppears: after.some(x => x.includes('Test Car ZZ'))}; });
+      return {firstChangedDay: firstChange, newCarAppears: after.some(x => x.includes('Test Car ZZ')), joinDay: JOIN_DAY}; }, JOIN_DAY);
     R.joinsLater = joins; await c.close(); server.close();
   }
   // 9. the saved baseline (tests/CarClue daily baseline.json, taken from the live page before V2): days 0..36 in every category, and the main car up to day 120, must match the patched page
-  const SAVED = path.join(__dirname, 'CarClue daily baseline.json');
-  if (fs.existsSync(SAVED)) { const base = JSON.parse(fs.readFileSync(SAVED, 'utf8')).days; let cells = 0, bad = []; for (const d in base) { for (const k in base[d]) { if (+d >= 37 && k !== 'all') continue; cells++; if (v2.t[d][k] !== base[d][k]) bad.push([d, k, base[d][k], v2.t[d][k]]); } } R.savedBaseline = {file: SAVED, cellsCompared: cells, differences: bad}; }
+  // every frozen cell must be present in the baseline and equal on the patched page: all categories for days 0-36, the main car for days 0-399
+  { const base = fs.existsSync(SAVED) ? JSON.parse(fs.readFileSync(SAVED, 'utf8')).days : {}; let cells = 0; const bad = [], missing = []; const cats = Object.keys(v2.pools);
+    for (let d = 0; d < DAYS; d++) for (const k of (d < 37 ? cats : ['all'])) { cells++; const want = base[d] && base[d][k]; if (want === undefined) missing.push([d, k]); else if (v2.t[d][k] !== want) bad.push([d, k, want, v2.t[d][k]]); }
+    R.savedBaseline = {file: SAVED, cellsChecked: cells, missing: missing.length, missingSample: missing.slice(0, 5), differences: bad}; }
   await browser.close();
-  fs.writeFileSync(path.join(path.dirname(BASE_OUT), 'category-selection-v2.json'), JSON.stringify(R, null, 1));
+  fs.writeFileSync('results/category-selection-v2.json', JSON.stringify(R, null, 1));
   console.log(JSON.stringify(R, null, 1));
-  assert.equal(R.before37.differences.length, 0); if (R.savedBaseline) assert.equal(R.savedBaseline.differences.length, 0, 'saved baseline'); assert.equal(R.mainCarUnchanged.same, DAYS); assert.equal(R.duplicatesV2from37.daysWithDuplicate, 0);
+  assert.equal(R.before37.differences.length, 0); assert.equal(R.savedBaseline.missing, 0, 'saved baseline incomplete'); assert.equal(R.savedBaseline.differences.length, 0, 'saved baseline'); assert.equal(R.mainCarUnchanged.same, DAYS); assert.equal(R.duplicatesV2from37.daysWithDuplicate, 0);
+  assert.equal(Object.values(R.repeatInsideGap.v2).reduce((a, b) => a + b, 0), 0, 'a car came back inside its category gap');
+  // a car added with a JOINS day 40 days ahead may change replacement days inside the biggest gap before it, never a day already published (today or earlier)
+  const maxGap = Math.max(...Object.entries(v2.pools).filter(([k]) => k !== 'all').map(([k, n]) => Math.min(k === 'ev' ? 14 : Math.floor(n / 2), n - 1)));
+  assert(R.joinsLater.newCarAppears, 'the added car never appears'); assert(R.joinsLater.firstChangedDay === -1 || R.joinsLater.firstChangedDay > JOIN_DAY - 40, 'an added car changed a day inside the 40-day lead time'); assert(R.joinsLater.firstChangedDay === -1 || R.joinsLater.firstChangedDay >= JOIN_DAY - maxGap, 'an added car changed a day beyond the biggest gap');
   assert(R.sameInArabic && R.sameWhenComputedBackwards && R.sameWithCategoriesReversed && R.sameAfterReload); assert.equal(R.pageErrors.length, 0);
   console.log('ALL CHECKS PASSED');
 })().catch(e => { console.error('FAILED', e); process.exit(1); });

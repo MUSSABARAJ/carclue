@@ -9,7 +9,7 @@ A free daily Wordle-style car guessing game: guess the hidden car in 6 tries fro
 - `itch/` holds the single-file build for itch.io.
 - `promo/` holds the short video, the 630×500 cover and the storyboard.
 - Launch and marketing guides are the two Arabic `.md` files.
-- `mofi/` is Mofi, the family pirate game for ages 5+ (its own privacy notice is `mofi/privacy.html`; 33 languages in `mofi/lang/`). It loads nothing from outside playcarclue.to and is served with a Content-Security-Policy from `_headers`.
+- `mofi/` is Mofi, the family pirate game for ages 5+ (its own privacy notice is `mofi/privacy.html`; 33 languages in `mofi/js/lang/`). It loads nothing from outside playcarclue.to and is served with a Content-Security-Policy from `_headers`.
 - `favicon.ico`, `_headers` (security headers) and `sitemap.xml` are deployed with the pages.
 
 ## Deploying
