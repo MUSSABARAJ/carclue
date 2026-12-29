@@ -8,9 +8,17 @@ const CASES={
  'D: daily stats/day/seen damaged':{'kanz.stats':'{"played":"x","dist":null,"streak":null}','kanz.day':'"garbage"','kanz.seen':'123'},
  'E: detail and language damaged':{'apricot-detail':'{{','kanz.lang':'{"a":1}','kanz.day':'{"d":-5,"g":"x","cells":null}'},
 };
+const CASE_F='F1: today record with a clue missing its fields',CASE_F2='F2: today record with broken digs (repeat, off board, rock, text, win not last)';
 (async()=>{const {server,base}=await serve(ROOT,{},{});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const R={};
-for(const [name,kv] of Object.entries(CASES)){const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await c.route(u=>!u.href.startsWith(base),r=>r.abort());const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(base+'mofi/');await p.evaluate(kv=>{for(const k in kv)localStorage.setItem(k,kv[k])},kv);await p.reload();
+for(const [name,kv] of [...Object.entries(CASES),[CASE_F,null],[CASE_F2,null]]){const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await c.route(u=>!u.href.startsWith(base),r=>r.abort());const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(base+'mofi/');
+ if(kv)await p.evaluate(kv=>{for(const k in kv)localStorage.setItem(k,kv[k])},kv);
+ else{ // F: make one real dig so the record carries today's key, then break the digs: a clue without fields, a repeat, an off-board cell, a rock
+  await p.waitForFunction(()=>window.__game&&!document.getElementById('play').disabled,null,{timeout:60000});await p.evaluate(()=>DAILY.open(1));await p.waitForTimeout(300);
+  await p.evaluate(()=>{const cells=[...document.querySelectorAll('#daily .dcell.sea')].filter(c=>!c.textContent.trim());cells[3].click()});await p.waitForTimeout(300);
+  await p.evaluate(name=>{const d=JSON.parse(localStorage.getItem('kanz.day'));const rock=[...document.querySelectorAll('#daily .dcell')].findIndex(c=>!c.classList.contains('sea'));d.digs=name.startsWith('F1')?[{cell:0}]:[{cell:0},{cell:0},{cell:99},{cell:rock},'x',{cell:1,win:true}];if(!name.startsWith('F1')){d.done=true;d.won=true}localStorage.setItem('kanz.day',JSON.stringify(d))},name);
+  await p.evaluate(()=>document.getElementById('dBack').click());}
+ await p.reload();
  const r={boot:false,sail:null,daily:null,pageErrors:errs};
  try{await p.waitForFunction(()=>window.__game&&!document.getElementById('play').disabled,null,{timeout:60000});r.boot=true;
   await p.evaluate(()=>DAILY.open(1));await p.waitForTimeout(300);const dug=await p.evaluate(()=>{const cells=[...document.querySelectorAll('#daily .dcell.sea')].filter(c=>!c.textContent.trim());if(cells.length)cells[3].click();return {cells:document.querySelectorAll('#daily .dcell').length,clicked:cells.length>0}});await p.waitForTimeout(300);

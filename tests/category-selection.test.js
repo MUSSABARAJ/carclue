@@ -16,14 +16,14 @@ const DAYS = 400;
     const pools = await p.evaluate(() => Object.fromEntries(__cc.CATS.map(c => [c.id, __cc.pool(c.id).length])));
     await c.close(); server.close(); return {t, pools, errs};
   };
-  const R = {days: DAYS};
+  const R = {days: DAYS}; fs.mkdirSync(path.dirname(BASE_OUT), {recursive: true});
   const orig = await table(ORIGINAL, 'en-US', 'asc'), v2 = await table(PATCHED, 'en-US', 'asc'), v2ar = await table(PATCHED, 'ar', 'asc'), v2desc = await table(PATCHED, 'en-US', 'desc'), v2rev = await table(PATCHED, 'en-US', 'cats-reversed');
   R.pageErrors = [orig.errs, v2.errs, v2ar.errs, v2desc.errs, v2rev.errs].flat();
   R.pools = v2.pools;
   // 1. baseline: days 0..36 identical to the original page, every category; and save the original table as the regression baseline
   let same = 0, diff = []; for (let d = 0; d < 37; d++) for (const k in orig.t[d]) { if (orig.t[d][k] === v2.t[d][k]) same++; else diff.push([d, k, orig.t[d][k], v2.t[d][k]]); }
   R.before37 = {cellsCompared: same + diff.length, identical: same, differences: diff};
-  fs.writeFileSync(BASE_OUT, JSON.stringify({savedAt: new Date().toISOString(), start: '2026-12-09', note: 'Car per category per day from the live 29 Dec page (before V2). Days 0-36 must never change. Day 0 = 9 Dec 2026.', days: Object.fromEntries(Object.entries(orig.t).slice(0, 121))}, null, 1));
+  fs.writeFileSync(BASE_OUT, JSON.stringify({savedAt: new Date().toISOString(), start: '2026-12-09', note: 'Car per category per day from the live 29 Dec page (before V2), days 0-399. Days 0-36 (every category) and the main car of every day must never change. Day 0 = 9 Dec 2026.', days: Object.fromEntries(Object.entries(orig.t).slice(0, DAYS))}, null, 1));
   // 2. main car never changes, any day
   let mainSame = 0; for (let d = 0; d < DAYS; d++) if (orig.t[d].all === v2.t[d].all) mainSame++;
   R.mainCarUnchanged = {days: DAYS, same: mainSame};

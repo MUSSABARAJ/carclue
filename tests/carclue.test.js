@@ -9,7 +9,7 @@ const RTL = new Set(['ar', 'ur', 'fa', 'he']);
 const VIEWPORTS = [['iPhone SE', 375, 667, true], ['iPhone 15', 393, 852, true], ['Pixel 8', 412, 915, true], ['iPad', 768, 1024, true], ['Laptop', 1366, 768, false], ['Desktop', 1920, 1080, false]];
 // test-only instrumentation: expose the round state to the test (never shipped)
 const PATCH = {'index.html': [
-  ['if(!openVs())start("daily");', 'window.__cc={get target(){return target},get guesses(){return guesses},get over(){return over},get mode(){return mode},get cat(){return cat},dailyFor,carOn,CARS,CATS,dayIdx,get S(){return S}};if(!openVs())start("daily");'],
+  ['if(!openVs())start("daily");', 'window.__cc={get target(){return target},get guesses(){return guesses},get over(){return over},get mode(){return mode},get cat(){return cat},dailyFor,carOn,CARS,CATS,dayIdx,get S(){return S},garage};if(!openVs())start("daily");'],
   ["location.protocol==='https:'", "/^https?:$/.test(location.protocol)"]]};
 
 (async () => {
@@ -124,10 +124,13 @@ const PATCH = {'index.html': [
   // damaged saves still start a game (same idea as the repo smoke test)
   {
     G.damagedSaves = [];
-    for (const v of ['{"days":null,"dist":null}', '[1,2]', '"text"', '{broken', '{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}']) {
+    for (const v of ['{"days":null,"dist":null}', '[1,2]', '"text"', '{broken', '{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}',
+      // keys that are not day numbers (a garage/stats crash on an earlier build): they must be dropped, and the garage must still open
+      '{"days":{"bad":{"g":["Toyota Corolla"],"done":true},"-1":{"g":[],"done":true},"euro:x":{"g":[],"done":true},"nope:5":{"g":[],"done":true},"20":{"g":["Toyota Corolla"],"done":true}},"late":{"abc":{"g":[],"done":true}}}']) {
       const errs = []; const c = await ctx(); await c.addInitScript(v => { if (!sessionStorage.x) { sessionStorage.x = 1; localStorage['cardle-v1'] = v; } }, v); const p = await open(c, '', errs); await closeHelp(p);
       const ok = await p.evaluate(() => !!document.getElementById('q') && !!__cc.target && Array.isArray(__cc.S.dist) && __cc.S.dist.length === 6);
-      G.damagedSaves.push({save: v, gameStarts: ok, errors: errs.length}); await c.close();
+      const garage = await p.evaluate(() => { try { return {ok: true, keys: Object.keys(__cc.S.days), late: Object.keys(__cc.S.late || {}), cars: __cc.garage().length}; } catch (e) { return {ok: false, error: e.message}; } });
+      G.damagedSaves.push({save: v, gameStarts: ok, errors: errs.length, garage}); await c.close();
     }
   }
 

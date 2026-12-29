@@ -169,7 +169,12 @@ const prevKey=k=>{const[y,m,d]=k.split('-').map(Number),x=new Date(y,m-1,d-1);re
 
 // ---- state. The keys on the phone are the ones the first public version used, so nobody loses a streak
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const STATS0={played:0,wins:0,streak:0,maxStreak:0,dist:[0,0,0,0,0,0],lastWinKey:'',lastKey:''};const stats=()=>{const s=store.get('kanz.stats',null),o={...STATS0},num=v=>Number.isInteger(v)&&v>=0?v:0;if(!s||typeof s!=='object'||Array.isArray(s))return o;for(const k of ['played','wins','streak','maxStreak'])o[k]=num(s[k]);o.dist=[0,1,2,3,4,5].map(i=>num(Array.isArray(s.dist)?s.dist[i]:0));o.lastWinKey=typeof s.lastWinKey==='string'?s.lastWinKey:'';o.lastKey=typeof s.lastKey==='string'?s.lastKey:'';return o};const dayRec=key=>{const s=store.get('kanz.day',null);return s&&typeof s==='object'&&s.key===key&&Array.isArray(s.digs)&&s.digs.every(g=>g&&typeof g==='object'&&Number.isInteger(g.cell))?{key,digs:s.digs,done:s.done===true,won:s.won===true}:null};
+const STATS0={played:0,wins:0,streak:0,maxStreak:0,dist:[0,0,0,0,0,0],lastWinKey:'',lastKey:''};const stats=()=>{const s=store.get('kanz.stats',null),o={...STATS0,dist:[0,0,0,0,0,0]},num=v=>Number.isInteger(v)&&v>=0?v:0;if(!s||typeof s!=='object'||Array.isArray(s))return o;for(const k of ['played','wins','streak','maxStreak'])o[k]=num(s[k]);o.dist=[0,1,2,3,4,5].map(i=>num(Array.isArray(s.dist)?s.dist[i]:0));o.lastWinKey=typeof s.lastWinKey==='string'?s.lastWinKey:'';o.lastKey=typeof s.lastKey==='string'?s.lastKey:'';return o};// a dig as the game records it: the treasure, the whirlpool, or a clue computed from the cell (never trusted from storage)
+const digAt=cell=>cell===puzzle.treasure?{cell,win:true}:cell===puzzle.whirl?{cell,whirl:true}:{cell,...clue(cell)};
+// today's saved record, rebuilt from its cells: each cell must be an integer on the board, not a rock, not repeated, at most MAXD, a win only last; done/won follow from the digs
+const dayRec=key=>{const s=store.get('kanz.day',null);if(!s||typeof s!=='object'||s.key!==key||!Array.isArray(s.digs))return null;const cells=[];
+  for(const g of s.digs){const c=g&&typeof g==='object'?g.cell:g;if(!Number.isInteger(c)||c<0||c>=N*N||puzzle.rocks.includes(c)||cells.includes(c)||cells.length>=MAXD)return null;cells.push(c)}
+  const digs=cells.map(digAt),won=digs.some(g=>g.win);if(won&&!digs[digs.length-1].win)return null;return {key,digs,done:won||digs.length>=MAXD,won}};
 let puzzle,mode='daily',day={key:'',digs:[],done:false,won:false},practiceSeed=1,fromTitle=1,view='',lastMsg='';
 DAILY.oldLang=()=>{const l=store.get('kanz.lang',null);return l&&LANGS.some(L=>L[0]==l)?l:null};
 function clue(cell){const x=cell%N,y=Math.floor(cell/N),tx=puzzle.treasure%N,ty=Math.floor(puzzle.treasure/N),dx=Math.sign(tx-x),dy=Math.sign(ty-y),d=Math.max(Math.abs(tx-x),Math.abs(ty-y));return{arrow:ARROWS[dx+','+dy],band:BAND(d),d}}
@@ -177,7 +182,7 @@ function loadDaily(){mode='daily';const key=todayKey();puzzle=makePuzzle(seedFro
 function startPractice(){mode='practice';practiceSeed=(Date.now()%1e9)|0;puzzle=makePuzzle(practiceSeed);day={key:'practice',digs:[],done:false,won:false};render();box().scrollTop=0}
 function recordResult(){const s=stats();if(s.lastKey===day.key)return;s.played++;s.lastKey=day.key;if(day.won){s.streak=s.lastWinKey===prevKey(day.key)?s.streak+1:1;s.maxStreak=Math.max(s.maxStreak,s.streak);s.wins++;s.dist[day.digs.length-1]++;s.lastWinKey=day.key}else s.streak=0;store.set('kanz.stats',s)}
 function dig(cell){if(day.done||puzzle.rocks.includes(cell)||day.digs.some(g=>g.cell===cell))return;if(mode==='daily'){if(day.key!==todayKey()){loadDaily();render();return}const st=dayRec(day.key);if(st&&st.digs.length>day.digs.length){day=st;render();return}}if(!SND.ctx){SND.start();SND.mute(S.mute)}
-  let g;if(cell===puzzle.treasure)g={cell,win:true};else if(cell===puzzle.whirl)g={cell,whirl:true};else g={cell,...clue(cell)};day.digs.push(g);
+  const g=digAt(cell);day.digs.push(g);
   if(g.win){day.done=true;day.won=true}else if(day.digs.length>=MAXD){day.done=true;day.won=false}
   if(mode==='daily'){const saved=store.set('kanz.day',day);if(saved&&day.done)recordResult()}
   SND.fx(g.win?'good':g.whirl?'whoosh':'dig',.8);if(day.done&&!day.won)SND.fx('bad',.7);render()}
@@ -187,7 +192,7 @@ function shareText(){const head=mode==='daily'?`🏴‍☠️ Mofi #${numOf(day.
 const box=()=>$('daily').firstElementChild;
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 function build(){const d=$('daily');d.innerHTML=`<div class="sheet dsheet">
-<header class="dtop"><h2>${icon('shovel',30)}<span id="dTitle"></span><small id="dNo"></small></h2><div class="dico"><button class="alt" id="dHelp" aria-label="?">?</button><button class="alt" id="dStats">${icon('star',22)}</button><button class="alt" id="dLang"></button><button class="alt" id="dBack" aria-label="✕">✕</button></div></header>
+<header class="dtop"><h2>${icon('shovel',30)}<span id="dTitle"></span><small id="dNo"></small></h2><div class="dico"><button class="alt" id="dHelp" aria-label="?">?</button><button class="alt" id="dStats" aria-label="${String(dt('sTitle')).replace(/"/g,'&quot;')}">${icon('star',22)}</button><button class="alt" id="dLang"></button><button class="alt" id="dBack" aria-label="✕">✕</button></div></header>
 <p id="dMsg"></p><div id="dBoard" class="dboard"></div><div id="dDigs" class="ddigs"></div><div id="dLegend" class="dlegend"></div>
 <section id="dRes" hidden><h3 id="dResT"></h3><pre id="dResX"></pre><div class="row"><button class="go" id="dShare"></button><button class="alt" id="dPrac"></button></div><div id="dShareBox" class="dsharebox" hidden></div><div id="dTimer"></div></section>
 <div id="dPanel" class="dpanel" hidden></div></div>`;

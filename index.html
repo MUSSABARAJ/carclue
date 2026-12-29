@@ -551,11 +551,11 @@ const uniqueDay=day=>{
   const order=CATS.filter(c=>c.id!=="all").map(c=>({c,n:pool(c.id).filter(x=>(JOINS[x.name]||0)<=day).length})).sort((a,b)=>a.n-b.n||(a.c.id<b.c.id?-1:1)).map(x=>x.c);
   for(const c of order){
     let pick=carOn(c.id,day);
-    if(taken.has(pick.name)){
-      const here=pool(c.id).filter(x=>(JOINS[x.name]||0)<=day); // the cars that may appear on this day: a car added later changes no earlier day
-      const gap=Math.min(GAP[c.id]||Math.floor(here.length/2),here.length-1);
-      const recent=new Set();
-      for(let d=Math.max(0,day-gap);d<day;d++)recent.add((d>=UNIQUE_FROM?uniqueDay(d)[c.id]:carOn(c.id,d)).name);
+    const here=pool(c.id).filter(x=>(JOINS[x.name]||0)<=day); // the cars that may appear on this day: a car added later changes no earlier day
+    const gap=Math.min(GAP[c.id]||Math.floor(here.length/2),here.length-1);
+    const recent=new Set(); // what this chip actually showed lately (replacements included)
+    for(let d=Math.max(0,day-gap);d<day;d++)recent.add((d>=UNIQUE_FROM?uniqueDay(d)[c.id]:carOn(c.id,d)).name);
+    if(taken.has(pick.name)||recent.has(pick.name)){ // collides today, or was already shown as a replacement inside the gap
       const soon=new Set();for(let k=1;k<=gap;k++)soon.add(carOn(c.id,day+k).name); // the plan's own next picks: taking one of them would make it repeat
       const cands=here.filter(x=>!taken.has(x.name)),fresh=cands.filter(x=>!recent.has(x.name)&&!soon.has(x.name)),fresh2=cands.filter(x=>!recent.has(x.name));
       const score=x=>MJADay.rand("carclue-unique|"+c.id+"|"+day+"|"+x.name); // the same text gives the same number everywhere
@@ -577,7 +577,7 @@ let S={days:{},played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:-2,late:{}
 // Saved progress can be damaged or from an old version: keep what is usable instead of failing to start (ported from the repo's 27 Dec fix)
 const readSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||typeof o!=="object"||Array.isArray(o))return;
   const n=v=>Number.isInteger(v)&&v>=0?v:0,names=new Set(CARS.map(c=>c.name));
-  const rounds=src=>{const out={};Object.entries(src&&typeof src==="object"&&!Array.isArray(src)?src:{}).forEach(([k,d])=>{if(d&&typeof d==="object"&&Array.isArray(d.g))out[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});return out};
+  const rounds=src=>{const out={};Object.entries(src&&typeof src==="object"&&!Array.isArray(src)?src:{}).forEach(([k,d])=>{if(/^(\d{1,5}|[a-z]+:\d{1,5})$/.test(k)&&d&&typeof d==="object"&&Array.isArray(d.g))out[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});return out};
   S={days:rounds(o.days),played:n(o.played),wins:n(o.wins),streak:n(o.streak),max:n(o.max),dist:[0,1,2,3,4,5].map(i=>n(o.dist&&o.dist[i])),last:Number.isInteger(o.last)?o.last:-2,late:rounds(o.late),spare:o.spare===1||o.spare===true?1:0}}catch(e){}};
 readSave();
 addEventListener('storage',e=>{if(e.key===KEY)readSave()}); // another open window finished a game: don't save older numbers over it
