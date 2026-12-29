@@ -5,7 +5,7 @@ const types = {html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'te
 // With HEADERS_FILE=1 the server also applies the site's own Netlify-style _headers file (path rules with a trailing /* splat), as a simulation of Netlify's matching.
 function headersFile(root) { try { const out = []; let cur = null; for (const line of fs.readFileSync(path.join(root, '_headers'), 'utf8').split('\n')) { if (!line.trim() || line.trim().startsWith('#')) continue; if (!/^\s/.test(line)) { cur = {path: line.trim(), h: {}}; out.push(cur); } else if (cur) { const i = line.indexOf(':'); cur.h[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim(); } } return out; } catch (e) { return []; } }
 function matchRule(rule, p) { return rule.endsWith('/*') ? (p === rule.slice(0, -2) + '/' || p.startsWith(rule.slice(0, -2) + '/') || rule === '/*') : rule === p; }
-function serve(root, patches = {}, headers = {}) {
+function serve(root, patches = {}, headers = {}, port = 0) {
   const rules = process.env.HEADERS_FILE === '1' ? headersFile(root) : [];
   const server = http.createServer((q, r) => {
     let u = decodeURIComponent(q.url.split('?')[0].split('#')[0]);
@@ -20,6 +20,6 @@ function serve(root, patches = {}, headers = {}) {
     const fromFile = {}; for (const rule of rules) if (matchRule(rule.path, decodeURIComponent(new URL(q.url, 'http://x').pathname))) Object.assign(fromFile, rule.h); r.writeHead(200, {'content-type': types[ext] || 'application/octet-stream', 'content-length': body.length, 'cache-control': 'no-store', ...fromFile, ...headers});
     r.end(body);
   });
-  return new Promise(ok => server.listen(0, '127.0.0.1', () => ok({server, base: `http://127.0.0.1:${server.address().port}/`})));
+  return new Promise(ok => server.listen(port, '127.0.0.1', () => ok({server, base: `http://127.0.0.1:${server.address().port}/`})));
 }
 module.exports = {serve};

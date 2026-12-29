@@ -31,7 +31,7 @@ jobs:
       - run: node tests/category-selection.test.js _site _site results/baseline-copy.json
       # ChatGPT's two V3 specs, as written
       - run: |
-          (node tests/serve.js _site 4173 &) && sleep 2 && cd "tests/chatgpt specs" && TEST_BASE_URL=http://127.0.0.1:4173/ npx playwright test --config playwright.config.mjs
+          (node tests/serve.js _site 4173 &) && sleep 3 && export TEST_BASE_URL="$(cat results/test-base-url.txt)" && echo "serving $TEST_BASE_URL" && cd "tests/chatgpt specs" && npx playwright test --config playwright.config.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: test-results, path: results}
