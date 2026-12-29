@@ -126,7 +126,7 @@ const PATCH = {'index.html': [
     G.damagedSaves = [];
     for (const v of ['{"days":null,"dist":null}', '[1,2]', '"text"', '{broken', '{"played":-3,"dist":"x","days":{"5":{"g":["No such car"],"done":true}}}',
       // keys that are not day numbers (a garage/stats crash on an earlier build): they must be dropped, and the garage must still open
-      '{"days":{"bad":{"g":["Toyota Corolla"],"done":true},"-1":{"g":[],"done":true},"euro:x":{"g":[],"done":true},"nope:5":{"g":[],"done":true},"20":{"g":["Toyota Corolla"],"done":true}},"late":{"abc":{"g":[],"done":true}}}']) {
+      '{"days":{"bad":{"g":["Toyota Corolla"],"done":true},"-1":{"g":[],"done":true},"euro:x":{"g":[],"done":true},"nope:5":{"g":[],"done":true},"ev:99999":{"g":[],"done":true},"99999":{"g":[],"done":true},"20":{"g":["Toyota Corolla"],"done":true}},"late":{"abc":{"g":[],"done":true}}}']) {
       const errs = []; const c = await ctx(); await c.addInitScript(v => { if (!sessionStorage.x) { sessionStorage.x = 1; localStorage['cardle-v1'] = v; } }, v); const p = await open(c, '', errs); await closeHelp(p);
       const ok = await p.evaluate(() => !!document.getElementById('q') && !!__cc.target && Array.isArray(__cc.S.dist) && __cc.S.dist.length === 6);
       const garage = await p.evaluate(() => { try { return {ok: true, keys: Object.keys(__cc.S.days), late: Object.keys(__cc.S.late || {}), cars: __cc.garage().length}; } catch (e) { return {ok: false, error: e.message}; } });

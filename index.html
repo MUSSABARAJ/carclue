@@ -577,7 +577,7 @@ let S={days:{},played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:-2,late:{}
 // Saved progress can be damaged or from an old version: keep what is usable instead of failing to start (ported from the repo's 27 Dec fix)
 const readSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||typeof o!=="object"||Array.isArray(o))return;
   const n=v=>Number.isInteger(v)&&v>=0?v:0,names=new Set(CARS.map(c=>c.name));
-  const rounds=src=>{const out={};Object.entries(src&&typeof src==="object"&&!Array.isArray(src)?src:{}).forEach(([k,d])=>{if(/^(\d{1,5}|[a-z]+:\d{1,5})$/.test(k)&&(!k.includes(":")||CATS.some(c=>c.id===k.split(":")[0]))&&d&&typeof d==="object"&&Array.isArray(d.g))out[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});return out};
+  const rounds=src=>{const out={};Object.entries(src&&typeof src==="object"&&!Array.isArray(src)?src:{}).forEach(([k,d])=>{if(/^(\d{1,5}|[a-z]+:\d{1,5})$/.test(k)&&+k.split(":").pop()<=dayIdx&&(!k.includes(":")||CATS.some(c=>c.id===k.split(":")[0]))&&d&&typeof d==="object"&&Array.isArray(d.g))out[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});return out};
   S={days:rounds(o.days),played:n(o.played),wins:n(o.wins),streak:n(o.streak),max:n(o.max),dist:[0,1,2,3,4,5].map(i=>n(o.dist&&o.dist[i])),last:Number.isInteger(o.last)?o.last:-2,late:rounds(o.late),spare:o.spare===1||o.spare===true?1:0}}catch(e){}};
 readSave();
 addEventListener('storage',e=>{if(e.key===KEY)readSave()}); // another open window finished a game: don't save older numbers over it
@@ -597,7 +597,7 @@ const streakNow=()=>S.last>=dayIdx-1||(spareOn()&&S.spare&&dayIdx-1>=SPARE_FROM&
 const missed=()=>{const a=[];for(let d=dayIdx-1;d>=Math.max(0,dayIdx-LATE_DAYS);d--)if(!(S.days[d]&&S.days[d].done)&&!(S.late[d]&&S.late[d].done))a.push(d);return a};
 // Every daily car that was solved, newest first. Practice doesn't count.
 const garage=()=>{
-  const out=[],seen=new Set(),add=(id,d,r)=>{if(!r||!r.done)return;const c=carOnV2(id,d);if(r.g.at(-1)===c.name&&!seen.has(c.name))out.push([d,c]),seen.add(c.name)};
+  const out=[],seen=new Set(),add=(id,d,r)=>{if(!r||!r.done||!Number.isInteger(d)||d<0||d>dayIdx)return;const c=carOnV2(id,d);if(r.g.at(-1)===c.name&&!seen.has(c.name))out.push([d,c]),seen.add(c.name)};
   for(const k in S.days){const [a,b]=k.split(':');b===undefined?add('all',+a,S.days[k]):CATS.some(x=>x.id===a)&&add(a,+b,S.days[k])}
   for(const k in S.late)add('all',+k,S.late[k]);
   return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
