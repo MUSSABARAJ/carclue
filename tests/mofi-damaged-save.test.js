@@ -1,0 +1,26 @@
+// Round 3: Mofi with damaged localStorage — does the game still boot, sail, and open the daily puzzle? Decides whether ChatGPT's safe-save.mjs is needed.
+const {chromium}=require('playwright');const {serve}=require('./server');const fs=require('fs');
+const ROOT=process.argv[2]||'.';
+const CASES={
+ 'A: save is not JSON':{'apricot-pirates-1':'not json{'},
+ 'B: save is v1 with wrong types':{'apricot-pirates-1':JSON.stringify({v:1,ch:'x',gold:'lots',own:null,bottles:'x',digs:5,seen:null,cl:'bad',top:null,easy:'y'})},
+ 'C: save is an array':{'apricot-pirates-1':'[]'},
+ 'D: daily stats/day/seen damaged':{'kanz.stats':'{"played":"x","dist":null,"streak":null}','kanz.day':'"garbage"','kanz.seen':'123'},
+ 'E: detail and language damaged':{'apricot-detail':'{{','kanz.lang':'{"a":1}','kanz.day':'{"d":-5,"g":"x","cells":null}'},
+};
+(async()=>{const {server,base}=await serve(ROOT,{},{});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const R={};
+for(const [name,kv] of Object.entries(CASES)){const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await c.route(u=>!u.href.startsWith(base),r=>r.abort());const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(base+'mofi/');await p.evaluate(kv=>{for(const k in kv)localStorage.setItem(k,kv[k])},kv);await p.reload();
+ const r={boot:false,sail:null,daily:null,pageErrors:errs};
+ try{await p.waitForFunction(()=>window.__game&&!document.getElementById('play').disabled,null,{timeout:60000});r.boot=true;
+  await p.evaluate(()=>DAILY.open(1));await p.waitForTimeout(300);const dug=await p.evaluate(()=>{const cells=[...document.querySelectorAll('#daily .dcell.sea')].filter(c=>!c.textContent.trim());if(cells.length)cells[3].click();return {cells:document.querySelectorAll('#daily .dcell').length,clicked:cells.length>0}});await p.waitForTimeout(300);
+  r.daily=Object.assign(dug,{marked:await p.evaluate(()=>[...document.querySelectorAll('#daily .dcell')].filter(c=>c.textContent.trim()).length),statsOpen:await p.evaluate(()=>{try{document.getElementById('dStats').click();return true}catch(e){return e.message}})});await p.evaluate(()=>document.getElementById('dBack').click());
+  await p.click('#play');await p.waitForTimeout(300);for(let i=0;i<40;i++){await p.evaluate(()=>{for(let i=0;i<20;i++)__game.step(0.05)});const st=await p.evaluate(()=>({busy:__game.G.busy,talking:__game.hud.talking(),open:__game.hud.isOpen()}));if(st.talking)await p.evaluate(()=>__game.hud.next());else if(st.open)await p.evaluate(()=>{if(__game.hud.dismissible())__game.hud.close()});else if(!st.busy)break}
+  const pos0=await p.evaluate(()=>[__game.G.me.x,__game.G.me.z]);await p.keyboard.down('ArrowUp');await p.evaluate(()=>{for(let i=0;i<40;i++)__game.step(0.05)});await p.keyboard.up('ArrowUp');const pos1=await p.evaluate(()=>[__game.G.me.x,__game.G.me.z]);r.sail=+Math.hypot(pos1[0]-pos0[0],pos1[1]-pos0[1]).toFixed(1);
+  r.port=await p.evaluate(()=>{try{__game.hud.port();const ok=!!document.getElementById('skins');__game.hud.close&&__game.hud.close();return ok}catch(e){return 'threw: '+e.message}});
+  r.bottle=await p.evaluate(()=>{try{__game.hud.bottle(3);return 'ok'}catch(e){return 'threw: '+e.message}});
+  r.statsPanelText=await p.evaluate(()=>{DAILY.open(1);document.getElementById('dStats').click();const t=document.getElementById('daily').innerText.replace(/\s+/g,' ').slice(0,120);document.getElementById('dBack').click();return t});
+  r.saveAfter=await p.evaluate(()=>{try{const s=JSON.parse(localStorage.getItem('apricot-pirates-1'));return {v:s&&s.v,ownIsArray:Array.isArray(s&&s.own),goldType:typeof (s&&s.gold)}}catch(e){return 'unreadable'}});
+ }catch(e){r.error=e.message.slice(0,200)}
+ R[name]=r;await c.close();}
+fs.writeFileSync('results/mofi-damaged-save.json',JSON.stringify(R,null,1));console.log(JSON.stringify(R,null,1));await b.close();server.close()})();
