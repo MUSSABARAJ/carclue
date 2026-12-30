@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#15171c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='14' width='58' height='36' rx='7' fill='%23f4f1e6' stroke='%2315171c' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Impact,Arial' font-weight='900' font-size='26' fill='%2315171c'%3EC%3C/text%3E%3C/svg%3E">
 <meta name="google-adsense-account" content="ca-pub-2073979957196071">
-<!-- Ads load only on playcarclue.to: on github.io they can't earn, and the script would share storage with the other apps there. -->
+<!-- Ads load only on playcarclue.to: previews, itch.io and local copies never call Google. -->
 <script>if(/(^|\.)playcarclue\.to$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2073979957196071';document.head.appendChild(s)}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -72,12 +72,13 @@ button{font:inherit}
   <div class="tbtns"><select id="lang" class="lsel" aria-label="Language"></select><button class="ic" id="helpB" aria-label="How to play">?</button><button class="ic" id="statB" aria-label="Statistics">▤</button></div>
 </header>
 <nav class="site-nav" aria-label="Site">
-  <a href="index.html" aria-current="page">Home</a>
-  <a href="guides.html">Guides</a>
-  <a href="about.html">About</a>
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms of Use</a>
-  <a href="contact.html">Contact</a>
+  <a aria-current='page' href='/'>Home</a>
+  <a href='/guides'>Guides</a>
+  <a href='/about'>About</a>
+  <a href='/privacy'>Privacy Policy</a>
+  <a href='/terms'>Terms of Use</a>
+  <a href='/contact'>Contact</a>
+  <a href='/mofi/' lang='en'>🏴‍☠️ Mofi</a>
 </nav>
 <style>
 .cats{max-width:680px;margin:10px auto 0;padding:0 16px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -86,8 +87,9 @@ button{font:inherit}
 .cat[aria-pressed=true]{background:linear-gradient(#ffd76a,#f5b82a);color:#15171c;border-color:transparent}
 .cat:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 </style>
-<p class="contest" id="contest" hidden></p>
-<div class="modes"><button class="mode" id="mDaily" aria-pressed="true"><span data-i="d">Daily</span> #<span id="dno">1</span></button><button class="mode" id="mFree" aria-pressed="false"><span data-i="p">Practice</span> ∞</button></div>
+<div class="modes"><button class="mode" id="mDaily" aria-pressed="true"><span data-i="d">Daily</span> #<span id="dno">1</span></button><button class="mode" id="mFree" aria-pressed="false"><span data-i="p">Practice</span> ∞</button><button class="mode" id="lbB" type="button" aria-label="Leaderboard" hidden>🏆</button></div>
+<p class="note" id="chal" style="margin:10px 0 0;padding:0 16px" hidden></p>
+<p class="vsb" id="vsB" role="status" hidden></p>
 <div class="cats" id="cats" aria-label="Car categories"></div>
 
 <style>
@@ -104,7 +106,6 @@ button{font:inherit}
 .left{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 10px}
 .left b{color:var(--ink)}
 </style>
-<p class="chal" id="chal"></p>
 <section class="stage">
   <div class="car" id="car">
     <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -138,7 +139,6 @@ button{font:inherit}
     <div class="reveal" id="reveal"></div>
   </div>
   <p class="left" id="left"><b>6</b> guesses left</p>
-  <p class="hintT" id="hintT"></p>
 </section>
 
 <style>
@@ -150,30 +150,13 @@ button{font:inherit}
 .opts:empty{display:none}
 .opt{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:0 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer}
 .opt:last-child{border-bottom:0}
-.opt:hover,.opt.on{background:#2a2e36}
+.opt:hover,.opt.on{background:#2a2e36}.opt.on{box-shadow:inset 0 0 0 2px var(--yel);border-radius:10px}
 .opt span{color:var(--mute);font-size:13px;align-self:center}
 .done-msg{text-align:center;padding:6px 0}
-.hintrow{display:flex;justify-content:center;margin-top:8px}
-.hintrow .btn{min-height:38px;font-size:14px}
-.hintT{text-align:center;color:var(--yel);font-weight:700;margin:8px 0 0}
-.hintT:empty{display:none}
-.chal{max-width:680px;margin:10px auto 0;padding:10px 16px;text-align:center;font-weight:800;color:#15171c;background:linear-gradient(#ffd76a,#f5b82a);border-radius:12px}
-.chal:empty{display:none}
-.contest{box-sizing:border-box;max-width:648px;margin:12px auto 0;padding:10px 14px;border:1.5px solid var(--yel);border-radius:12px;background:var(--panel);color:var(--ink);font-size:14px;line-height:1.5;text-align:center}
-.contest[hidden]{display:none}
-.contest a{display:inline-block;padding:4px 6px;color:var(--yel);font-weight:700}
-@media(max-width:680px){.contest{margin-inline:16px}}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.badges span{padding:6px 10px;border-radius:999px;background:var(--tile);font-weight:800;font-size:13px;opacity:.35}
-.badges span.on{opacity:1;background:linear-gradient(#ffd76a,#f5b82a);color:#15171c}
-.bdT{margin:16px 0 0;font-size:15px}
-.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:50;pointer-events:none;animation:cf 2.2s ease-in forwards}
-@keyframes cf{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
 </style>
 <section class="guess" id="guessBox">
-  <div class="inrow"><input id="q" type="text" autocomplete="off" placeholder="Type a car, e.g. Toyota Supra" aria-label="Guess a car"><button class="btn" id="go" data-i="g">Guess</button></div>
-  <div class="opts" id="opts" role="listbox"></div>
-  <div class="hintrow"><button class="btn ghost" id="hintB" type="button" data-i="hint">💡 Hint</button></div>
+  <div class="inrow"><input id="q" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="opts" placeholder="Type a car, e.g. Toyota Supra" aria-label="Guess a car"><button class="btn" id="go" data-i="g">Guess</button></div>
+  <div class="opts" id="opts" role="listbox" aria-label="Guess a car"></div>
 </section>
 
 <style>
@@ -185,15 +168,23 @@ button{font:inherit}
 .t{hyphens:none;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:54px;padding:4px;border-radius:8px;background:var(--tile);font-weight:600;font-size:13px;line-height:1.15;text-align:center;overflow-wrap:normal;animation:flip .45s both}
 .t{box-shadow:inset 0 1px 0 #ffffff1f,inset 0 -3px 0 #00000040}.t.g{background:linear-gradient(#4be895,#2cc472);color:#0c2416}.t.y{background:linear-gradient(#ffd560,#f5b82a);color:#2b2000}
 .t i{font-style:normal;font-size:15px}
+/* each tile says its state in a sign and a word, so colour is never the only clue */
+.t>span{display:block;width:100%;text-align:center;overflow-wrap:anywhere}
+.st{margin-top:3px;font-size:11px;font-weight:800;line-height:1.1}.st b{font-size:1.1em}
+.t:not(.g):not(.y) .st{color:#c3c9d3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#endMsg:focus,#left:focus,.dlg h2:focus,.dlg .card:focus{outline:none}
+.ic:focus-visible,.mode:focus-visible,.site-nav a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
 .empty{border:2px dashed var(--line);border-radius:10px;min-height:54px;margin-bottom:10px;background:repeating-linear-gradient(90deg,transparent 0 18px,#ffffff05 18px 36px)}
 .after{max-width:680px;margin:6px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .after:empty{display:none}
 .note{text-align:center;color:var(--mute);font-size:14px;width:100%;margin:2px 0}
 .note b{color:var(--ink);font-variant-numeric:tabular-nums}
-@media(max-width:420px){.t{font-size:12px;min-height:50px}.heads{font-size:11px}}
+@media(max-width:420px){.t{font-size:12px;min-height:50px;padding:4px 2px}.heads{font-size:11px}}
 </style>
-<section class="board" aria-live="polite">
+<p class="sr" id="say" role="status"></p>
+<section class="board">
   <div class="heads" id="heads"><div>Brand</div><div>Country</div><div>Body</div><div>Class</div><div>Year</div></div>
   <div id="rows"></div>
 </section>
@@ -206,7 +197,7 @@ button{font:inherit}
 .card h2{font:28px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;margin:0 0 10px}
 .card p,.card li{color:#cfd3da;font-size:15px}
 .card ul{padding-left:18px;margin:8px 0}
-.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sw{display:inline-block;border-radius:5px;padding:2px 7px;margin:2px 0;margin-inline-end:6px;font-size:13px;font-weight:800;line-height:1.4;color:#15171c}.sw.n{background:var(--tile);color:#f2f3f5}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin:10px 0 16px}
 .nums b{display:block;font:30px/1.1 Anton,Impact,sans-serif}
 .nums span{font-size:12px;color:var(--mute)}
@@ -227,8 +218,9 @@ footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px 
   <h2 id="hT" data-i="ht">How to play</h2>
   <p data-i="h1">Guess the hidden car in 6 tries. A new car drops every day at midnight.</p>
   <ul>
-    <li><span class="sw" style="background:var(--grn)"></span><span data-i="hg">Green: exact match.</span></li>
-    <li><span class="sw" style="background:var(--yel)"></span><span data-i="hy">Yellow: close.</span></li>
+    <li><span class="sw" style="background:var(--grn)">✓ <span data-a="0">Match</span></span><span data-i="hg">Green: exact match.</span></li>
+    <li><span class="sw" style="background:var(--yel)">≈ <span data-a="1">Close</span></span><span data-i="hy">Yellow: close.</span></li>
+    <li><span class="sw n">✕ <span data-a="2">No</span></span></li>
     <li data-i="ha">↑ ↓ on the year.</li>
   </ul>
   <p data-i="h2">Pick a category.</p>
@@ -238,16 +230,61 @@ footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px 
   <button class="ic close" data-x aria-label="Close">✕</button>
   <h2 id="sT" data-i="st">Your garage</h2>
   <div class="nums" id="nums"></div>
+  <div class="bays" id="bays"></div>
   <div class="dist" id="dist"></div>
-  <h3 class="bdT" data-i="bd">Badges</h3>
-  <div class="badges" id="badges"></div>
 </div></div>
+
+<style>
+[dir=rtl] .close{float:left;margin:-6px 0 0 -6px}
+.vsb{max-width:648px;margin:12px auto 0;padding:12px 16px;border-radius:12px;background:#f4f1e6;color:#15171c;font-weight:800;text-align:center}
+@media(max-width:680px){.vsb{margin-inline:16px}}
+.vsr{width:100%;margin:2px 0;display:flex;gap:12px;justify-content:center;align-items:center;font-weight:800;font-size:18px;color:var(--yel)}
+.vsr.w{color:var(--grn)}.vsr.l{color:var(--ink)}
+.vsr span{font:22px/1 Anton,Impact,sans-serif;background:#f4f1e6;color:#15171c;border-radius:6px;padding:6px 10px 5px}
+.gstrip{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 14px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);text-align:start;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.gstrip svg{flex:none;width:84px;height:auto}.gstrip span{flex:1}.gstrip b{display:block}.gstrip small{color:var(--yel);font-size:14px}.gstrip i{font-style:normal;font-size:26px;color:var(--mute)}
+[dir=rtl] .gstrip i{transform:scaleX(-1)}
+.gstrip:focus-visible,.spon:focus-visible,.lates button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.spon{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:12px 16px;border-radius:12px;background:#f4f1e6;color:#15171c;text-decoration:none}
+.spon small{grid-column:1/-1;color:#5b5a54;font-size:13px}.spon b{font-size:18px}.spon span{font-size:15px;grid-column:1}.spon em{grid-column:2;grid-row:2/4;font-style:normal;font-weight:800;border:2px solid #15171c;border-radius:10px;padding:9px 14px}
+.bays{margin:0 0 18px}
+.card .gcount{color:var(--ink);font-weight:800;margin:0 0 6px}
+.gbar{height:8px;border-radius:9px;background:var(--tile);overflow:hidden}.gbar i{display:block;height:100%;background:var(--yel)}
+.card .bays ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:270px;overflow:auto;background:#111317;border-radius:10px}
+.bays li{border-inline:2px solid #ffc93c55;padding:10px 6px 8px;text-align:center;font-size:12px;line-height:1.2;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.bays li svg{width:100%;height:auto}.bays li span{color:var(--ink);overflow-wrap:anywhere}
+.bays .free{justify-content:center;align-items:center}.bays .free b{font:26px/1 Anton,Impact,sans-serif;color:#5c6472}
+.bays h3{font-size:15px;margin:16px 0 8px}
+.lates{display:flex;flex-wrap:wrap;gap:8px}.lates button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--yel);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.spare{display:flex;gap:12px;align-items:center;margin:16px 0 0;font-size:14px!important}
+.spare svg{flex:none;width:44px;fill:#0b0c0f;stroke:#5c6472;stroke-width:3}.spare.on svg{stroke:var(--grn)}
+#lbB{flex:none;width:52px;font-size:18px}
+#board h2{margin-inline-end:44px}
+.lbtabs{display:flex;gap:8px;margin:0 0 12px}
+.lbtabs button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.lbtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lb{list-style:none;margin:0;padding:0}
+#board .lb{padding:0}
+.lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:42px;padding:4px 10px;border-bottom:1px solid var(--line)}
+.lb li.me{background:#3a3212;border-radius:8px}
+.lb li>b{font:20px/1 Anton,Impact,sans-serif;color:var(--yel)}
+.lb bdi{overflow-wrap:anywhere;font-weight:600;color:var(--ink)}
+.lbjoin{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.lbjoin input{flex:1 1 150px;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.lbmsg{color:var(--yel)!important;min-height:1.4em;margin:6px 0}
+.lbsmall{font-size:13px!important;color:var(--mute)!important;margin:10px 0 0}
+.lbcheck{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
+.lbcheck input{width:22px;height:22px;flex:none}
+.lblink{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0;font-size:13px;cursor:pointer}
+.lbcode{font-size:12px;overflow-wrap:anywhere;color:var(--mute)}
+</style>
+<div class="dlg" id="board" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="card" id="lbCard" tabindex="-1"></div></div>
 
 <div id="ad-slot" style="max-width:680px;margin:18px auto 0;padding:0 16px"><!-- ADSENSE: optional display ad unit goes here --></div>
 <section class="guide" id="guides">
   <h2>How to Play CarClue</h2>
   <p><b style="color:var(--ink)">CarClue</b> is a free daily car guessing game created by Mussab Jawad Alaraj. Every day the site hides one production car. You have six guesses. Type a name, choose it from the list, and read the five tiles: brand, country, body, class and launch year. Green means an exact match. Yellow means close — the same region, a similar body family, one class away, or a year within five years. The arrow on the year tile tells you whether the hidden car launched later (↑) or earlier (↓).</p>
-  <p>Daily mode gives every player the same car until local midnight. Category chips for Supercars, JDM, American, European, SUVs and trucks, Classics and Electric each hide their own daily car. Practice mode draws unlimited cars if you want to train. Progress stays in your browser; there is no account. The longer rules, worked examples and era notes live on the <a href="guides.html">Guides</a> page.</p>
+  <p>Daily mode gives every player the same car until local midnight. Category chips for Supercars, JDM, American, European, SUVs and trucks, Classics and Electric each hide their own daily car. Practice mode draws unlimited cars if you want to train. Progress stays in your browser; there is no account. The longer rules, worked examples and era notes live on the <a href='/guides'>Guides</a> page.</p>
   <h2>Strategy tips for guessing cars by specs</h2>
   <p>The board never shows a photograph until the round ends, so treat each guess as a specification test. Open with a familiar car from a large manufacturer — a Corolla, Civic, Golf or Focus — rather than the rarest supercar you know. That first row tells you which continent to stay on and whether the answer sits in the everyday part of the class ladder.</p>
   <ul>
@@ -260,26 +297,73 @@ footer{max-width:680px;margin:28px auto 0;padding:16px 16px 28px;border-top:1px 
   <p>CarClue’s catalogue is a short timeline of production cars. The Chevrolet Suburban nameplate reaches back to 1935, and early Land Cruiser and Patrol launches in 1951 sit in the same utility tradition. The 1950s add the Corvette (1953) and Fiat 500 (1957). The 1960s poster-car years include the E-Type, DB5, 911 and Mustang. The 1970s pair oil-shock hatchbacks such as the Golf with theatre such as the Countach. The 1980s and 1990s bring JDM confidence — NSX, MX-5, Lancer Evolution — and the SUV boom. The 2000s add the Veyron and R8. From the Leaf (2010) and Model S (2012) onward, electric cars become regular daily answers. Knowing the decade makes the year tile far more useful than memorising every badge.</p>
   <h2>FAQ</h2>
   <h3>Is CarClue free?</h3>
-  <p>Yes. It runs in the browser with no download or sign-up. Ads may appear so the site can stay free. Cookie choices are explained in the <a href="privacy.html">Privacy Policy</a>.</p>
+  <p>Yes. It runs in the browser with no download or sign-up. Ads may appear so the site can stay free. Cookie choices are explained in the <a href='/privacy'>Privacy Policy</a>.</p>
   <h3>Why is the year different from the generation I know?</h3>
   <p>The year is the first launch of the model name, not a later facelift. Classes are puzzle groups, not official price bands.</p>
   <h3>Where is my streak saved?</h3>
   <p>On your device, in localStorage. Clearing site data resets progress. There is no player account on our servers.</p>
   <h3>Who publishes the game?</h3>
-  <p>Mussab Jawad Alaraj in Amman, Jordan. Read <a href="about.html">About</a>, the <a href="terms.html">Terms of Use</a>, or write through <a href="contact.html">Contact</a>.</p>
+  <p>Mussab Jawad Alaraj in Amman, Jordan. Read <a href='/about'>About</a>, the <a href='/terms'>Terms of Use</a>, or write through <a href='/contact'>Contact</a>.</p>
 </section>
 <footer>
   <nav class="site-nav" aria-label="Footer">
-    <a href="index.html">Home</a>
-    <a href="guides.html">Guides</a>
-    <a href="about.html">About</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="contact.html">Contact</a>
+    <a href='/'>Home</a>
+    <a href='/guides'>Guides</a>
+    <a href='/about'>About</a>
+    <a href='/privacy'>Privacy Policy</a>
+    <a href='/terms'>Terms of Use</a>
+    <a href='/contact'>Contact</a>
   </nav>
   <b style="color:var(--ink)">Intellectual Property Rights – Mussab Jawad Alaraj</b><br>© 2026 Mussab Jawad Alaraj. All rights reserved. The CarClue name, design, artwork, code and puzzle content are the property of Mussab Jawad Alaraj and may not be copied, reproduced or redistributed without written permission.<br>CarClue is an independent game, not affiliated with any car maker. Brand and model names belong to their owners.
 </footer>
 
+<script>
+/* لغز اليوم: كل عنصر بياخذ دوره، وما بيرجع قريب.    MJA code pack, Mussab J Alaraj, 29 Dec 2026
+   const cars = MJADay.plan(['Corolla', 'Camry', { id: 'Celica', from: 30 }], { salt: 'all', gap: 10, before: ['Camry'] });
+   cars.on(MJADay.number('2026-12-09'))   -> today's id. The same id for every player on that date
+     from   the first day an item may appear. Give a new item a coming day, and no earlier day changes
+     to     the first day an item no longer appears
+     gap    days before an item may come back (by itself: half of the list)
+     before what players saw just before day 0, oldest first, so none of them comes back within the gap
+   Every item appears once before any item appears twice. No network, no storage, no page access. */
+(function (root) {
+  'use strict';
+  function rand(text) {                                                       // the same text always gives the same number, 0 to under 1
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  }
+  // Whole days from start to the date on the player's own phone. Clock changes in spring and autumn do not move it
+  function number(start, now) {
+    var p = start.split('-').map(Number), d = now || new Date();
+    return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(p[0], p[1] - 1, p[2])) / 864e5);
+  }
+  function plan(items, opt) {
+    opt = opt || {};
+    var seen = {}, salt = String(opt.salt === undefined ? '' : opt.salt), days = [], list = items.map(function (x) {
+      var o = typeof x === 'object' ? x : { id: x }, id = String(o.id);
+      if (seen['$' + id]) throw new Error('the same id twice: ' + id); seen['$' + id] = 1;
+      return { id: o.id, name: id, from: o.from || 0, to: o.to === undefined ? Infinity : o.to, used: 0, last: -Infinity, in: false };
+    }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });            // the order in the file does not matter
+    (opt.before || []).forEach(function (id, i, all) { list.forEach(function (x) { if (x.name === String(id)) x.last = i - all.length; }); });
+    function next() {
+      var t = days.length, here = list.filter(function (x) { return x.from <= t && t < x.to; });
+      if (!here.length) throw new Error('no item for day ' + t);
+      var old = here.filter(function (x) { return x.in; }), low = old.length ? Math.min.apply(null, old.map(function (x) { return x.used; })) : 0;
+      here.forEach(function (x) { if (!x.in) { x.in = true; x.used = low; } });  // a new item joins the round that is running
+      var gap = Math.min(opt.gap === undefined ? Math.floor(here.length / 2) : opt.gap, here.length - 1);
+      var turn = here.filter(function (x) { return x.used === low; }), free = turn.filter(function (x) { return t - x.last > gap; });
+      if (!free.length) { var first = Math.min.apply(null, turn.map(function (x) { return x.last; })); free = turn.filter(function (x) { return x.last === first; }); }
+      var x = free[Math.floor(rand(salt + '|' + t) * free.length)];
+      x.used++; x.last = t; days.push(x.id);
+    }
+    return { on: function (day) { if (!(day >= 0) || day !== Math.floor(day)) throw new Error('day must be 0 or more'); while (days.length <= day) next(); return days[day]; } };
+  }
+  var api = { plan: plan, number: number, rand: rand };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MJADay = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -373,8 +457,44 @@ so:{nm:"Soomaali",d:"Maalinle",p:"Tababar",ph:"Qor baabuur, tusaale Toyota Supra
 af:{nm:"Afrikaans",d:"Daagliks",p:"Oefen",ph:"Tik 'n motor, bv. Toyota Supra",g:"Raai",h:["Handelsmerk","Land","Bak","Klas","Jaar"],left:"Pogings oor: {n}",solved:"Opgelos in {n}/6",out:"Geen pogings oor nie",win:"Jy het dit!",was:"Dit was: {c}",share:"Deel uitslag",copied:"Gekopieer!",pp:"Speel oefen",next:"Volgende motor",nin:"Volgende motor oor",ht:"Hoe om te speel",h1:"Raai die versteekte motor in 6 pogings. Elke dag 'n nuwe motor.",hg:"Groen: presies reg.",hy:"Geel: naby (dieselfde streek, soortgelyke bak, een klas verskil of binne 5 jaar).",ha:"↑ ↓ by die jaar: die versteekte motor het later of vroeër uitgekom.",h2:"Kies 'n kategorie met sy eie daaglikse motor, of speel onbeperk in Oefen.",go:"Kom ons ry",st:"Jou motorhuis",s:["Gespeel","Wen %","Reeks","Beste"],cats:["Alle motors","Supermotors","JDM","Amerikaans","Europees","SUV's & bakkies","Klassieke","Elektries"],co:["Japan","Suid-Korea","China","VSA","Duitsland","Italië","Frankryk","VK","Swede"],bo:["Sedan","Luikrug","SUV","Koepee","Afslaankap","Bakkie","Paneelwa"],cl:["Bekostigbaar","Standaard","Premium","Luuks","Supermotor"],shop:"🛒 Koop 'n model van hierdie motor"}};
 const SHOP={en:'🛒 Shop a model of this car',ar:'🛒 اشترِ مجسم هالسيارة',es:'🛒 Compra un modelo de este coche',pt:'🛒 Compre um modelo deste carro',fr:'🛒 Achète une miniature',de:'🛒 Modell dieses Autos kaufen',it:'🛒 Compra un modellino',tr:'🛒 Bu arabanın modelini al',ru:'🛒 Купить модель этой машины',hi:'🛒 इस कार का मॉडल खरीदें',id:'🛒 Beli miniatur mobil ini',ja:'🛒 このクルマのミニカーを買う',ko:'🛒 이 차 모델 사기',zh:'🛒 购买这辆车的模型'};
 Object.keys(SHOP).forEach(k=>{if(LN[k])LN[k].shop=SHOP[k]});
-const XT={"en": ["💡 Hint", "⚔️ Challenge a friend", "I guessed this car in {n}/6. Can you beat me?", "⚔️ A friend challenged you: guess this car!", "Badges"], "ar": ["💡 تلميح", "⚔️ تحدّى صاحبك", "عرفت هالسيارة بـ {n}/6. بتقدر تغلبني؟", "⚔️ صاحبك تحدّاك: خمّن هالسيارة!", "الأوسمة"], "es": ["💡 Pista", "⚔️ Reta a un amigo", "Adiviné este coche en {n}/6. ¿Puedes superarme?", "⚔️ Un amigo te reta: ¡adivina este coche!", "Insignias"], "pt": ["💡 Dica", "⚔️ Desafie um amigo", "Adivinhei este carro em {n}/6. Consegue me vencer?", "⚔️ Um amigo te desafiou: adivinhe este carro!", "Conquistas"], "fr": ["💡 Indice", "⚔️ Défie un ami", "J'ai trouvé cette voiture en {n}/6. Tu fais mieux ?", "⚔️ Un ami te défie : devine cette voiture !", "Badges"], "de": ["💡 Tipp", "⚔️ Freund herausfordern", "Ich habe dieses Auto in {n}/6 erraten. Schaffst du es besser?", "⚔️ Ein Freund fordert dich heraus: Errate dieses Auto!", "Abzeichen"], "it": ["💡 Indizio", "⚔️ Sfida un amico", "Ho indovinato quest'auto in {n}/6. Riesci a battermi?", "⚔️ Un amico ti sfida: indovina quest'auto!", "Medaglie"], "tr": ["💡 İpucu", "⚔️ Arkadaşına meydan oku", "Bu arabayı {n}/6'da bildim. Beni geçebilir misin?", "⚔️ Bir arkadaşın sana meydan okudu: bu arabayı tahmin et!", "Rozetler"], "ru": ["💡 Подсказка", "⚔️ Вызов другу", "Я угадал эту машину за {n}/6. Сможешь лучше?", "⚔️ Друг бросил тебе вызов: угадай эту машину!", "Значки"], "hi": ["💡 संकेत", "⚔️ दोस्त को चुनौती दें", "मैंने यह कार {n}/6 में पहचानी। क्या तुम मुझे हरा सकते हो?", "⚔️ एक दोस्त ने तुम्हें चुनौती दी है: इस कार को पहचानो!", "बैज"], "id": ["💡 Petunjuk", "⚔️ Tantang teman", "Aku menebak mobil ini dalam {n}/6. Bisa kalahkan aku?", "⚔️ Temanmu menantangmu: tebak mobil ini!", "Lencana"], "ja": ["💡 ヒント", "⚔️ 友達に挑戦", "この車を{n}/6で当てたよ。勝てる？", "⚔️ 友達からの挑戦：この車を当てよう！", "バッジ"], "ko": ["💡 힌트", "⚔️ 친구에게 도전", "이 차를 {n}/6 만에 맞혔어. 이길 수 있어?", "⚔️ 친구의 도전: 이 차를 맞혀 봐!", "배지"], "zh": ["💡 提示", "⚔️ 挑战好友", "我用 {n}/6 次猜出了这辆车。你能赢我吗？", "⚔️ 好友向你发起挑战：猜猜这辆车！", "徽章"], "bn": ["💡 ইঙ্গিত", "⚔️ বন্ধুকে চ্যালেঞ্জ করো", "আমি এই গাড়িটা {n}/6-এ ধরেছি। তুমি কি আমাকে হারাতে পারবে?", "⚔️ এক বন্ধু তোমাকে চ্যালেঞ্জ করেছে: এই গাড়িটা অনুমান করো!", "ব্যাজ"], "ur": ["💡 اشارہ", "⚔️ دوست کو چیلنج کریں", "میں نے یہ گاڑی {n}/6 میں پہچانی۔ کیا آپ مجھے ہرا سکتے ہیں؟", "⚔️ ایک دوست نے آپ کو چیلنج کیا ہے: یہ گاڑی پہچانیں!", "بیج"], "fa": ["💡 راهنما", "⚔️ دوستت را به چالش بکش", "من این ماشین را در {n}/6 حدس زدم. می‌توانی بهتر باشی؟", "⚔️ یک دوست تو را به چالش کشیده: این ماشین را حدس بزن!", "نشان‌ها"], "vi": ["💡 Gợi ý", "⚔️ Thách đấu bạn bè", "Mình đoán ra chiếc xe này trong {n}/6. Bạn thắng được không?", "⚔️ Một người bạn thách bạn: đoán chiếc xe này!", "Huy hiệu"], "th": ["💡 คำใบ้", "⚔️ ท้าเพื่อน", "ฉันทายรถคันนี้ได้ใน {n}/6 คุณทำได้ดีกว่าไหม?", "⚔️ เพื่อนท้าคุณ: ทายรถคันนี้!", "เหรียญตรา"], "pl": ["💡 Podpowiedź", "⚔️ Rzuć wyzwanie znajomemu", "Zgadłem to auto w {n}/6. Pokonasz mnie?", "⚔️ Znajomy rzuca ci wyzwanie: zgadnij to auto!", "Odznaki"], "nl": ["💡 Hint", "⚔️ Daag een vriend uit", "Ik raadde deze auto in {n}/6. Kun jij beter?", "⚔️ Een vriend daagt je uit: raad deze auto!", "Badges"], "uk": ["💡 Підказка", "⚔️ Виклик другу", "Я вгадав цю машину за {n}/6. Зможеш краще?", "⚔️ Друг кидає тобі виклик: вгадай цю машину!", "Значки"], "ms": ["💡 Petunjuk", "⚔️ Cabar kawan", "Saya teka kereta ini dalam {n}/6. Boleh kalahkan saya?", "⚔️ Kawan mencabar anda: teka kereta ini!", "Lencana"], "tl": ["💡 Pahiwatig", "⚔️ Hamunin ang kaibigan", "Nahulaan ko ang kotseng ito sa {n}/6. Kaya mo ba akong talunin?", "⚔️ Hinamon ka ng kaibigan: hulaan ang kotseng ito!", "Mga badge"], "sw": ["💡 Dokezo", "⚔️ Mpe rafiki changamoto", "Nimekisia gari hili kwa {n}/6. Unaweza kunishinda?", "⚔️ Rafiki amekupa changamoto: kisia gari hili!", "Beji"], "am": ["💡 ፍንጭ", "⚔️ ጓደኛህን ተገዳደር", "ይህን መኪና በ{n}/6 ገመትኩት። ልታሸንፈኝ ትችላለህ?", "⚔️ ጓደኛህ ተገዳድሮሃል፦ ይህን መኪና ገምት!", "ባጆች"], "ha": ["💡 Alama", "⚔️ Ƙalubalanci aboki", "Na gane wannan mota a {n}/6. Za ka iya doke ni?", "⚔️ Aboki ya ƙalubalance ka: gane wannan mota!", "Lambobin yabo"], "yo": ["💡 Ìtọ́ka", "⚔️ Pe ọ̀rẹ́ níjà", "Mo mọ ọkọ̀ yìí ní {n}/6. Ṣé o lè borí mi?", "⚔️ Ọ̀rẹ́ kan pè ọ́ níjà: mọ ọkọ̀ yìí!", "Àmì ẹ̀yẹ"], "ig": ["💡 Ntụaka", "⚔️ Maa enyi aka", "Achọpụtara m ụgbọ ala a na {n}/6. Ị nwere ike imeri m?", "⚔️ Enyi gị maara gị aka: chọpụta ụgbọ ala a!", "Baajị"], "zu": ["💡 Inkomba", "⚔️ Inselele umngane", "Ngiqagele le moto ngo-{n}/6. Ungangidlula?", "⚔️ Umngane ukunika inselele: qagela le moto!", "Amabheji"], "so": ["💡 Tilmaan", "⚔️ Saaxiib la tartan", "Gaadhigan waxaan ku qiyaasay {n}/6. Ma iga adkaan kartaa?", "⚔️ Saaxiib ayaa kugu tartamay: qiyaas gaadhigan!", "Calaamado"], "af": ["💡 Wenk", "⚔️ Daag 'n vriend uit", "Ek het hierdie motor in {n}/6 geraai. Kan jy my klop?", "⚔️ 'n Vriend daag jou uit: raai hierdie motor!", "Kentekens"]};
-Object.keys(XT).forEach(k=>{if(LN[k]){const v=XT[k];Object.assign(LN[k],{hint:v[0],ch:v[1],cht:v[2],chi:v[3],bd:v[4]})}});
+// A tile's state in words (match, close, no) and the word on a window's ✕ button
+const AW={"en":["Match","Close","No","Close"],"ar":["مطابق","قريب","لا","إغلاق"],"es":["Igual","Cerca","No","Cerrar"],"pt":["Igual","Perto","Não","Fechar"],"fr":["Exact","Proche","Non","Fermer"],"de":["Treffer","Nah","Nein","Schließen"],"it":["Esatto","Vicino","No","Chiudi"],"tr":["Aynı","Yakın","Farklı","Kapat"],"ru":["Точно","Близко","Нет","Закрыть"],"hi":["सही","करीब","नहीं","बंद करें"],"id":["Tepat","Dekat","Beda","Tutup"],"ja":["一致","惜しい","違う","閉じる"],"ko":["일치","근접","불일치","닫기"],"zh":["匹配","接近","不符","关闭"],"bn":["মিল","কাছাকাছি","অমিল","বন্ধ করুন"],"ur":["درست","قریب","نہیں","بند کریں"],"fa":["درست","نزدیک","نه","بستن"],"vi":["Đúng","Gần","Sai","Đóng"],"th":["ตรง","ใกล้","ไม่ตรง","ปิด"],"pl":["Trafione","Blisko","Nie","Zamknij"],"nl":["Goed","Dichtbij","Fout","Sluiten"],"uk":["Точно","Близько","Ні","Закрити"],"ms":["Tepat","Hampir","Bukan","Tutup"],"tl":["Tugma","Malapit","Hindi","Isara"],"sw":["Sahihi","Karibu","Hapana","Funga"],"am":["ትክክል","ቅርብ","አይደለም","ዝጋ"],"ha":["Daidai","Kusa","A'a","Rufe"],"yo":["Ó bá mu","Ó súnmọ́","Rárá","Pa á dé"],"ig":["Dabara","Ọ dị nso","Ọ bụghị","Mechie"],"zu":["Kuyafana","Kuseduze","Cha","Vala"],"so":["Sax","U dhow","Maya","Xir"],"af":["Reg","Naby","Nee","Maak toe"]};
+const A=i=>(AW[LG]||AW.en)[i],SIGN=["✓","≈","✕"],stOf=c=>c==="g"?0:c==="y"?1:2;
+// Words of the update, in the order of UK
+const UK=["ch","cq","cf","cx","cw","ct","cz","gp","ms","sn","sh","ad"];
+const UW={"en":["Challenge a friend","Can you beat me?","A friend solved this car in {n}/6. Your turn!","A friend couldn't solve this car. Your turn!","You beat your friend!","It's a draw!","Your friend wins this one.","Cars in your garage: {n}/{m}","Missed days","Spare wheel","It saves your streak if you miss one day. Win 7 days in a row to earn it.","Sponsored"],
+"ar":["تحدّى صاحبك","بتقدر تغلبني؟","في حدا من أصحابك حلّها بـ {n}/6. دورك!","في حدا من أصحابك ما عرف هالسيارة. دورك!","غلبت صاحبك!","تعادل!","هالمرة الفوز لصاحبك.","سيارات بكراجك: {n}/{m}","أيام فاتتك","العجل السبير","بيحمي سلسلتك إذا فاتك يوم واحد. افوز 7 أيام ورا بعض عشان تاخذه.","إعلان مدفوع"],
+"es":["Reta a un amigo","¿Puedes ganarme?","Un amigo resolvió este coche en {n}/6. ¡Te toca!","Un amigo no pudo resolver este coche. ¡Te toca!","¡Ganaste a tu amigo!","¡Empate!","Esta la gana tu amigo.","Coches en tu garaje: {n}/{m}","Días perdidos","Rueda de repuesto","Salva tu racha si fallas un día. Gana 7 días seguidos para conseguirla.","Patrocinado"],
+"pt":["Desafie um amigo","Consegue me vencer?","Um amigo resolveu este carro em {n}/6. Sua vez!","Um amigo não conseguiu resolver este carro. Sua vez!","Você venceu seu amigo!","Empate!","Essa foi do seu amigo.","Carros na sua garagem: {n}/{m}","Dias perdidos","Estepe","Salva sua sequência se você perder um dia. Vença 7 dias seguidos para ganhar.","Patrocinado"],
+"fr":["Défie un ami","Tu peux me battre ?","Un ami a trouvé cette voiture en {n}/6. À toi !","Un ami n'a pas trouvé cette voiture. À toi !","Tu as battu ton ami !","Égalité !","Cette fois, c'est ton ami qui gagne.","Voitures dans ton garage : {n}/{m}","Jours manqués","Roue de secours","Elle sauve ta série si tu manques un jour. Gagne 7 jours de suite pour l’obtenir.","Sponsorisé"],
+"de":["Freund herausfordern","Schlägst du mich?","Ein Freund hat dieses Auto in {n}/6 gelöst. Du bist dran!","Ein Freund hat dieses Auto nicht erraten. Du bist dran!","Du hast deinen Freund geschlagen!","Unentschieden!","Diesmal gewinnt dein Freund.","Autos in deiner Garage: {n}/{m}","Verpasste Tage","Ersatzrad","Rettet deine Serie, wenn du einen Tag verpasst. Gewinne 7 Tage in Folge, um es zu bekommen.","Anzeige"],
+"it":["Sfida un amico","Riesci a battermi?","Un amico ha risolto quest'auto in {n}/6. Tocca a te!","Un amico non ha indovinato quest'auto. Tocca a te!","Hai battuto il tuo amico!","Pareggio!","Stavolta vince il tuo amico.","Auto nel tuo garage: {n}/{m}","Giorni persi","Ruota di scorta","Salva la tua serie se salti un giorno. Vinci 7 giorni di fila per averla.","Sponsorizzato"],
+"tr":["Arkadaşına meydan oku","Beni yenebilir misin?","Bir arkadaşın bu arabayı {n}/6 tahminde bildi. Sıra sende!","Bir arkadaşın bu arabayı bilemedi. Sıra sende!","Arkadaşını yendin!","Berabere!","Bu sefer arkadaşın kazandı.","Garajındaki arabalar: {n}/{m}","Kaçırılan günler","Stepne","Bir gün kaçırırsan serini korur. Kazanmak için 7 gün üst üste bil.","Reklam"],
+"ru":["Бросить вызов другу","Сможешь меня обыграть?","Друг угадал это авто за {n}/6. Твоя очередь!","Друг не угадал это авто. Твоя очередь!","Победа над другом!","Ничья!","На этот раз победил друг.","Машин в гараже: {n}/{m}","Пропущенные дни","Запаска","Спасает серию, если пропустить один день. Выиграй 7 дней подряд, чтобы получить её.","Реклама"],
+"hi":["दोस्त को चुनौती दें","क्या आप मुझे हरा सकते हैं?","एक दोस्त ने यह कार {n}/6 में पहचानी। अब आपकी बारी!","एक दोस्त यह कार नहीं पहचान पाया। अब आपकी बारी!","आपने दोस्त को हरा दिया!","बराबरी!","इस बार दोस्त की जीत।","आपके गैराज में कारें: {n}/{m}","छूटे हुए दिन","स्टेपनी","एक दिन छूटने पर आपका सिलसिला बचाती है। इसे पाने के लिए लगातार 7 दिन जीतें।","प्रायोजित"],
+"id":["Tantang teman","Bisa kalahkan aku?","Temanmu menebak mobil ini dalam {n}/6. Giliranmu!","Temanmu gagal menebak mobil ini. Giliranmu!","Kamu mengalahkan temanmu!","Seri!","Kali ini temanmu menang.","Mobil di garasimu: {n}/{m}","Hari terlewat","Ban serep","Menyelamatkan rentetanmu jika terlewat satu hari. Menang 7 hari berturut-turut untuk mendapatkannya.","Bersponsor"],
+"ja":["友だちに挑戦","私に勝てる？","友だちはこの車を{n}/6で正解。あなたの番！","友だちはこの車を当てられませんでした。あなたの番！","友だちに勝ちました！","引き分け！","今回は友だちの勝ち。","ガレージの車：{n}/{m}","逃した日","スペアタイヤ","1日休んでも連勝を守ります。7日連続で正解するともらえます。","広告"],
+"ko":["친구에게 도전","나를 이길 수 있어?","친구가 이 차를 {n}/6 만에 맞혔어요. 당신 차례!","친구는 이 차를 못 맞혔어요. 당신 차례!","친구를 이겼어요!","무승부!","이번엔 친구가 이겼어요.","내 차고의 차: {n}/{m}","놓친 날","스페어 타이어","하루를 놓쳐도 연승을 지켜 줘요. 7일 연속 맞히면 얻을 수 있어요.","광고"],
+"zh":["挑战朋友","你能赢我吗？","朋友用 {n}/6 次猜中了这辆车。轮到你了！","朋友没猜出这辆车。轮到你了！","你赢了朋友！","平局！","这次朋友赢了。","车库里的车：{n}/{m}","错过的日子","备胎","漏玩一天时保住连胜。连续猜中 7 天即可获得。","赞助"],
+"bn":["বন্ধুকে চ্যালেঞ্জ করুন","আমাকে হারাতে পারবেন?","এক বন্ধু এই গাড়িটি {n}/6 চেষ্টায় ধরেছেন। এবার আপনার পালা!","এক বন্ধু এই গাড়িটি ধরতে পারেননি। এবার আপনার পালা!","আপনি বন্ধুকে হারিয়েছেন!","ড্র!","এবার বন্ধু জিতেছেন।","আপনার গ্যারেজে গাড়ি: {n}/{m}","বাদ পড়া দিন","বাড়তি চাকা","একদিন বাদ পড়লে আপনার ধারা বাঁচায়। পেতে টানা ৭ দিন জিতুন।","স্পনসর করা"],
+"ur":["دوست کو چیلنج کریں","کیا آپ مجھے ہرا سکتے ہیں؟","ایک دوست نے یہ گاڑی {n}/6 میں پہچانی۔ اب آپ کی باری!","ایک دوست یہ گاڑی نہیں پہچان سکا۔ اب آپ کی باری!","آپ نے دوست کو ہرا دیا!","برابر!","اس بار دوست جیت گیا۔","آپ کے گیراج میں گاڑیاں: {n}/{m}","چھوٹے ہوئے دن","اسٹپنی","ایک دن چھوٹ جائے تو آپ کا سلسلہ بچاتی ہے۔ حاصل کرنے کے لیے لگاتار 7 دن جیتیں۔","اسپانسر شدہ"],
+"fa":["دوستت را به چالش بکش","می‌توانی مرا ببری؟","یکی از دوستانت این خودرو را در {n}/6 پیدا کرد. نوبت توست!","یکی از دوستانت این خودرو را پیدا نکرد. نوبت توست!","دوستت را بردی!","مساوی!","این بار دوستت برد.","خودروهای گاراژ تو: {n}/{m}","روزهای از دست رفته","لاستیک زاپاس","اگر یک روز بازی نکنی، زنجیره‌ات را نگه می‌دارد. برای گرفتنش ۷ روز پشت سر هم ببر.","تبلیغ"],
+"vi":["Thách đấu bạn bè","Bạn thắng được mình không?","Một người bạn đã đoán ra xe này trong {n}/6 lượt. Đến lượt bạn!","Một người bạn không đoán ra xe này. Đến lượt bạn!","Bạn đã thắng bạn mình!","Hòa!","Lần này bạn của bạn thắng.","Xe trong garage: {n}/{m}","Ngày bỏ lỡ","Lốp dự phòng","Giữ chuỗi của bạn nếu lỡ một ngày. Thắng 7 ngày liên tiếp để nhận.","Được tài trợ"],
+"th":["ท้าเพื่อน","ชนะฉันได้ไหม?","เพื่อนทายรถคันนี้ถูกใน {n}/6 ตาคุณแล้ว!","เพื่อนทายรถคันนี้ไม่ถูก ตาคุณแล้ว!","คุณชนะเพื่อน!","เสมอกัน!","รอบนี้เพื่อนชนะ","รถในโรงรถของคุณ: {n}/{m}","วันที่พลาด","ยางอะไหล่","ช่วยรักษาสถิติต่อเนื่องเมื่อพลาดไปหนึ่งวัน ชนะ 7 วันติดเพื่อรับ","ผู้สนับสนุน"],
+"pl":["Rzuć wyzwanie znajomym","Pokonasz mnie?","Ktoś ze znajomych odgadł to auto w {n}/6. Twoja kolej!","Ktoś ze znajomych nie odgadł tego auta. Twoja kolej!","Wygrywasz ze znajomym!","Remis!","Tym razem wygrywa znajomy.","Auta w twoim garażu: {n}/{m}","Opuszczone dni","Koło zapasowe","Ratuje serię, gdy opuścisz jeden dzień. Wygraj 7 dni z rzędu, aby je zdobyć.","Sponsorowane"],
+"nl":["Daag een vriend uit","Kun je mij verslaan?","Een vriend raadde deze auto in {n}/6. Jouw beurt!","Een vriend raadde deze auto niet. Jouw beurt!","Je hebt je vriend verslagen!","Gelijkspel!","Deze keer wint je vriend.","Auto's in je garage: {n}/{m}","Gemiste dagen","Reservewiel","Redt je reeks als je één dag mist. Win 7 dagen op rij om het te krijgen.","Gesponsord"],
+"uk":["Кинути виклик другу","Зможеш мене обіграти?","Друг вгадав це авто за {n}/6. Ваша черга!","Друг не вгадав це авто. Ваша черга!","Перемога над другом!","Нічия!","Цього разу переміг друг.","Авто у вашому гаражі: {n}/{m}","Пропущені дні","Запаска","Рятує серію, якщо пропустити один день. Виграйте 7 днів поспіль, щоб отримати її.","Реклама"],
+"ms":["Cabar kawan","Boleh kalahkan saya?","Kawan anda meneka kereta ini dalam {n}/6. Giliran anda!","Kawan anda gagal meneka kereta ini. Giliran anda!","Anda kalahkan kawan anda!","Seri!","Kali ini kawan anda menang.","Kereta dalam garaj anda: {n}/{m}","Hari terlepas","Tayar ganti","Menyelamatkan rentetan anda jika terlepas satu hari. Menang 7 hari berturut-turut untuk mendapatkannya.","Ditaja"],
+"tl":["Hamunin ang kaibigan","Kaya mo ba akong talunin?","Nahulaan ng kaibigan mo ang kotseng ito sa {n}/6. Ikaw naman!","Hindi nahulaan ng kaibigan mo ang kotseng ito. Ikaw naman!","Tinalo mo ang kaibigan mo!","Tabla!","Panalo ang kaibigan mo ngayon.","Mga kotse sa garahe mo: {n}/{m}","Mga nakaligtaang araw","Reserbang gulong","Inililigtas nito ang sunod-sunod mo kapag may isang araw na nakaligtaan. Manalo ng 7 araw na sunod-sunod para makuha ito.","May sponsor"],
+"sw":["Mpe rafiki changamoto","Unaweza kunishinda?","Rafiki alibaini gari hili kwa {n}/6. Zamu yako!","Rafiki hakuweza kubaini gari hili. Zamu yako!","Umemshinda rafiki yako!","Sare!","Safari hii rafiki yako ameshinda.","Magari kwenye gereji yako: {n}/{m}","Siku ulizokosa","Gurudumu la akiba","Huokoa mfululizo wako ukikosa siku moja. Shinda siku 7 mfululizo ili ulipate.","Imedhaminiwa"],
+"am":["ጓደኛን ይፈትኑ","ልታሸንፈኝ ትችላለህ?","ጓደኛ ይህን መኪና በ{n}/6 አውቆታል። የእርስዎ ተራ!","ጓደኛ ይህን መኪና አላወቀውም። የእርስዎ ተራ!","ጓደኛዎን አሸነፉ!","እኩል ነው!","በዚህ ጊዜ ጓደኛዎ አሸነፈ።","በጋራዥዎ ያሉ መኪናዎች፦ {n}/{m}","ያመለጡ ቀናት","ትርፍ ጎማ","አንድ ቀን ቢያመልጥዎ ተከታታይነትዎን ያድናል። ለማግኘት 7 ቀን በተከታታይ ያሸንፉ።","ስፖንሰር የተደረገ"],
+"ha":["Ƙalubalanci aboki","Za ka iya doke ni?","Aboki ya gane wannan mota a {n}/6. Lokacinka ne!","Aboki bai gane wannan mota ba. Lokacinka ne!","Ka doke abokinka!","Kunnen doki!","A wannan karon abokinka ya ci.","Motoci a garejinka: {n}/{m}","Ranakun da suka wuce","Tayar ajiya","Tana ceton jerin nasararka idan ka rasa rana ɗaya. Ci nasara kwana 7 a jere don samunta.","Talla"],
+"yo":["Pe ọ̀rẹ́ níjà","Ṣé o lè borí mi?","Ọ̀rẹ́ rẹ mọ ọkọ̀ yìí ní {n}/6. Ó kàn ọ́!","Ọ̀rẹ́ rẹ kò mọ ọkọ̀ yìí. Ó kàn ọ́!","O borí ọ̀rẹ́ rẹ!","Ọ̀mì!","Ọ̀rẹ́ rẹ ló borí lọ́tẹ̀ yìí.","Àwọn ọkọ̀ nínú gáréèjì rẹ: {n}/{m}","Àwọn ọjọ́ tó kọjá","Táyà ìpamọ́","Ó ń dáàbò bo ìtẹ̀léra rẹ tí o bá pàdánù ọjọ́ kan. Borí fún ọjọ́ 7 léraléra láti gbà á.","Ìpolówó"],
+"ig":["Maa enyi aka n’ihu","Ị nwere ike imeri m?","Enyi gị matara ụgbọala a na {n}/6. Ọ bụ oge gị!","Enyi gị amataghị ụgbọala a. Ọ bụ oge gị!","I meriri enyi gị!","Ha nhata!","Enyi gị meriri ugbu a.","Ụgbọala dị na gareeji gị: {n}/{m}","Ụbọchị ndị gafere","Taya ndabere","Ọ na-echekwa usoro mmeri gị ma ọ bụrụ na ị tụfuo otu ụbọchị. Merie ụbọchị 7 n’usoro iji nweta ya.","Mgbasa ozi"],
+"zu":["Phonsela umngane inselelo","Ungangehlula?","Umngane uqagele le moto ngo-{n}/6. Ithuba lakho!","Umngane akakwazanga ukuqagela le moto. Ithuba lakho!","Umehlulile umngane wakho!","Kuyalingana!","Kulokhu kuwine umngane wakho.","Izimoto egaraji lakho: {n}/{m}","Izinsuku eziphuthile","Isondo eliyisipele","Lisindisa uchungechunge lwakho uma uphuthelwa usuku olulodwa. Wina izinsuku ezingu-7 zilandelana ukuze ulithole.","Kuxhasiwe"],
+"so":["La tartan saaxiib","Ma iga badin kartaa?","Saaxiib ayaa gartay baabuurkan {n}/6. Waa markaaga!","Saaxiib ma garan baabuurkan. Waa markaaga!","Waad ka badisay saaxiibkaa!","Barbaro!","Markan saaxiibkaa ayaa badiyay.","Baabuurta garaashkaaga: {n}/{m}","Maalmaha ku dhaafay","Taayirka kaydka","Wuxuu badbaadiyaa isku xigxigaaga haddii hal maalin ku dhaafto. Guulayso 7 maalmood oo isku xigta si aad u hesho.","La maalgeliyay"],
+"af":["Daag 'n vriend uit","Kan jy my klop?","'n Vriend het hierdie motor in {n}/6 geraai. Jou beurt!","'n Vriend kon nie hierdie motor raai nie. Jou beurt!","Jy het jou vriend geklop!","Gelykop!","Dié keer wen jou vriend.","Motors in jou motorhuis: {n}/{m}","Gemiste dae","Noodwiel","Dit red jou reeks as jy een dag mis. Wen 7 dae ná mekaar om dit te kry.","Geborg"]};
+for(const l in UW)UK.forEach((k,i)=>LN[l][k]=UW[l][i]);
 let LG="en";try{const l=localStorage.getItem("cardle-lang");if(LN[l])LG=l;else{const nl=(navigator.language||"en").toLowerCase(),n=nl.startsWith("fil")?"tl":nl.slice(0,2);if(LN[n])LG=n}}catch(e){}
 const L=()=>LN[LG];
 const T=(k,v={})=>String(L()[k]).replace(/\{(\w)\}/g,(m,x)=>v[x]);
@@ -394,8 +514,12 @@ const order=(c,len,salt)=>{const r=rng(9173+c*7919+salt*104729),a=Array.from({le
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const dayIdx=Math.max(0,Math.round((today-START)/864e5));
 const pool=id=>CARS.filter(CATS.find(x=>x.id===id).f);
-const dailyFor=id=>{
-  const salt=CATS.findIndex(x=>x.id===id),all=pool(id),old=all.filter(c=>CARS.indexOf(c)<OLD);
+// Until FAIR_FROM the cars are the ones players already know. From that day MJADay picks them (the script above):
+// every car once per round, and none comes back soon. Upload before FAIR_FROM, or move it to a coming day.
+const FAIR_FROM=37; // 15 January 2027, the day after the CarClue Challenge ends
+const JOINS={};     // a car added later, with the day it may first be the daily car: {"Ford Bronco Sport":60}. Always a coming day
+const oldCarOn=(id,dayIdx)=>{
+  const salt=CATS.findIndex(x=>x.id===id),all=pool(id).filter(c=>!(c.name in JOINS)),old=all.filter(c=>CARS.indexOf(c)<OLD);
   const pick=(p,d,s)=>p[order(Math.floor(d/p.length),p.length,s)[d%p.length]];
   if(dayIdx<NEW_FROM)return pick(old,dayIdx,salt);
   const d=dayIdx-NEW_FROM,n=all.length;
@@ -404,20 +528,81 @@ const dailyFor=id=>{
   const seen=new Set(Array.from({length:NEW_FROM},(_,i)=>pick(old,i,salt))),o=order(0,n,salt+50).map(i=>all[i]);
   return [...o.filter(c=>!seen.has(c)),...o.filter(c=>seen.has(c))][d];
 };
+const GAP={ev:14};  // the electric list is short, so it gets its own gap. The other lists: half of their cars
+const fairPlan={};
+const carOn=(id,day)=>{
+  if(day<FAIR_FROM)return oldCarOn(id,day);
+  const p=fairPlan[id]||(fairPlan[id]=MJADay.plan(pool(id).map(c=>({id:c.name,from:Math.max(0,(JOINS[c.name]||0)-FAIR_FROM)})),
+    {salt:"carclue "+id,gap:GAP[id],before:Array.from({length:FAIR_FROM},(_,d)=>oldCarOn(id,d).name)}));
+  const name=p.on(day-FAIR_FROM);return CARS.find(c=>c.name===name);
+};
+// === Category Selection V2: no car twice on the same day across the main game and the category chips ===
+// Drop-in for index.html, right after:  const dailyFor=id=>carOn(id,dayIdx);
+// Then route the two category call sites through carOnV2 (dailyFor, and the garage's carOn(id,d)).
+// Days before UNIQUE_FROM stay exactly as players saw them; the main daily car never changes; only a chip whose planned
+// car collides with the main car or an earlier chip (smallest pool first, never the language) gets a deterministic alternative.
+// Adding a car later: give it a JOINS day at least 40 days ahead, so every day the change can touch is still in the future.
+const UNIQUE_FROM=37; // 15 January 2027, the day after the CarClue Challenge ends
+const uniqueDays={};
+const uniqueDay=day=>{
+  if(uniqueDays[day])return uniqueDays[day];
+  const out={all:carOn("all",day)},taken=new Set([out.all.name]);
+  // chips resolve smallest pool first (then by id), so a collision is absorbed by a chip with many cars to spare; never by the language
+  const order=CATS.filter(c=>c.id!=="all").map(c=>({c,n:pool(c.id).filter(x=>(JOINS[x.name]||0)<=day).length})).sort((a,b)=>a.n-b.n||(a.c.id<b.c.id?-1:1)).map(x=>x.c);
+  for(const c of order){
+    let pick=carOn(c.id,day);
+    const here=pool(c.id).filter(x=>(JOINS[x.name]||0)<=day); // the cars that may appear on this day: a car added later changes no earlier day
+    const gap=Math.min(GAP[c.id]||Math.floor(here.length/2),here.length-1);
+    const recent=new Set(); // what this chip actually showed lately (replacements included)
+    for(let d=Math.max(0,day-gap);d<day;d++)recent.add((d>=UNIQUE_FROM?uniqueDay(d)[c.id]:carOn(c.id,d)).name);
+    if(taken.has(pick.name)||recent.has(pick.name)){ // collides today, or was already shown as a replacement inside the gap
+      const soon=new Set();for(let k=1;k<=gap;k++)soon.add(carOn(c.id,day+k).name); // the plan's own next picks: taking one of them would make it repeat
+      const cands=here.filter(x=>!taken.has(x.name)),fresh=cands.filter(x=>!recent.has(x.name)&&!soon.has(x.name)),fresh2=cands.filter(x=>!recent.has(x.name));
+      const score=x=>MJADay.rand("carclue-unique|"+c.id+"|"+day+"|"+x.name); // the same text gives the same number everywhere
+      const alt=(fresh.length?fresh:fresh2.length?fresh2:cands).slice().sort((a,b)=>score(a)-score(b))[0];
+      if(alt)pick=alt; // no candidate at all (pool smaller than the chips): keep the planned car and accept the repeat
+    }
+    taken.add(pick.name);out[c.id]=pick;
+  }
+  return uniqueDays[day]=out;
+};
+const carOnV2=(id,day)=>day<UNIQUE_FROM||id==="all"?carOn(id,day):uniqueDay(day)[id];
+
+const dailyFor=id=>carOnV2(id,dayIdx);
 let cat="all";try{const c=localStorage.getItem("cardle-cat");if(CATS.some(x=>x.id===c))cat=c}catch(e){}
 const dkey=()=>cat==="all"?dayIdx:cat+":"+dayIdx;
 const catName=()=>L().cats[CATS.findIndex(x=>x.id===cat)];
 const KEY="cardle-v1";
-let S={days:{},played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:-2};
-// Saved progress can be damaged or from an old version: keep what is usable instead of failing to start
-const readSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||typeof o!=="object")return;
-  const n=v=>Number.isInteger(v)&&v>=0?v:0,days={},names=new Set(CARS.map(c=>c.name));
-  Object.entries(o.days&&typeof o.days==="object"?o.days:{}).forEach(([k,d])=>{if(d&&Array.isArray(d.g))days[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});
-  S={days,played:n(o.played),wins:n(o.wins),streak:n(o.streak),max:n(o.max),dist:[0,1,2,3,4,5].map(i=>n(o.dist&&o.dist[i])),last:Number.isInteger(o.last)?o.last:-2}}catch(e){}};
+let S={days:{},played:0,wins:0,streak:0,max:0,dist:[0,0,0,0,0,0],last:-2,late:{},spare:0};
+// Saved progress can be damaged or from an old version: keep what is usable instead of failing to start (ported from the repo's 27 Dec fix)
+const readSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||typeof o!=="object"||Array.isArray(o))return;
+  const n=v=>Number.isInteger(v)&&v>=0?v:0,names=new Set(CARS.map(c=>c.name));
+  const rounds=src=>{const out={};Object.entries(src&&typeof src==="object"&&!Array.isArray(src)?src:{}).forEach(([k,d])=>{if(/^(\d{1,5}|[a-z]+:\d{1,5})$/.test(k)&&(!k.includes(":")||CATS.some(c=>c.id===k.split(":")[0]))&&d&&typeof d==="object"&&Array.isArray(d.g))out[k]=Object.assign({},d,{g:d.g.filter(x=>names.has(x)).slice(0,6)})});return out};
+  S={days:rounds(o.days),played:n(o.played),wins:n(o.wins),streak:n(o.streak),max:n(o.max),dist:[0,1,2,3,4,5].map(i=>n(o.dist&&o.dist[i])),last:Number.isInteger(o.last)?o.last:-2,late:rounds(o.late),spare:o.spare===1||o.spare===true?1:0}}catch(e){}};
 readSave();
 addEventListener('storage',e=>{if(e.key===KEY)readSave()}); // another open window finished a game: don't save older numbers over it
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let mode="daily",target=null,guesses=[],over=false,hinted=false,chalN=null;
+// === Settings of the update ===
+const SPARE_FROM=37; // 15 January 2027: the spare wheel starts after the CarClue Challenge, whose grand prize depends on the streak
+const LATE_DAYS=7;   // how many missed days can still be played
+// Sponsor of the week. null: nothing shows. Dates are Amman dates, both included. Never shows while the Challenge runs.
+// {name:"...",line:{en:"...",ar:"..."},cta:{en:"...",ar:"..."},url:"https://...",from:"2027-01-17",to:"2027-01-23"}
+const SPONSOR=null;
+let mode="daily",target=null,guesses=[],over=false;
+let lateDay=0,vs=null; // vs: a friend's challenge {d: day, s: tries, 7 = not solved}
+const roundDay=()=>mode==="late"?lateDay:mode==="daily"&&cat==="all"?dayIdx:-1;
+const dayName=d=>{const t=new Date(START);t.setDate(t.getDate()+d);try{return new Intl.DateTimeFormat(LG,{day:'numeric',month:'short'}).format(t)}catch(e){return '#'+(d+1)}};
+const spareOn=()=>dayIdx>=SPARE_FROM;
+const streakNow=()=>S.last>=dayIdx-1||(spareOn()&&S.spare&&dayIdx-1>=SPARE_FROM&&S.last===dayIdx-2)?S.streak:0;
+const missed=()=>{const a=[];for(let d=dayIdx-1;d>=Math.max(0,dayIdx-LATE_DAYS);d--)if(!(S.days[d]&&S.days[d].done)&&!(S.late[d]&&S.late[d].done))a.push(d);return a};
+// Every daily car that was solved, newest first. Practice doesn't count.
+const garage=()=>{
+  const out=[],seen=new Set(),add=(id,d,r)=>{if(!r||!r.done||!Number.isInteger(d)||d<0||d>dayIdx)return;const c=carOnV2(id,d);if(r.g.at(-1)===c.name&&!seen.has(c.name))out.push([d,c]),seen.add(c.name)};
+  for(const k in S.days){const [a,b]=k.split(':');b===undefined?add('all',+a,S.days[k]):CATS.some(x=>x.id===a)&&add(a,+b,S.days[k])}
+  for(const k in S.late)add('all',+k,S.late[k]);
+  return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+};
+const $=id=>document.getElementById(id);
 const SHAPES={
 Sedan:{b:"M95 150 C95 120 120 112 160 108 L215 74 C235 62 255 58 300 58 C350 58 372 64 400 84 L445 110 C490 114 515 124 515 150 L515 160 L95 160 Z",w:["M228 80 C244 70 262 68 300 68 L300 106 L190 106 Z","M312 68 C350 68 368 74 388 90 L402 106 L312 106 Z"],x:[190,425],r:96,f:505},
 Hatchback:{b:"M135 160 L135 100 C138 74 150 66 175 64 L320 64 C345 64 360 72 385 96 L430 108 C468 114 480 126 480 150 L480 160 Z",w:["M160 74 L245 74 L245 104 L160 104 Z","M257 74 L315 74 C335 74 348 82 365 104 L257 104 Z"],x:[200,410],r:136,f:470},
@@ -427,7 +612,18 @@ SUV:{b:"M100 160 L100 92 C100 72 110 62 135 60 L360 58 C380 58 392 64 405 80 L43
 Pickup:{b:"M95 160 L95 108 L285 108 L290 70 C292 62 300 60 312 60 L385 60 C398 60 405 66 412 76 L430 104 C485 108 512 118 515 138 L515 160 Z",w:["M302 70 L385 70 C394 70 398 74 404 82 L418 104 L298 104 Z"],e:'<path d="M100 114 L280 114" stroke="#ffffff" stroke-opacity=".15" stroke-width="2"/>',x:[175,435],r:96,f:505,s:1.1},
 Van:{b:"M95 160 L95 70 C95 52 105 46 125 46 L410 46 C430 46 440 54 450 72 L478 110 C500 114 512 124 512 142 L512 160 Z",w:["M130 58 L230 58 L230 96 L130 96 Z","M245 58 L345 58 L345 96 L245 96 Z","M360 58 L410 58 C422 58 430 64 438 76 L456 100 L360 100 Z"],x:[165,430],r:96,f:502}};
 const drawCar=c=>{const s=SHAPES[c.body]||SHAPES.Sedan,k=s.s||1;$('art').innerHTML=`<path d="${s.b}" fill="url(#body)"/>`+s.w.map((d,i)=>`<path d="${d}" fill="#8fb3d9" opacity="${i?.45:.55}"/>`).join('')+(s.e||'')+`<path d="M${s.r+14} 130 L${s.f-6} 130" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/><ellipse cx="${s.f}" cy="134" rx="12" ry="6" fill="#ffe9a8"/><circle cx="${s.f+55}" cy="134" r="60" fill="url(#glow)"/><rect x="${s.r}" y="130" width="12" height="8" rx="2" fill="#e8434a"/>`+s.x.map(x=>`<use href="#wheel" transform="translate(${x},160) scale(${k})"/>`).join('')};
-const $=id=>document.getElementById(id);
+const TINT={Budget:"#8b94a3",Standard:"#5aa9e6",Premium:"#3ddc84",Luxury:"#c9a2ff",Supercar:"#ff6b5e"};
+const mini=(c,on=true)=>{const s=SHAPES[c.body]||SHAPES.Sedan;return `<svg viewBox="70 30 475 165" aria-hidden="true"><path d="${s.b}" fill="${on?TINT[c.cls]:'#3a3f49'}"/>${s.w.map(d=>`<path d="${d}" fill="#15171c" opacity=".55"/>`).join('')}${s.x.map(x=>`<circle cx="${x}" cy="160" r="${28*(s.s||1)}" fill="#0b0c0f"/><circle cx="${x}" cy="160" r="12" fill="#8b94a3"/>`).join('')}</svg>`};
+const sponsorNow=()=>{if(!SPONSOR||CHAL_ON())return null;const t=new Date(Date.now()+108e5).toISOString().slice(0,10);return t>=SPONSOR.from&&t<=SPONSOR.to&&/^https:\/\//.test(SPONSOR.url)?SPONSOR:null};
+const sponsorCard=s=>{const w=x=>esc(x[LG]||x.en);return `<a class="spon" id="spon" href="${esc(s.url)}" target="_blank" rel="noopener sponsored nofollow"><small>${esc(T('ad'))}</small><b><bdi>${esc(s.name)}</bdi></b><span>${w(s.line)}</span><em>${w(s.cta)}</em></a>`};
+const drawVs=()=>{const e=$('vsB');if(!vs||over){e.hidden=true;return}
+  const soon=vs.d>dayIdx;if(!soon&&roundDay()!==vs.d){e.hidden=true;return}
+  e.hidden=false;e.textContent=T(vs.s>6?'cx':'cf',{n:vs.s})+(soon?' '+T('nin')+' '+nextIn().slice(0,5):'')};
+// #vs-18-3: car no. 18, a friend needed 3 tries (x: not solved). Nothing else travels in the link.
+const openVs=(h=location.hash)=>{const m=/^#vs-(\d{1,4})-([1-6x])$/i.exec(h);if(!m)return false;
+  const d=+m[1]-1;if(d<0||d>dayIdx+1)return false;
+  vs={d,s:/x/i.test(m[2])?7:+m[2]};cat="all";if(d<dayIdx){lateDay=d;start("late")}else start("daily");return true};
+const playLate=d=>{cat="all";lateDay=d;closeD(false);start("late");scrollTo(0,0);$('left').tabIndex=-1;$('left').focus({preventScroll:true})};
 const q=$('q'),opts=$('opts'),rows=$('rows'),after=$('after'),carEl=$('car');
 $('dno').textContent=dayIdx+1;
 
@@ -441,138 +637,282 @@ const cmp=(g,t)=>{
     [g.year+(yd>0?" <i>↑</i>":yd<0?" <i>↓</i>":""),yd===0?"g":Math.abs(yd)<=5?"y":""]];
 };
 const find=n=>CARS.find(c=>c.name===n);
+// One line per tile for screen readers: "Country: Japan, Match"
+const val=(c,i)=>i===1?TV('co',c[0]):i===2?TV('bo',c[0]):i===3?TV('cl',c[0]):String(c[0]).replace(/<[^>]*>/g,'');
+const tileText=(c,i)=>`${L().h[i]}: ${val(c,i)}, ${A(stOf(c[1]))}`;
+// The longest word sets the letter size, so it stays inside its tile on a narrow phone
+const fit=(v,k,most)=>`font-size:clamp(8.5px,calc((20vw - 15px)/${(Math.max(...v.split(/[ -]+/).map(w=>w.length))*k).toFixed(2)}),${most})`;
+const sayGuess=n=>{$('say').textContent=[n,...cmp(find(n),target).map(tileText),over?'':T('left',{n:MAX-guesses.length})].filter(Boolean).join('. ')};
 const drawRows=()=>{
-  rows.innerHTML=guesses.map(n=>{const g=find(n);return `<div class="row"><p class="nm">${esc(g.name)}</p><div class="tiles">${cmp(g,target).map((c,i)=>`<div class="t ${c[1]}" style="animation-delay:${i*.08}s">${i===4?c[0]:esc(i===1?TV('co',c[0]):i===2?TV('bo',c[0]):i===3?TV('cl',c[0]):c[0])}</div>`).join('')}</div></div>`}).join('')+(over?'':Array.from({length:MAX-guesses.length},()=>'<div class="empty"></div>').join(''));
+  rows.innerHTML=guesses.map(n=>{const g=find(n);return `<div class="row"><p class="nm">${esc(g.name)}</p><div class="tiles">${cmp(g,target).map((c,i)=>`<div class="t ${c[1]}" role="img" aria-label="${esc(tileText(c,i))}" style="animation-delay:${i*.08}s"><span${i?"":` dir="ltr"`} style="${fit(val(c,i),.64,"1em")}">${i===4?c[0]:esc(val(c,i))}</span><span class="st" style="${fit(A(stOf(c[1])),.66,"11px")}"><b>${SIGN[stOf(c[1])]}</b> ${esc(A(stOf(c[1])))}</span></div>`).join('')}</div></div>`}).join('')+(over?'':Array.from({length:MAX-guesses.length},()=>'<div class="empty"></div>').join(''));
   const l=MAX-guesses.length;
-  $('hintT').textContent=hinted&&target?'💡 '+L().h[1]+': '+TV('co',target.country):'';$('hintB').parentNode.style.display=hinted||over?'none':'';
-  $('left').textContent=catName()+' · '+(over?(guesses.at(-1)===target.name?T('solved',{n:guesses.length}):T('out')):T('left',{n:l}));
+  $('left').textContent=(mode==="late"?dayName(lateDay):catName())+' · '+(over?(guesses.at(-1)===target.name?T('solved',{n:guesses.length}):T('out')):T('left',{n:l}));
 };
 const nextIn=()=>{const t=new Date(today);t.setDate(t.getDate()+1);const s=Math.max(0,Math.floor((t-new Date())/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')};
 const newDay=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())>today};
 // A tab left open overnight picks up the new car, unless a round is half played.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&(over||!guesses.length))location.reload()});
 let timer=null;
-const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ffc93c','#3ddc84','#f2f3f5','#e8434a','#5aa9ff'];for(let i=0;i<60;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.setProperty('--dx',(Math.random()*160-80)+'px');d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}};
 const finish=()=>{
   const win=guesses.at(-1)===target.name;
   carEl.classList.toggle('won',true);
   drawCar(target);
   $('reveal').textContent=target.name;
+  const typing=$('guessBox').contains(document.activeElement);
   $('guessBox').style.display='none';
   const msg=win?T('win'):T('was',{c:target.name});
-  after.innerHTML=`<p class="note"><b>${esc(msg)}</b></p>`+(mode==="daily"?`<a class="btn" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a><button class="btn" id="share">${esc(T('share'))}</button><button class="btn ghost" id="toFree">${esc(T('pp'))}</button><p class="note">${esc(T('nin'))} <b id="cd">${nextIn()}</b></p>`:`<a class="btn" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a><button class="btn" id="chalB">${esc(T('ch'))}</button><button class="btn ghost" id="again">${esc(T('next'))}</button>`);
-  if(win&&!finish.seen){confetti()}finish.seen=true;
+  drawVs();
+  const d=roundDay(),mine=win?guesses.length:7,sp=sponsorNow(),park=garage().length,miss=missed().length;
+  const shop=`<a class="btn ghost" id="shop" href="${esc(shopUrl(target.name))}" target="_blank" rel="noopener sponsored">${esc(T('shop'))}</a>`;
+  after.innerHTML=`<p class="note" id="endMsg" tabindex="-1"><b>${esc(msg)}</b></p>`
+    +(vs&&vs.d===d?`<p class="vsr ${mine<vs.s?'w':mine>vs.s?'l':''}"><span dir="ltr">${mine>6?'X':mine}/6</span> ${esc(T(mine<vs.s?'cw':mine>vs.s?'cz':'ct'))} <span dir="ltr">${vs.s>6?'X':vs.s}/6</span></p>`:'')
+    +(mode==="daily"?`<button class="btn" id="share">${esc(T('share'))}</button>`:'')
+    +(d>=0?`<button class="btn${mode==="daily"?' ghost':''}" id="dare">${esc(T('ch'))}</button>`:'')
+    +(mode==="free"?`<button class="btn" id="again">${esc(T('next'))}</button>`:'')
+    +(d>=0?`<button class="gstrip" id="toGarage" type="button">${mini(target,win)}<span><b>${esc(T('gp',{n:park,m:CARS.length}))}</b>${miss?`<small>${esc(T('ms'))}: ${miss}</small>`:''}</span><i aria-hidden="true">›</i></button>`:'')
+    +(sp?sponsorCard(sp):shop)
+    +(mode==="free"?'':`<button class="btn ghost" id="toFree">${esc(T('pp'))}</button>`)
+    +(mode==="daily"?`<p class="note">${esc(T('nin'))} <b id="cd">${nextIn()}</b></p>`:'');
+  if(typing)$('endMsg').focus({preventScroll:true});
   if(mode==="daily"){clearInterval(timer);timer=setInterval(()=>{const e=$('cd');if(newDay()){clearInterval(timer);location.reload()}else if(e)e.textContent=nextIn()},1000)}
 };
 const record=()=>{
+  if(mode==="late"){S.late[lateDay]={g:guesses.slice(),done:true};save();return}
   if(mode!=="daily")return;
   const win=guesses.at(-1)===target.name;
   const k=dkey(),d=S.days[k];if(d&&d.counted)return;
-  if(cat!=="all"){S.days[k]={g:guesses.slice(),done:true,counted:true,h:hinted?1:0};save();return}
-  S.played++;if(win){S.wins++;S.dist[guesses.length-1]++;S.streak=S.last===dayIdx-1?S.streak+1:1;S.max=Math.max(S.max,S.streak)}else S.streak=0;
-  S.last=win?dayIdx:S.last;S.days[dayIdx]={g:guesses.slice(),done:true,counted:true,h:hinted?1:0};save();
+  if(cat!=="all"){S.days[k]={g:guesses.slice(),done:true,counted:true};save();return}
+  S.played++;if(win){S.wins++;S.dist[guesses.length-1]++;if(S.last===dayIdx-1)S.streak++;else if(streakNow()){S.streak++;S.spare=0}else S.streak=1;if(spareOn()&&S.streak%7===0)S.spare=1;S.max=Math.max(S.max,S.streak)}else S.streak=0;
+  S.last=win?dayIdx:S.last;S.days[dayIdx]={g:guesses.slice(),done:true,counted:true};save();
 };
 const guess=n=>{
   if(over)return;const c=find(n);if(!c||guesses.includes(n))return;
-  guesses.push(n);q.value='';opts.innerHTML='';
-  if(n===target.name||guesses.length>=MAX){over=true;record();drawRows();setTimeout(finish,500);if(mode==="daily"&&cat==="all")setTimeout(()=>openD('stats'),1600)}
-  else{drawRows();if(mode==="daily"){S.days[dkey()]={g:guesses.slice(),h:hinted?1:0};save()}}
+  guesses.push(n);q.value='';setOpts('');
+  if(n===target.name||guesses.length>=MAX){over=true;record();drawRows();setTimeout(finish,500)}
+  else{drawRows();if(mode==="daily"){S.days[dkey()]={g:guesses.slice()};save()}else if(mode==="late"){S.late[lateDay]={g:guesses.slice()};save()}}
+  sayGuess(n);
 };
 let hi=0;
+// The input keeps the focus; aria-activedescendant tells a screen reader which car is highlighted.
+const setOpts=h=>{opts.innerHTML=h;q.setAttribute('aria-expanded',String(!!h));mark(0)};
+const mark=i=>{hi=i;const b=[...opts.querySelectorAll('.opt')];b.forEach((o,k)=>{o.classList.toggle('on',k===i);o.setAttribute('aria-selected',String(k===i))});
+  if(b[i])q.setAttribute('aria-activedescendant',b[i].id);else q.removeAttribute('aria-activedescendant')};
 const showOpts=()=>{
   const v=norm(q.value).trim();
-  if(!v){opts.innerHTML='';return}
+  if(!v){setOpts('');return}
   const m=CARS.filter(c=>!guesses.includes(c.name)&&(v.split(/\s+/).every(w=>c.find.includes(w))||norm(c.country).startsWith(v)||norm(TV('co',c.country)).startsWith(v))).slice(0,6);
-  hi=0;opts.innerHTML=m.map((c,i)=>`<button class="opt${i===0?' on':''}" role="option" data-n="${esc(c.name)}">${esc(c.name)}<span>${esc(TV('co',c.country))}</span></button>`).join('');
+  setOpts(m.map((c,i)=>`<button class="opt" id="opt${i}" type="button" role="option" tabindex="-1" data-n="${esc(c.name)}">${esc(c.name)} <span>${esc(TV('co',c.country))}</span></button>`).join(''));
 };
 q.addEventListener('input',showOpts);
 q.addEventListener('keydown',e=>{
   const b=[...opts.querySelectorAll('.opt')];
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!b.length)return;e.preventDefault();b[hi].classList.remove('on');hi=(hi+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b[hi].classList.add('on')}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!b.length)return;e.preventDefault();mark((hi+(e.key==='ArrowDown'?1:-1)+b.length)%b.length)}
   else if(e.key==='Enter'){e.preventDefault();if(b[hi])guess(b[hi].dataset.n)}
-  else if(e.key==='Escape')opts.innerHTML='';
+  else if(e.key==='Escape')setOpts('');
 });
+opts.addEventListener('mousedown',e=>e.preventDefault());
+$('guessBox').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('guessBox').contains(e.relatedTarget))setOpts('')});
 opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)guess(b.dataset.n)});
 $('go').addEventListener('click',()=>{const b=opts.querySelector('.opt.on')||opts.querySelector('.opt');if(b)guess(b.dataset.n);else q.focus()});
-document.addEventListener('click',e=>{if(!e.target.closest('.guess'))opts.innerHTML=''});
+document.addEventListener('click',e=>{if(!e.target.closest('.guess'))setOpts('')});
 
-const start=(m,fixed)=>{
-  mode=m;over=false;guesses=[];hinted=false;clearInterval(timer);if(!fixed){chalN=null;$('chal').textContent=''}
-  $('mDaily').setAttribute('aria-pressed',m==="daily");$('mFree').setAttribute('aria-pressed',m!=="daily");
+const start=m=>{
+  mode=m;over=false;guesses=[];clearInterval(timer);
+  $('mDaily').setAttribute('aria-pressed',m==="daily");$('mFree').setAttribute('aria-pressed',m==="free");
   const dc=dailyFor(cat),p=pool(cat);
-  if(m==="daily"){target=dc;const d=S.days[dkey()];if(d){guesses=d.g.slice();hinted=!!d.h}over=!!(d&&d.done)}
-  else if(fixed)target=fixed;
+  if(m==="late"){target=carOn("all",lateDay);const d=S.days[lateDay]&&S.days[lateDay].done?S.days[lateDay]:S.late[lateDay];if(d)guesses=d.g.slice();over=!!(d&&d.done)}
+  else if(m==="daily"){target=dc;const d=S.days[dkey()];if(d)guesses=d.g.slice();over=!!(d&&d.done)}
   else{let t,i=0;do{t=p[Math.floor(Math.random()*p.length)]}while(t===dc&&p.length>1&&i++<20);target=t}
   drawCats();
-  finish.seen=over;carEl.classList.remove('won');$('art').innerHTML='';$('reveal').textContent='';after.innerHTML='';$('guessBox').style.display='';
-  drawRows();if(over)finish();
+  carEl.classList.remove('won');$('art').innerHTML='';$('reveal').textContent='';after.innerHTML='';$('guessBox').style.display='';
+  drawRows();drawVs();if(over)finish();
 };
 $('mDaily').addEventListener('click',()=>start("daily"));
 $('mFree').addEventListener('click',()=>start("free"));
-after.addEventListener('click',async e=>{
+const sendText=async(txt,btn)=>{
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt});return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(txt);btn.textContent=T('copied')}catch(err){const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
+};
+after.addEventListener('click',e=>{
   if(e.target.id==='again'||e.target.id==='toFree')start("free");
-  if(e.target.id==='chalB'){
-    const win=guesses.at(-1)===target.name,code=(CARS.indexOf(target)*37+11).toString(36);
-    const url=SHARE_URL+'#c='+code+'&n='+(win?guesses.length:'X');
-    const txt=T('cht',{n:win?guesses.length:'X'})+' 🚗\n'+url;
-    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt});return}catch(err){if(err.name==='AbortError')return}}
-    try{await navigator.clipboard.writeText(txt);e.target.textContent=T('copied')}catch(err){const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
-    return;
-  }
+  if(e.target.closest('#toGarage'))openD('stats');
+  if(e.target.id==='dare')sendText(`CarClue 🚗 ${guesses.at(-1)===target.name?guesses.length:"X"}/6\n${T('cq')}\n${SHARE_URL}#vs-${roundDay()+1}-${guesses.at(-1)===target.name?guesses.length:"x"}`,e.target);
   if(e.target.id==='share'){
     const win=guesses.at(-1)===target.name;
     const em={g:"🟩",y:"🟨","":"⬛"};
-    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6${hinted?' 💡':''} 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+'\n#CarClue\n'+SHARE_URL;
-    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt});return}catch(err){if(err.name==='AbortError')return}}
-    try{await navigator.clipboard.writeText(txt);e.target.textContent=T('copied')}catch(err){const p=document.createElement('pre');p.textContent=txt;p.className='note';after.appendChild(p)}
+    const txt=`CarClue${cat==='all'?'':' '+catName()} #${dayIdx+1} ${win?guesses.length:"X"}/6 🚗\n`+guesses.map(n=>cmp(find(n),target).map(c=>em[c[1]]).join('')).join('\n')+'\n'+SHARE_URL+(CHAL_ON()?'\n#CarClue':'');
+    sendText(txt,e.target);
   }
 });
 
+const CHAL_ON=()=>{const t=Date.now();return t>=Date.UTC(2026,11,14,21)&&t<Date.UTC(2027,0,14,21)};
 const SHARE_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):'https://playcarclue.to/';
-const openD=id=>{if(id==='stats')drawStats();$(id).classList.add('open')};
-document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.classList.remove('open')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
+// Windows: focus goes in on opening, stays inside, and returns to the button that opened it
+let opener=null;
+const shown=()=>document.querySelector('.dlg.open');
+const behind=on=>[...document.body.children].forEach(e=>{if(!e.classList.contains('dlg')&&!/^(SCRIPT|STYLE)$/.test(e.tagName))e.inert=on});
+const openD=id=>{const was=document.activeElement;if(shown())closeD(false);if(id==='stats')drawStats();
+  opener=was&&was!==document.body?was:$('helpB');const d=$(id);d.classList.add('open');behind(true);
+  const h=d.querySelector('h2');if(h)h.tabIndex=-1;(h||d.querySelector('.card')).focus()};
+const closeD=(back=true)=>{const d=shown();if(!d)return;d.classList.remove('open');behind(false);
+  if(back){const o=opener;(o&&o.isConnected?o:o&&o.id&&$(o.id)||$('statB')).focus()}opener=null};
+document.addEventListener('keydown',e=>{const d=shown();if(!d||e.key!=='Tab')return;
+  const f=[...d.querySelectorAll('button,a[href],input,select')].filter(x=>!x.disabled&&!x.hidden),a=document.activeElement,i=f.indexOf(a);
+  if(!f.length)return e.preventDefault();
+  if(e.shiftKey?i<=0:i===f.length-1||!d.contains(a)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}});
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))closeD()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
 $('helpB').addEventListener('click',()=>openD('help'));
-$('hintB').addEventListener('click',()=>{if(over||hinted)return;hinted=true;if(mode==="daily"){const k=dkey();S.days[k]=Object.assign(S.days[k]||{g:guesses.slice()},{h:1});save()}drawRows()});
 $('statB').addEventListener('click',()=>openD('stats'));
+$('bays').addEventListener('click',e=>{const b=e.target.closest('[data-late]');if(b)playLate(+b.dataset.late)});
 const drawStats=()=>{
   const pct=S.played?Math.round(S.wins/S.played*100):0;
-  $('nums').innerHTML=[[S.played,L().s[0]],[pct+"%",L().s[1]],[S.last>=dayIdx-1?S.streak:0,L().s[2]],[S.max,L().s[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('nums').innerHTML=[[S.played,L().s[0]],[pct+"%",L().s[1]],[streakNow(),L().s[2]],[S.max,L().s[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const cars=garage(),miss=missed();
+  $('bays').innerHTML=`<p class="gcount">${esc(T('gp',{n:cars.length,m:CARS.length}))}</p><div class="gbar"><i style="width:${cars.length/CARS.length*100}%"></i></div><ul>${cars.map(c=>`<li>${mini(c)}<span dir="ltr">${esc(c.name)}</span></li>`).join('')}${'<li class="free"><b>?</b></li>'.repeat(3-cars.length%3)}</ul>`
+    +(miss.length?`<h3>${esc(T('ms'))}</h3><div class="lates">${miss.map(d=>`<button type="button" data-late="${d}">${esc(dayName(d))}</button>`).join('')}</div>`:'')
+    +(spareOn()?`<p class="spare${S.spare?' on':''}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="3"/></svg><span><b>${esc(T('sn'))} ${S.spare?'✓':'0/1'}</b> ${esc(T('sh'))}</span></p>`:'');
   const mx=Math.max(1,...S.dist),cur=cat==="all"&&S.days[dayIdx]&&S.days[dayIdx].done&&guesses.at(-1)===target.name?guesses.length-1:-1;
-  const wn=S.wins,bs=[[S.max>=3,'🔥 3'],[S.max>=7,'🔥 7'],[S.max>=30,'🔥 30'],[wn>=10,'🏆 10'],[wn>=50,'🏆 50'],[wn>=100,'🏆 100'],[S.dist[0]+S.dist[1]>0,'⚡ 1-2/6']];
-  $('badges').innerHTML=bs.map(b=>`<span class="${b[0]?'on':''}">${b[1]}</span>`).join('');
   $('dist').innerHTML=S.dist.map((v,i)=>`<div>${i+1}<i class="${i===cur?'on':''}" style="width:${Math.max(8,v/mx*100)}%">${v}</i></div>`).join('');
 };
 
 const catsEl=$('cats');
 const drawCats=()=>{catsEl.innerHTML=CATS.map(c=>{const st=S.days[c.id==="all"?dayIdx:c.id+":"+dayIdx];return `<button class="cat" type="button" aria-pressed="${c.id===cat}" data-c="${c.id}">${esc(L().cats[CATS.indexOf(c)])}${st&&st.done?' ✓':''}</button>`}).join('')};
-catsEl.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;try{localStorage.setItem("cardle-cat",cat)}catch(err){}start(mode);b.scrollIntoView({block:'nearest',inline:'nearest'})});
+catsEl.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;try{localStorage.setItem("cardle-cat",cat)}catch(err){}start(mode==="late"?"daily":mode);b.scrollIntoView({block:'nearest',inline:'nearest'})});
 const lsel=$('lang');
 lsel.innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${esc(v.nm)}</option>`).join('');
-// Contest line, shown only while the contest in rules.html runs (Amman time) and only in the two languages its rules exist in.
-const CONTEST={from:Date.parse('2026-12-15T00:00:00+03:00'),to:Date.parse('2027-01-15T00:00:00+03:00'),
-  en:['🏁 Contest until 14 January: post your daily result publicly with #CarClue to enter the draw. 18+, Arab League residents.','Prizes and rules','rules.html'],
-  ar:['🏁 مسابقة لغاية 14 يناير: انشر نتيجتك اليومية على حساب عام مع \u2066#CarClue\u2069 وادخل السحب. لعمر 18+ بالدول العربية.','الجوائز والشروط','rules.html#ar']};
-const drawContest=()=>{
-  const c=CONTEST[LG],now=Date.now(),on=!!c&&now>=CONTEST.from&&now<CONTEST.to;
-  $('contest').hidden=!on;
-  if(on)$('contest').innerHTML=`${esc(c[0])} <a href="${c[2]}">${esc(c[1])}</a>`;
-};
-const applyLang=()=>{
-  drawContest();
+// Challenge line under the menu: 15 Dec 2026 to 14 Jan 2027, Amman time (UTC+3); hides itself after that
+const drawChal=()=>{const e=$('chal');if(!CHAL_ON()){e.hidden=true;return}
+  e.hidden=false;e.dir=LG==='ar'?'rtl':'ltr';
+  e.innerHTML=LG==='ar'?'🏆 تحدّي CarClue لغاية 14 يناير: انشر نتيجتك مع #CarClue. للدول العربية، 18+. <a href="rules.html#ar" style="color:var(--yel)">الشروط</a>':'🏆 CarClue Challenge until 14 January: share your result with #CarClue. Arab countries, 18+. <a href="rules.html" style="color:var(--yel)">Rules</a>'};
+const applyLang=()=>{drawChal();
   const h=document.documentElement;h.lang=LG;h.dir=L().rtl?"rtl":"ltr";lsel.value=LG;
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
   $('heads').innerHTML=L().h.map(x=>`<div>${esc(x)}</div>`).join('');
-  q.placeholder=T('ph');q.setAttribute('aria-label',T('ph'));
-  drawCats();drawRows();if(over)finish();showOpts();
-  if(chalN!==null&&$('chal').textContent)$('chal').textContent=T('chi')+(chalN?' ('+chalN+'/6)':'');
+  q.placeholder=T('ph');q.setAttribute('aria-label',T('ph'));opts.setAttribute('aria-label',T('ph'));$('say').textContent='';
+  document.querySelectorAll('[data-a]').forEach(e=>{e.textContent=A(e.dataset.a)});
+  document.querySelectorAll('.dlg .close').forEach(e=>e.setAttribute('aria-label',A(3)));
+  $('helpB').setAttribute('aria-label',T('ht'));$('statB').setAttribute('aria-label',T('st'));
+  drawCats();drawRows();drawVs();if(over)finish();showOpts();
 };
 lsel.addEventListener('change',()=>{LG=lsel.value;try{localStorage.setItem("cardle-lang",LG)}catch(e){}applyLang()});
-const chalFromHash=()=>{const m=/[#&]c=([0-9a-z]+)(?:&n=([1-6X]))?/.exec(location.hash);if(!m)return null;const i=(parseInt(m[1],36)-11)/37;return Number.isInteger(i)&&CARS[i]?{car:CARS[i],n:m[2]||''}:null};
-const ch0=chalFromHash();
-if(ch0){cat="all";chalN=ch0.n;start("free",ch0.car);$('chal').textContent=T('chi')+(chalN?' ('+chalN+'/6)':'');history.replaceState(null,'',location.pathname+location.search)}else start("daily");
+// === Leaderboard and weekly draw ===
+// Address of the CarClue part of the server, for example "https://api.example.com/carclue". Empty: the button stays hidden and the game works as before.
+const LB_API="";
+const LB_CATALOG="2c333c8ca2d7"; // same as CATALOG in server/puzzle.mjs, so that the server and the page agree on the cars
+/*lb-call*/
+const lbCall=async(method,path,body,token)=>{
+  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),5000);
+  try{
+    const r=await fetch(LB_API+path,{method,signal:stop.signal,credentials:'omit',headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
+    const d=await r.json();if(!r.ok)throw Object.assign(new Error(d.error),{code:d.error});return d;
+  }finally{clearTimeout(t)}
+};
+/*lb-call-end*/
+const LBT={
+en:{t:"Leaderboard",day:"Today",week:"This week",draw:"Draw",fun:"Just for fun: no prizes here.",chal:"This does not enter you in the CarClue Challenge. To enter it, share your result with #CarClue or comment it under the daily Instagram post.",
+ ph:"Pick a nickname",join:"Join",jn:"We keep your nickname and your results, nothing else you type. Don't use your full name.",first:"Nobody here yet. Be the first!",play:"Finish today's car to get on the board.",
+ tries:n=>n?n+"/6":"X/6",pts:(p,d)=>p+" pts · "+d+(d===1?" day":" days"),you:"You",off:"The board is not reachable right now. Your game is saved and will be sent when it is back.",again:"Try again",late:"This puzzle closed before your result arrived.",clock:"Your device's date looks wrong, so this result can't count.",old:"The game was updated. Reload the page.",
+ name_length:"3 to 16 characters, please.",name_letters:"Use Arabic or English letters, not both.",name_digits:"Four digits at most.",name_refused:"Please pick another name.",name_taken:"That name is taken.",slow_down:"Too many tries. Wait a little.",gone:"This device's nickname is no longer on the server.",other:"That didn't work. Try again.",
+ del:"Delete my nickname and results",sure:"Tap again to delete for good",pl:n=>n+(n===1?" player":" players"),
+ dIn:"I am 18 or older, I live in an Arab League country, and I accept the draw rules.",dGo:"Enter the draw",dYes:"You're in. Every daily car you finish from now on is one entry, win or lose.",dHow:"The draw runs by itself after the week ends. Your score doesn't change your chance.",
+ seal:"Seal of this week's draw, fixed in advance:",res:"Past draws",won:"You won! Send this code to the organizer to claim:",no:"No entries that week.",win:"Winner",ents:n=>n+(n===1?" entry":" entries"),chk:"Check this draw",ok:"Checked: the winner matches the published list and seed.",bad:"The check failed.",gone2:"deleted player"},
+ar:{t:"لوحة النتائج",day:"اليوم",week:"هالأسبوع",draw:"السحب",fun:"للمتعة بس، ما في جوائز هون.",chal:"اللوحة ما بتدخّلك تحدّي CarClue. عشان تشارك فيه، انشر نتيجتك مع #CarClue أو حطها تعليق تحت منشور اليوم على إنستغرام.",
+ ph:"اختار اسم مستعار",join:"ادخل",jn:"بنحفظ اسمك المستعار ونتائجك، وولا إشي ثاني بتكتبه. لا تكتب اسمك الكامل.",first:"لسه ما في حدا. كن الأول!",play:"خلّص سيارة اليوم عشان تطلع على اللوحة.",
+ tries:n=>n?n+"/6":"X/6",pts:(p,d)=>p+" نقطة · "+(d===1?"يوم":d===2?"يومين":d+" أيام"),you:"إنت",off:"اللوحة مش متاحة هلأ. لعبتك محفوظة وبتنبعت أول ما ترجع.",again:"جرّب كمان مرة",late:"هاللغز سكّر قبل ما توصل نتيجتك.",clock:"تاريخ جهازك مش مضبوط، فما بتنحسب هالنتيجة.",old:"اللعبة تحدّثت. حدّث الصفحة.",
+ name_length:"الاسم من 3 لـ16 حرف.",name_letters:"استعمل حروف عربية أو إنجليزية، مش الثنتين.",name_digits:"أربع أرقام بالكثير.",name_refused:"اختار اسم ثاني لو سمحت.",name_taken:"هالاسم مأخوذ.",slow_down:"محاولات كثيرة. استنى شوي.",gone:"اسم هالجهاز ما عاد موجود على السيرفر.",other:"ما زبطت. جرّب كمان مرة.",
+ del:"احذف اسمي ونتائجي",sure:"اكبس كمان مرة للحذف النهائي",pl:n=>n===1?"لاعب واحد":n===2?"لاعبين":n<=10?n+" لاعبين":n+" لاعب",
+ dIn:"عمري 18 سنة أو أكثر، وساكن بدولة من جامعة الدول العربية، وموافق على شروط السحب.",dGo:"ادخل السحب",dYes:"إنت بالسحب. كل سيارة يومية بتخلّصها من هلأ مشاركة، فزت أو خسرت.",dHow:"السحب بيصير لحاله بعد ما يخلص الأسبوع. نتيجتك ما بتغيّر فرصتك.",
+ seal:"بصمة سحب هالأسبوع، مثبّتة من قبل:",res:"السحوبات السابقة",won:"مبروك، فزت! ابعت هالكود للمنظّم عشان تستلم جائزتك:",no:"ما كان في مشاركات هالأسبوع.",win:"الفائز",ents:n=>n===1?"مشاركة وحدة":n===2?"مشاركتين":n<=10?n+" مشاركات":n+" مشاركة",chk:"تأكد من السحب",ok:"انفحص: الفائز بيطابق القائمة والرقم المنشورين.",bad:"الفحص ما زبط.",gone2:"لاعب محذوف"}};
+const lbT=()=>LG==='ar'?LBT.ar:LBT.en;
+const LBK="carclue-board";
+let lb={token:null,sent:{}};try{lb=Object.assign(lb,JSON.parse(localStorage.getItem(LBK)||"{}"))}catch(e){}
+const lbSave=()=>{try{localStorage.setItem(LBK,JSON.stringify(lb))}catch(e){}};
+const lbErr=e=>!e.code?lbT().off:lbT()[e.code]||(e.code==='unknown_player'?lbT().gone:e.code==='old_page'?lbT().old:lbT().other);
+let lbTab='day',lbNote='',lbSt=null,lbSure=false,lbRun=0;
+// Sends finished rounds of the last two days that the server hasn't had yet: that covers a server that was down.
+let lbBusy=null;
+const lbSync=()=>lbBusy||(lbBusy=(async()=>{
+  if(!lb.token)return;
+  for(const d of [dayIdx-1,dayIdx]){
+    const r=S.days[d];if(!r||!r.done||lb.sent[d]||(lb.since!=null&&d<lb.since))continue;
+    try{const a=await lbCall('POST','/results',{day:d,guesses:r.g,catalog:LB_CATALOG},lb.token);lb.sent[d]=a.entry||1}
+    catch(e){
+      if(e.code==='wrong_day'){lb.sent[d]=0.5;if(d===dayIdx&&lbSt)lbNote=dayIdx>lbSt.open.to?lbT().clock:lbT().late}
+      else{lbNote=lbErr(e);if(e.code==='unknown_player')lb={token:null,sent:{}};break}
+    }
+  }
+  for(const k in lb.sent)if(+k<dayIdx-8)delete lb.sent[k];
+  lbSave();
+})().finally(()=>{lbBusy=null}));
+const lbVerify=async d=>{ // the same steps as pick() in server/core.mjs
+  const enc=new TextEncoder(),hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=async s=>hx(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+  if(await sha(d.seed)!==d.commit)return false;
+  if(!d.entries.length)return !d.order.length;
+  const key=await crypto.subtle.importKey('raw',enc.encode(d.seed),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const list=d.entries.map(e=>`${e.id}:${e.p}:${e.day}`).sort(),h=await sha(list.join('\n')),people=new Set(d.entries.map(e=>e.p)).size,seen=new Set(),order=[];
+  for(let k=0;order.length<Math.min(4,people);k++){const n=BigInt('0x'+hx(await crypto.subtle.sign('HMAC',key,enc.encode(h+':'+k)))),[id,p]=list[Number(n%BigInt(list.length))].split(':');if(!seen.has(p)){seen.add(p);order.push(id)}}
+  return h===d.listHash&&order.join()===d.order.join();
+};
+const lbDraw=async()=>{
+  const t=lbT(),card=$('lbCard'),run=++lbRun;let b=null,past=null;
+  card.dir=LG==='ar'?'rtl':'ltr';
+  if(!card.innerHTML)card.innerHTML=`<h2>${t.t}</h2><p>…</p>`;
+  lbNote='';
+  try{
+    try{lbSt=await lbCall('GET','/state',null,lb.token)}catch(e){if(e.code!=='unknown_player')throw e;lb={token:null,sent:{}};lbSave();lbNote=t.gone;lbSt=await lbCall('GET','/state')}
+    await lbSync();
+    if(lbTab==='draw')past=await lbCall('GET','/draws');
+    else b=await lbCall('GET',`/board?scope=${lbTab}&day=${dayIdx}`,null,lb.token);
+  }catch(e){lbNote=e.code==='wrong_day'?t.clock:lbErr(e)}
+  if(run!==lbRun)return;
+  const active=!!(lbSt&&lbSt.draws),me=lbSt&&lbSt.me,row=(r,mine)=>`<li${mine?' class="me"':''}><b>${r.rank}</b><bdi>${esc(r.name)}</bdi><span>${lbTab==='day'?t.tries(r.points&&7-r.points):t.pts(r.points,r.days)}</span></li>`;
+  let h=`<button class="ic close" data-x aria-label="${A(3)}" style="float:inline-end">✕</button><h2 id="bT">${t.t}</h2><div class="lbtabs">${['day','week',...(active?['draw']:[])].map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===lbTab}">${t[k]}</button>`).join('')}</div>`;
+  if(me&&me.won)h+=`<p class="lbmsg">🎉 ${t.won} <b dir="ltr">${esc(me.won.code)}</b></p>`;
+  if(b){
+    h+=b.rows.length?`<ol class="lb">${b.rows.map((r,i)=>row(r,b.me&&b.me.listed===i)).join('')}${b.me&&b.me.listed<0?row(b.me,true):''}</ol><p class="lbsmall">${t.pl(b.players)}</p>`:`<p>${t.first}</p>`;
+    if(!(S.days[dayIdx]&&S.days[dayIdx].done)&&lbTab==='day')h+=`<p>${t.play}</p>`;
+  }
+  if(past){
+    h+=`<p>${t.dHow}</p>`;
+    if(me)h+=me.inDraw?`<p><b>✓ ${t.dYes}</b></p>`:`<label class="lbcheck"><input type="checkbox" id="lbAgree"><span>${t.dIn}</span></label><button class="btn" id="lbEnter" type="button">${t.dGo}</button>`;
+    if(lbSt.week&&lbSt.week.commit)h+=`<p class="lbsmall">${t.seal} <span class="lbcode" dir="ltr">${esc(lbSt.week.commit)}</span></p>`;
+    if(past.length)h+=`<h3>${t.res}</h3>`+past.map((d,i)=>`<p><span dir="ltr">${d.from} – ${d.to}</span> · ${d.entries.length?`${t.ents(d.entries.length)}<br>${t.win}: <b><bdi>${d.winner==null?t.gone2:esc(d.winner)}</bdi></b> <button class="lblink" type="button" data-chk="${i}">${t.chk}</button><span class="lbmsg" id="chk${i}"></span>`:t.no}</p>`).join('');
+  }
+  if(lbSt&&!me)h+=`<form class="lbjoin" id="lbJoin"><input id="lbName" maxlength="24" autocomplete="off" aria-label="${t.ph}" placeholder="${t.ph}"><button class="btn">${t.join}</button></form><p class="lbsmall">${t.jn}</p>`;
+  h+=`<p class="lbmsg" id="lbMsg" role="status">${esc(lbNote)}</p>`;
+  if(!b&&!past)h+=`<button class="btn" id="lbAgain" type="button">${t.again}</button>`;
+  if(!active)h+=`<p class="lbsmall">${t.fun}${CHAL_ON()?' '+t.chal:''}</p>`;
+  if(me)h+=`<button class="lblink" id="lbDel" type="button">${t.del}</button>`;
+  const f=document.activeElement,k=card.contains(f)&&(f.id?'#'+f.id:f.dataset.tab?`[data-tab="${f.dataset.tab}"]`:'.close');
+  card.innerHTML=h;lbSure=false;card._past=past;
+  if(k)(k!=='#bT'&&card.querySelector(k)||card).focus();
+};
+const lbSay=x=>{const m=$('lbMsg');if(m)m.textContent=x};
+$('lbCard').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){lbTab=b.dataset.tab;lbDraw()}
+  else if(b.id==='lbAgain')lbDraw();
+  else if(b.dataset.chk){const o=$('chk'+b.dataset.chk);o.textContent=' '+(await lbVerify($('lbCard')._past[b.dataset.chk]).catch(()=>false)?lbT().ok:lbT().bad)}
+  else if(b.id==='lbEnter'){if(!$('lbAgree').checked)return $('lbAgree').focus();try{await lbCall('POST','/draw',{agree:true,rulesVersion:lbSt.rulesVersion},lb.token);lbDraw()}catch(x){lbSay(lbErr(x))}}
+  else if(b.id==='lbDel'){if(!lbSure){lbSure=true;b.textContent=lbT().sure;return}try{await lbCall('DELETE','/me',null,lb.token);lb={token:null,sent:{},since:dayIdx+1};lbSave();lbDraw()}catch(x){lbSay(lbErr(x))}}
+});
+$('lbCard').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{const r=await lbCall('POST','/join',{name:$('lbName').value});lb={token:r.token,sent:{},since:Math.max(lb.since||0,dayIdx)};lbSave();lbDraw()}catch(x){lbSay(lbErr(x))}
+});
+if(LB_API){
+  $('lbB').hidden=false;
+  $('lbB').addEventListener('click',()=>{openD('board');lbDraw()});
+  lsel.addEventListener('change',()=>{$('lbCard').innerHTML=''});
+  const quiet=()=>{if(lb.token)lbSync().catch(()=>{})};
+  addEventListener('online',quiet);document.addEventListener('visibilitychange',()=>{if(!document.hidden)quiet()});quiet();
+  new MutationObserver(()=>{if(over&&mode==='daily'&&cat==='all')quiet()}).observe(after,{childList:true});
+}
+if(!openVs())start("daily");
+addEventListener('hashchange',()=>openVs());
 applyLang();
-if(!S.played&&!S.days[dayIdx]&&!ch0)openD('help');
+if(!S.played&&!S.days[dayIdx])openD('help');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

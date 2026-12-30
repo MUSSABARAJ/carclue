@@ -1,2 +1,4 @@
 _site
 node_modules
+results
+tests/chatgpt specs/test-results

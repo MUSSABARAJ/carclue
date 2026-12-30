@@ -1,0 +1,1 @@
+import {test,expect} from '@playwright/test';for(const path of ['/','/mofi/'])test(`Runtime errors: ${path}`,async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));const base=process.env.TEST_BASE_URL;if(!base)throw Error('TEST_BASE_URL required');await page.goto(new URL(path,base).href);await page.waitForLoadState('load');expect(errors).toEqual([])});

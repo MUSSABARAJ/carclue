@@ -5,6 +5,7 @@ const root = path.join(__dirname, '../_site');
 const types = {html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg', webmanifest: 'application/manifest+json'};
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html'; // Netlify's Pretty URLs: /contact serves contact.html
   if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end() }
   r.writeHead(200, {'content-type': types[f.split('.').pop()] || 'text/plain'}); r.end(fs.readFileSync(f));
 });

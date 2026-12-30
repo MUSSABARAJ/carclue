@@ -1,0 +1,4007 @@
+{
+ "savedAt": "2026-12-29T19:50:43.616Z",
+ "start": "2026-12-09",
+ "note": "Car per category per day from the live 29 Dec page (before V2), days 0-399. Days 0-36 (every category) and the main car of every day must never change. Day 0 = 9 Dec 2026.",
+ "days": {
+  "0": {
+   "all": "Land Rover Range Rover",
+   "super": "McLaren P1",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Hummer H1",
+   "euro": "Fiat 500",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Porsche 911",
+   "ev": "BYD Seal"
+  },
+  "1": {
+   "all": "Toyota Camry",
+   "super": "Lamborghini Countach",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Chevrolet Silverado",
+   "euro": "BMW 3 Series",
+   "offroad": "Toyota RAV4",
+   "classic": "Ford Mustang",
+   "ev": "Tesla Cybertruck"
+  },
+  "2": {
+   "all": "Dodge Charger",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Nissan Altima",
+   "usa": "Ford Mustang",
+   "euro": "Volvo XC90",
+   "offroad": "Tesla Model Y",
+   "classic": "Dodge Challenger",
+   "ev": "BYD Atto 3"
+  },
+  "3": {
+   "all": "Mercedes-Benz S-Class",
+   "super": "Bugatti Chiron",
+   "jdm": "Mazda MX-5",
+   "usa": "Dodge Challenger",
+   "euro": "Aston Martin DB5",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Land Rover Range Rover",
+   "ev": "Nissan Leaf"
+  },
+  "4": {
+   "all": "Ford Mustang",
+   "super": "Nissan GT-R",
+   "jdm": "Toyota Supra",
+   "usa": "Cadillac Escalade",
+   "euro": "Lamborghini Urus",
+   "offroad": "BYD Atto 3",
+   "classic": "Ford F-150",
+   "ev": "GMC Hummer EV"
+  },
+  "5": {
+   "all": "Mercedes-Benz SLS AMG",
+   "super": "Dodge Viper",
+   "jdm": "Nissan Leaf",
+   "usa": "Chevrolet Corvette",
+   "euro": "Porsche Cayenne",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Volkswagen Transporter",
+   "ev": "Porsche Taycan"
+  },
+  "6": {
+   "all": "BYD Seal",
+   "super": "Honda NSX",
+   "jdm": "Toyota Prius",
+   "usa": "Tesla Model Y",
+   "euro": "McLaren P1",
+   "offroad": "Lexus LX",
+   "classic": "Toyota Hilux",
+   "ev": "Tesla Model 3"
+  },
+  "7": {
+   "all": "Jeep Grand Cherokee",
+   "super": "Lamborghini Aventador",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "BMW X5",
+   "offroad": "Ford Explorer",
+   "classic": "Nissan Sunny",
+   "ev": "Tesla Model Y"
+  },
+  "8": {
+   "all": "Mercedes-Benz G-Class",
+   "super": "McLaren F1",
+   "jdm": "Lexus LX",
+   "usa": "Ford Explorer",
+   "euro": "Volkswagen Transporter",
+   "offroad": "Kia Sportage",
+   "classic": "Nissan Patrol",
+   "ev": "Tesla Model S"
+  },
+  "9": {
+   "all": "Cadillac Escalade",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota Hilux",
+   "usa": "Ford Focus",
+   "euro": "Mercedes-Benz SLS AMG",
+   "offroad": "GMC Hummer EV",
+   "classic": "Volkswagen Golf",
+   "ev": "Rivian R1T"
+  },
+  "10": {
+   "all": "BYD Atto 3",
+   "super": "Bugatti Veyron",
+   "jdm": "Nissan Sunny",
+   "usa": "Ford Bronco",
+   "euro": "Ferrari F40",
+   "offroad": "Cadillac Escalade",
+   "classic": "BMW 3 Series",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "11": {
+   "all": "BMW 3 Series",
+   "super": "Audi R8",
+   "jdm": "Suzuki Jimny",
+   "usa": "Dodge Charger",
+   "euro": "Jaguar E-Type",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "Chevrolet Suburban",
+   "ev": "Lucid Air"
+  },
+  "12": {
+   "all": "Peugeot 208",
+   "super": "Lamborghini Urus",
+   "jdm": "Nissan Patrol",
+   "usa": "Toyota Tacoma",
+   "euro": "Peugeot 208",
+   "offroad": "Hummer H1",
+   "classic": "Lamborghini Countach",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "13": {
+   "all": "Renault Clio",
+   "super": "Ferrari F40",
+   "jdm": "Toyota Corolla",
+   "usa": "Chevrolet Camaro",
+   "euro": "Rolls-Royce Cullinan",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Dodge Charger",
+   "ev": "Rivian R1T"
+  },
+  "14": {
+   "all": "Tesla Model 3",
+   "super": "Lamborghini Aventador",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Tesla Model 3",
+   "euro": "Bugatti Veyron",
+   "offroad": "Toyota Hilux",
+   "classic": "Mini Cooper",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "15": {
+   "all": "Toyota Corolla",
+   "super": "McLaren F1",
+   "jdm": "Honda NSX",
+   "usa": "Jeep Wrangler",
+   "euro": "Mini Cooper",
+   "offroad": "BMW X5",
+   "classic": "Toyota Corolla",
+   "ev": "Tesla Cybertruck"
+  },
+  "16": {
+   "all": "Ferrari LaFerrari",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Toyota Yaris",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "BMW M3",
+   "offroad": "Ford F-150",
+   "classic": "Chevrolet Corvette",
+   "ev": "Tesla Model 3"
+  },
+  "17": {
+   "all": "Toyota FJ Cruiser",
+   "super": "Lamborghini Countach",
+   "jdm": "Honda Accord",
+   "usa": "Chevrolet Suburban",
+   "euro": "Porsche 911",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Mazda RX-7",
+   "ev": "Tesla Model Y"
+  },
+  "18": {
+   "all": "Mercedes-Benz C-Class",
+   "super": "Ferrari F40",
+   "jdm": "Toyota RAV4",
+   "usa": "Rivian R1T",
+   "euro": "Renault Clio",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Lucid Air"
+  },
+  "19": {
+   "all": "McLaren F1",
+   "super": "Honda NSX",
+   "jdm": "Mazda RX-7",
+   "usa": "Lucid Air",
+   "euro": "Lamborghini Countach",
+   "offroad": "Tesla Cybertruck",
+   "classic": "Fiat 500",
+   "ev": "BYD Atto 3"
+  },
+  "20": {
+   "all": "Jeep Wrangler",
+   "super": "Bugatti Chiron",
+   "jdm": "Lexus ES",
+   "usa": "Tesla Cybertruck",
+   "euro": "Porsche Taycan",
+   "offroad": "Audi Q7",
+   "classic": "Toyota Land Cruiser",
+   "ev": "Porsche Taycan"
+  },
+  "21": {
+   "all": "Toyota RAV4",
+   "super": "Lamborghini Urus",
+   "jdm": "Nissan GT-R",
+   "usa": "Tesla Model S",
+   "euro": "Lamborghini Aventador",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Jaguar E-Type",
+   "ev": "Nissan Leaf"
+  },
+  "22": {
+   "all": "Kia Picanto",
+   "super": "Bugatti Veyron",
+   "jdm": "Toyota Camry",
+   "usa": "Ford F-150",
+   "euro": "Mercedes-Benz S-Class",
+   "offroad": "Porsche Cayenne",
+   "classic": "Toyota Supra",
+   "ev": "GMC Hummer EV"
+  },
+  "23": {
+   "all": "Rivian R1T",
+   "super": "Dodge Viper",
+   "jdm": "Honda Civic",
+   "usa": "GMC Hummer EV",
+   "euro": "Mercedes-Benz C-Class",
+   "offroad": "Lamborghini Urus",
+   "classic": "Suzuki Jimny",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "24": {
+   "all": "Porsche Cayenne",
+   "super": "Nissan GT-R",
+   "jdm": "Lexus LX",
+   "usa": "Dodge Viper",
+   "euro": "Volkswagen Golf",
+   "offroad": "Ford Bronco",
+   "classic": "Chevrolet Camaro",
+   "ev": "Tesla Model S"
+  },
+  "25": {
+   "all": "Kia Sportage",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota Hilux",
+   "usa": "Jeep Wrangler",
+   "euro": "Bentley Continental GT",
+   "offroad": "Land Rover Range Rover",
+   "classic": "Aston Martin DB5",
+   "ev": "BYD Seal"
+  },
+  "26": {
+   "all": "Audi A4",
+   "super": "McLaren P1",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Rivian R1T",
+   "euro": "McLaren F1",
+   "offroad": "Rivian R1T",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Tesla Cybertruck"
+  },
+  "27": {
+   "all": "Hummer H1",
+   "super": "Audi R8",
+   "jdm": "Toyota Camry",
+   "usa": "Dodge Challenger",
+   "euro": "Audi Q7",
+   "offroad": "Toyota Tacoma",
+   "classic": "Ford Bronco",
+   "ev": "GMC Hummer EV"
+  },
+  "28": {
+   "all": "Rolls-Royce Cullinan",
+   "super": "Bugatti Chiron",
+   "jdm": "Honda NSX",
+   "usa": "Hummer H1",
+   "euro": "Land Rover Range Rover",
+   "offroad": "Volvo XC90",
+   "classic": "Honda Accord",
+   "ev": "Rivian R1T"
+  },
+  "29": {
+   "all": "Chevrolet Camaro",
+   "super": "Nissan GT-R",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Ferrari LaFerrari",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Honda Civic",
+   "ev": "Porsche Taycan"
+  },
+  "30": {
+   "all": "BMW M3",
+   "super": "Lamborghini Huracan",
+   "jdm": "Subaru Impreza",
+   "usa": "Dodge Durango",
+   "euro": "McLaren 720S",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Jaguar XJ",
+   "ev": "Volkswagen ID.4"
+  },
+  "31": {
+   "all": "Mercedes-Benz 300 SL",
+   "super": "Lamborghini Diablo",
+   "jdm": "Honda CR-V",
+   "usa": "DeLorean DMC-12",
+   "euro": "Mercedes-Benz AMG GT",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "Tesla Model X"
+  },
+  "32": {
+   "all": "Hyundai Sonata",
+   "super": "Lotus Esprit",
+   "jdm": "Toyota MR2",
+   "usa": "Ford Fiesta",
+   "euro": "Maserati GranTurismo",
+   "offroad": "Jeep Wrangler",
+   "classic": "Volkswagen Passat",
+   "ev": "BYD Dolphin"
+  },
+  "33": {
+   "all": "Ferrari Enzo",
+   "super": "McLaren 720S",
+   "jdm": "Toyota Celica",
+   "usa": "Tesla Model X",
+   "euro": "Aston Martin DB11",
+   "offroad": "Subaru Forester",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Kia EV6"
+  },
+  "34": {
+   "all": "Ford Mustang Mach-E",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Subaru Forester",
+   "usa": "Ford GT",
+   "euro": "Porsche 918 Spyder",
+   "offroad": "Honda CR-V",
+   "classic": "Volvo 240",
+   "ev": "BMW i3"
+  },
+  "35": {
+   "all": "Porsche Boxster",
+   "super": "BMW i8",
+   "jdm": "Honda S2000",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Volvo 240",
+   "offroad": "Land Rover Evoque",
+   "classic": "Toyota Celica",
+   "ev": "Tesla Cybertruck"
+  },
+  "36": {
+   "all": "Ferrari F40",
+   "super": "Ford GT",
+   "jdm": "Nissan Juke",
+   "usa": "Jeep Wrangler",
+   "euro": "Pagani Zonda",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Lancia Stratos",
+   "ev": "Rivian R1T"
+  },
+  "37": {
+   "all": "Audi TT",
+   "super": "Bugatti Veyron",
+   "jdm": "Toyota RAV4",
+   "usa": "Chevrolet Corvette",
+   "euro": "BMW 5 Series",
+   "offroad": "Hummer H1",
+   "classic": "Lamborghini Countach",
+   "ev": "Lucid Air"
+  },
+  "38": {
+   "all": "Fiat Panda",
+   "super": "Honda NSX",
+   "jdm": "Mazda RX-7",
+   "usa": "Chevrolet Silverado",
+   "euro": "BMW i3",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Nissan Sunny",
+   "ev": "Nissan Leaf"
+  },
+  "39": {
+   "all": "Mercedes-Benz AMG GT",
+   "super": "Lancia Stratos",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Ford F-150",
+   "euro": "Rolls-Royce Ghost",
+   "offroad": "Suzuki Jimny",
+   "classic": "BMW 3 Series",
+   "ev": "Tesla Model Y"
+  },
+  "40": {
+   "all": "Bentley Continental GT",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Nissan Leaf",
+   "usa": "Tesla Model 3",
+   "euro": "Ferrari Testarossa",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Dodge Charger",
+   "ev": "BYD Atto 3"
+  },
+  "41": {
+   "all": "Jaguar E-Type",
+   "super": "Lamborghini Urus",
+   "jdm": "Toyota Supra",
+   "usa": "Cadillac Escalade",
+   "euro": "Citroen DS",
+   "offroad": "Suzuki Vitara",
+   "classic": "Lotus Esprit",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "42": {
+   "all": "Lamborghini Huracan",
+   "super": "McLaren P1",
+   "jdm": "Nissan GT-R",
+   "usa": "Tesla Model S",
+   "euro": "Fiat 500",
+   "offroad": "GMC Hummer EV",
+   "classic": "Ford Mustang",
+   "ev": "GMC Hummer EV"
+  },
+  "43": {
+   "all": "BMW X5",
+   "super": "Lamborghini Miura",
+   "jdm": "Honda Accord",
+   "usa": "Dodge Charger",
+   "euro": "Audi A4",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Nissan Patrol",
+   "ev": "Tesla Model S"
+  },
+  "44": {
+   "all": "Chevrolet Corvette",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Toyota Hilux",
+   "usa": "Dodge Viper",
+   "euro": "Ferrari 458 Italia",
+   "offroad": "Tesla Model X",
+   "classic": "BMW 7 Series",
+   "ev": "BYD Seal"
+  },
+  "45": {
+   "all": "Bugatti Veyron",
+   "super": "Lamborghini Countach",
+   "jdm": "Lexus LX",
+   "usa": "Ford Bronco",
+   "euro": "Volkswagen Polo",
+   "offroad": "Dodge Durango",
+   "classic": "Toyota Land Cruiser",
+   "ev": "Volkswagen ID.4"
+  },
+  "46": {
+   "all": "Dodge Viper",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Porsche Panamera",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "47": {
+   "all": "Volvo 240",
+   "super": "Ferrari F40",
+   "jdm": "Toyota Corolla",
+   "usa": "Dodge Durango",
+   "euro": "Audi Q5",
+   "offroad": "Cadillac Escalade",
+   "classic": "BMW 5 Series",
+   "ev": "Porsche Taycan"
+  },
+  "48": {
+   "all": "Ford F-150",
+   "super": "Lamborghini Aventador",
+   "jdm": "Honda Civic",
+   "usa": "Dodge Challenger",
+   "euro": "BMW i8",
+   "offroad": "Nissan Patrol",
+   "classic": "Chevrolet Suburban",
+   "ev": "BYD Dolphin"
+  },
+  "49": {
+   "all": "Alfa Romeo Giulia",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Suzuki Vitara",
+   "usa": "Tesla Model Y",
+   "euro": "Lotus Elise",
+   "offroad": "Ford F-150",
+   "classic": "Mazda RX-7",
+   "ev": "BMW i3"
+  },
+  "50": {
+   "all": "Lexus LX",
+   "super": "Dodge Viper",
+   "jdm": "Nissan 370Z",
+   "usa": "Toyota Tacoma",
+   "euro": "BMW 7 Series",
+   "offroad": "BMW X5",
+   "classic": "Toyota Supra",
+   "ev": "Tesla Cybertruck"
+  },
+  "51": {
+   "all": "Hyundai Elantra",
+   "super": "Lamborghini Diablo",
+   "jdm": "Nissan Sunny",
+   "usa": "Chevrolet Camaro",
+   "euro": "Mercedes-Benz 300 SL",
+   "offroad": "Hyundai Tucson",
+   "classic": "Suzuki Jimny",
+   "ev": "Kia EV6"
+  },
+  "52": {
+   "all": "Mini Cooper",
+   "super": "Audi R8",
+   "jdm": "Suzuki Jimny",
+   "usa": "Ford Focus",
+   "euro": "Mercedes-Benz G-Class",
+   "offroad": "Toyota RAV4",
+   "classic": "Citroen DS",
+   "ev": "Tesla Model X"
+  },
+  "53": {
+   "all": "Volkswagen ID.4",
+   "super": "Ford GT",
+   "jdm": "Subaru Forester",
+   "usa": "DeLorean DMC-12",
+   "euro": "Lamborghini Diablo",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "Fiat 500",
+   "ev": "Tesla Model 3"
+  },
+  "54": {
+   "all": "Genesis G80",
+   "super": "Pagani Zonda",
+   "jdm": "Nissan Altima",
+   "usa": "Chevrolet Suburban",
+   "euro": "Audi R8",
+   "offroad": "Rivian R1T",
+   "classic": "Dodge Challenger",
+   "ev": "Rivian R1T"
+  },
+  "55": {
+   "all": "Honda S2000",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Ford GT",
+   "euro": "Jaguar XJ",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Land Rover Range Rover",
+   "ev": "Tesla Model Y"
+  },
+  "56": {
+   "all": "Lotus Elise",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Nissan Patrol",
+   "usa": "Rivian R1T",
+   "euro": "Lotus Esprit",
+   "offroad": "Ford Bronco",
+   "classic": "Ford Fiesta",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "57": {
+   "all": "Tesla Model Y",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota Yaris",
+   "usa": "Ford Explorer",
+   "euro": "Peugeot 205",
+   "offroad": "Land Rover Range Rover",
+   "classic": "Jaguar E-Type",
+   "ev": "Lucid Air"
+  },
+  "58": {
+   "all": "DeLorean DMC-12",
+   "super": "Ferrari Enzo",
+   "jdm": "Honda S2000",
+   "usa": "Tesla Cybertruck",
+   "euro": "Porsche Boxster",
+   "offroad": "BYD Atto 3",
+   "classic": "Lamborghini Miura",
+   "ev": "BYD Atto 3"
+  },
+  "59": {
+   "all": "Nissan GT-R",
+   "super": "Ferrari Testarossa",
+   "jdm": "Subaru Impreza",
+   "usa": "Ford Fiesta",
+   "euro": "Peugeot 208",
+   "offroad": "Volvo XC90",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Nissan Leaf"
+  },
+  "60": {
+   "all": "Aston Martin DB5",
+   "super": "BMW i8",
+   "jdm": "Nissan Juke",
+   "usa": "GMC Hummer EV",
+   "euro": "Lamborghini Huracan",
+   "offroad": "Kia EV6",
+   "classic": "Volkswagen Passat",
+   "ev": "BYD Seal"
+  },
+  "61": {
+   "all": "BYD Dolphin",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota Camry",
+   "usa": "Lucid Air",
+   "euro": "Fiat Panda",
+   "offroad": "Toyota Hilux",
+   "classic": "Toyota Celica",
+   "ev": "Tesla Model S"
+  },
+  "62": {
+   "all": "Audi R8",
+   "super": "McLaren F1",
+   "jdm": "Honda CR-V",
+   "usa": "Ford Mustang",
+   "euro": "Lamborghini Miura",
+   "offroad": "Lexus LX",
+   "classic": "Mini Cooper",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "63": {
+   "all": "Porsche 911",
+   "super": "Nissan GT-R",
+   "jdm": "Toyota Celica",
+   "usa": "Hummer H1",
+   "euro": "Jaguar F-Type",
+   "offroad": "Audi Q7",
+   "classic": "Aston Martin DB5",
+   "ev": "Porsche Taycan"
+  },
+  "64": {
+   "all": "Volkswagen Passat",
+   "super": "McLaren 720S",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Jeep Wrangler",
+   "euro": "BMW 3 Series",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Toyota Corolla",
+   "ev": "BMW i3"
+  },
+  "65": {
+   "all": "Ford Bronco",
+   "super": "Lotus Esprit",
+   "jdm": "Lexus ES",
+   "usa": "Tesla Model X",
+   "euro": "Jaguar E-Type",
+   "offroad": "Ford Explorer",
+   "classic": "Porsche 911",
+   "ev": "Volkswagen ID.4"
+  },
+  "66": {
+   "all": "Audi Q7",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Toyota MR2",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Rolls-Royce Cullinan",
+   "offroad": "Tesla Cybertruck",
+   "classic": "Citroen 2CV",
+   "ev": "BYD Dolphin"
+  },
+  "67": {
+   "all": "Fiat 500",
+   "super": "Dodge Viper",
+   "jdm": "Mazda MX-5",
+   "usa": "Ford F-150",
+   "euro": "BMW X5",
+   "offroad": "Nissan Juke",
+   "classic": "Toyota Hilux",
+   "ev": "Kia EV6"
+  },
+  "68": {
+   "all": "Rolls-Royce Phantom",
+   "super": "Bugatti Veyron",
+   "jdm": "Toyota Prius",
+   "usa": "Ford Focus",
+   "euro": "Land Rover Range Rover",
+   "offroad": "Jeep Wrangler",
+   "classic": "Volkswagen Transporter",
+   "ev": "GMC Hummer EV"
+  },
+  "69": {
+   "all": "Volkswagen Polo",
+   "super": "Lamborghini Aventador",
+   "jdm": "Honda NSX",
+   "usa": "DeLorean DMC-12",
+   "euro": "Alfa Romeo Giulia",
+   "offroad": "Audi Q5",
+   "classic": "Volvo 240",
+   "ev": "Rivian R1T"
+  },
+  "70": {
+   "all": "Volkswagen Transporter",
+   "super": "Honda NSX",
+   "jdm": "Subaru Forester",
+   "usa": "Chevrolet Suburban",
+   "euro": "Volkswagen Transporter",
+   "offroad": "Land Rover Evoque",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model 3"
+  },
+  "71": {
+   "all": "Lucid Air",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Mazda RX-7",
+   "usa": "Dodge Viper",
+   "euro": "Ferrari LaFerrari",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Jaguar XJ",
+   "ev": "Tesla Cybertruck"
+  },
+  "72": {
+   "all": "Lamborghini Gallardo",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Nissan 370Z",
+   "usa": "Rivian R1T",
+   "euro": "Citroen 2CV",
+   "offroad": "Kia Sportage",
+   "classic": "Ford Bronco",
+   "ev": "Tesla Model X"
+  },
+  "73": {
+   "all": "Lexus ES",
+   "super": "Lancia Stratos",
+   "jdm": "Suzuki Jimny",
+   "usa": "Ford Bronco",
+   "euro": "Porsche Cayenne",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "Honda Civic",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "74": {
+   "all": "Land Rover Evoque",
+   "super": "Ferrari F40",
+   "jdm": "Nissan Sunny",
+   "usa": "Chevrolet Corvette",
+   "euro": "Porsche Taycan",
+   "offroad": "Lamborghini Urus",
+   "classic": "Saab 900",
+   "ev": "Tesla Model Y"
+  },
+  "75": {
+   "all": "Kia Stinger",
+   "super": "Ferrari Testarossa",
+   "jdm": "Toyota Hilux",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Volkswagen Beetle",
+   "offroad": "Subaru Forester",
+   "classic": "Volkswagen Polo",
+   "ev": "BYD Seal"
+  },
+  "76": {
+   "all": "Maserati GranTurismo",
+   "super": "Ferrari Enzo",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Ford Explorer",
+   "euro": "Ferrari F40",
+   "offroad": "Toyota Tacoma",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Tesla Model S"
+  },
+  "77": {
+   "all": "Toyota Supra",
+   "super": "Ford GT",
+   "jdm": "Nissan Juke",
+   "usa": "Tesla Model S",
+   "euro": "Lancia Stratos",
+   "offroad": "Kia Sorento",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Lucid Air"
+  },
+  "78": {
+   "all": "Toyota Hilux",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota RAV4",
+   "usa": "Dodge Challenger",
+   "euro": "Lamborghini Countach",
+   "offroad": "Tesla Model Y",
+   "classic": "Honda Accord",
+   "ev": "Porsche Taycan"
+  },
+  "79": {
+   "all": "Dodge Durango",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Honda S2000",
+   "usa": "Dodge Durango",
+   "euro": "Volvo 240",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "BYD Atto 3"
+  },
+  "80": {
+   "all": "Kia EV6",
+   "super": "McLaren F1",
+   "jdm": "Toyota Camry",
+   "usa": "Hummer H1",
+   "euro": "McLaren 720S",
+   "offroad": "Porsche Cayenne",
+   "classic": "Volkswagen Golf",
+   "ev": "BMW i3"
+  },
+  "81": {
+   "all": "McLaren 720S",
+   "super": "BMW i8",
+   "jdm": "Honda CR-V",
+   "usa": "GMC Hummer EV",
+   "euro": "Mercedes-Benz E-Class",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Chevrolet Camaro",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "82": {
+   "all": "BMW 5 Series",
+   "super": "McLaren P1",
+   "jdm": "Nissan GT-R",
+   "usa": "Ford Fiesta",
+   "euro": "Bugatti Veyron",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Chevrolet Corvette",
+   "ev": "Volkswagen ID.4"
+  },
+  "83": {
+   "all": "Nissan Sunny",
+   "super": "Lamborghini Diablo",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Chevrolet Camaro",
+   "euro": "Porsche 918 Spyder",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Ford F-150",
+   "ev": "Kia EV6"
+  },
+  "84": {
+   "all": "Toyota Celica",
+   "super": "Audi R8",
+   "jdm": "Honda Civic",
+   "usa": "Toyota Tacoma",
+   "euro": "Mercedes-Benz AMG GT",
+   "offroad": "Honda CR-V",
+   "classic": "Volkswagen Beetle",
+   "ev": "GMC Hummer EV"
+  },
+  "85": {
+   "all": "Toyota Land Cruiser",
+   "super": "Lamborghini Countach",
+   "jdm": "Suzuki Vitara",
+   "usa": "Ford Mustang",
+   "euro": "McLaren P1",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Dodge Charger",
+   "ev": "BYD Dolphin"
+  },
+  "86": {
+   "all": "Suzuki Jimny",
+   "super": "Pagani Zonda",
+   "jdm": "Subaru Impreza",
+   "usa": "Tesla Cybertruck",
+   "euro": "Bugatti Chiron",
+   "offroad": "GMC Hummer EV",
+   "classic": "Jaguar E-Type",
+   "ev": "Tesla Cybertruck"
+  },
+  "87": {
+   "all": "BMW i8",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Nissan Patrol",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Audi TT",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "Volkswagen Passat",
+   "ev": "Rivian R1T"
+  },
+  "88": {
+   "all": "Dodge Challenger",
+   "super": "Nissan GT-R",
+   "jdm": "Toyota Celica",
+   "usa": "Chevrolet Silverado",
+   "euro": "Renault Clio",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Lotus Esprit",
+   "ev": "Tesla Model X"
+  },
+  "89": {
+   "all": "Jeep Grand Cherokee",
+   "super": "McLaren 720S",
+   "jdm": "Nissan Leaf",
+   "usa": "Cadillac Escalade",
+   "euro": "Volkswagen Golf",
+   "offroad": "Tesla Model X",
+   "classic": "Chevrolet Suburban",
+   "ev": "Nissan Leaf"
+  },
+  "90": {
+   "all": "Aston Martin DB11",
+   "super": "Lotus Esprit",
+   "jdm": "Honda NSX",
+   "usa": "Dodge Charger",
+   "euro": "Bentley Continental GT",
+   "offroad": "Toyota RAV4",
+   "classic": "Lamborghini Miura",
+   "ev": "Tesla Model 3"
+  },
+  "91": {
+   "all": "Mazda MX-5",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota Supra",
+   "usa": "Jeep Wrangler",
+   "euro": "Volkswagen Tiguan",
+   "offroad": "Volvo XC90",
+   "classic": "Mazda RX-7",
+   "ev": "BYD Seal"
+  },
+  "92": {
+   "all": "Ford GT",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Toyota Yaris",
+   "usa": "Tesla Model 3",
+   "euro": "Porsche 911",
+   "offroad": "BMW X5",
+   "classic": "Lamborghini Countach",
+   "ev": "Tesla Model Y"
+  },
+  "93": {
+   "all": "Mitsubishi Pajero",
+   "super": "Lamborghini Miura",
+   "jdm": "Toyota Corolla",
+   "usa": "Tesla Model Y",
+   "euro": "Pagani Zonda",
+   "offroad": "Tesla Cybertruck",
+   "classic": "Aston Martin DB5",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "94": {
+   "all": "Honda CR-V",
+   "super": "Lamborghini Urus",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Tesla Model X",
+   "euro": "Volkswagen ID.4",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Land Rover Range Rover",
+   "ev": "Tesla Model S"
+  },
+  "95": {
+   "all": "Chevrolet Suburban",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Nissan Altima",
+   "usa": "Lucid Air",
+   "euro": "McLaren F1",
+   "offroad": "Rivian R1T",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "Lucid Air"
+  },
+  "96": {
+   "all": "Audi Q5",
+   "super": "Ferrari Testarossa",
+   "jdm": "Toyota Prius",
+   "usa": "Ford GT",
+   "euro": "Volvo XC90",
+   "offroad": "Dodge Durango",
+   "classic": "Dodge Challenger",
+   "ev": "BYD Atto 3"
+  },
+  "97": {
+   "all": "Lamborghini Diablo",
+   "super": "BMW i8",
+   "jdm": "Toyota MR2",
+   "usa": "DeLorean DMC-12",
+   "euro": "Volkswagen Passat",
+   "offroad": "Ford F-150",
+   "classic": "Nissan Patrol",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "98": {
+   "all": "Kia Sorento",
+   "super": "Honda NSX",
+   "jdm": "Mazda MX-5",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Lamborghini Urus",
+   "offroad": "Suzuki Vitara",
+   "classic": "Jaguar XJ",
+   "ev": "Kia EV6"
+  },
+  "99": {
+   "all": "Dodge Charger",
+   "super": "McLaren F1",
+   "jdm": "Lexus LX",
+   "usa": "Ford F-150",
+   "euro": "Lamborghini Aventador",
+   "offroad": "Ford Explorer",
+   "classic": "Saab 900",
+   "ev": "Porsche Taycan"
+  },
+  "100": {
+   "all": "Porsche Panamera",
+   "super": "Ferrari F40",
+   "jdm": "Lexus ES",
+   "usa": "Chevrolet Suburban",
+   "euro": "Audi A3",
+   "offroad": "Ford Bronco",
+   "classic": "Toyota Celica",
+   "ev": "BYD Dolphin"
+  },
+  "101": {
+   "all": "Toyota Yaris",
+   "super": "Pagani Zonda",
+   "jdm": "Honda Accord",
+   "usa": "Dodge Viper",
+   "euro": "Mercedes-Benz SLS AMG",
+   "offroad": "Lamborghini Urus",
+   "classic": "Toyota Land Cruiser",
+   "ev": "BMW i3"
+  },
+  "102": {
+   "all": "Nissan 370Z",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Chevrolet Camaro",
+   "euro": "BMW M3",
+   "offroad": "Toyota Hilux",
+   "classic": "Ford Bronco",
+   "ev": "Volkswagen ID.4"
+  },
+  "103": {
+   "all": "Audi A3",
+   "super": "Bugatti Veyron",
+   "jdm": "Suzuki Vitara",
+   "usa": "Ford Bronco",
+   "euro": "Rolls-Royce Phantom",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "Toyota Hilux",
+   "ev": "Tesla Cybertruck"
+  },
+  "104": {
+   "all": "Saab 900",
+   "super": "Lamborghini Aventador",
+   "jdm": "Nissan 370Z",
+   "usa": "Chevrolet Silverado",
+   "euro": "Mercedes-Benz S-Class",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Volkswagen Polo",
+   "ev": "GMC Hummer EV"
+  },
+  "105": {
+   "all": "Nissan Altima",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota RAV4",
+   "usa": "Ford Explorer",
+   "euro": "Lamborghini Gallardo",
+   "offroad": "Land Rover Range Rover",
+   "classic": "BMW 5 Series",
+   "ev": "Rivian R1T"
+  },
+  "106": {
+   "all": "Audi A4",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Honda CR-V",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Mini Cooper",
+   "offroad": "Nissan Juke",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model 3"
+  },
+  "107": {
+   "all": "Chevrolet Silverado",
+   "super": "McLaren P1",
+   "jdm": "Nissan GT-R",
+   "usa": "Cadillac Escalade",
+   "euro": "Aston Martin DB5",
+   "offroad": "Hyundai Tucson",
+   "classic": "Suzuki Jimny",
+   "ev": "Nissan Leaf"
+  },
+  "108": {
+   "all": "Renault Clio",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Honda Civic",
+   "usa": "Hummer H1",
+   "euro": "Audi Q7",
+   "offroad": "Porsche Cayenne",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Tesla Model X"
+  },
+  "109": {
+   "all": "Toyota Tacoma",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota Hilux",
+   "usa": "Tesla Model 3",
+   "euro": "Aston Martin DB11",
+   "offroad": "Kia EV6",
+   "classic": "Nissan Sunny",
+   "ev": "Tesla Model S"
+  },
+  "110": {
+   "all": "Mercedes-Benz 300 SL",
+   "super": "Nissan GT-R",
+   "jdm": "Nissan Leaf",
+   "usa": "Tesla Model Y",
+   "euro": "Saab 900",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Citroen DS",
+   "ev": "BYD Seal"
+  },
+  "111": {
+   "all": "Rolls-Royce Ghost",
+   "super": "Ferrari Enzo",
+   "jdm": "Nissan Patrol",
+   "usa": "Tesla Model S",
+   "euro": "Mercedes-Benz C-Class",
+   "offroad": "Cadillac Escalade",
+   "classic": "BMW 7 Series",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "112": {
+   "all": "Tesla Cybertruck",
+   "super": "Dodge Viper",
+   "jdm": "Honda S2000",
+   "usa": "Ford Focus",
+   "euro": "Land Rover Evoque",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "BYD Atto 3"
+  },
+  "113": {
+   "all": "Tesla Model X",
+   "super": "Lamborghini Miura",
+   "jdm": "Toyota Camry",
+   "usa": "Dodge Challenger",
+   "euro": "Maserati GranTurismo",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Toyota Supra",
+   "ev": "Tesla Model Y"
+  },
+  "114": {
+   "all": "Hyundai Ioniq 5",
+   "super": "Bugatti Chiron",
+   "jdm": "Nissan Juke",
+   "usa": "Toyota Tacoma",
+   "euro": "Ferrari Enzo",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Honda Civic",
+   "ev": "Lucid Air"
+  },
+  "115": {
+   "all": "Cadillac Escalade",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Toyota Supra",
+   "usa": "Jeep Wrangler",
+   "euro": "Rolls-Royce Ghost",
+   "offroad": "Honda CR-V",
+   "classic": "Volvo 240",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "116": {
+   "all": "BYD Atto 3",
+   "super": "Ford GT",
+   "jdm": "Nissan Sunny",
+   "usa": "Ford Mustang",
+   "euro": "Porsche Panamera",
+   "offroad": "Lexus LX",
+   "classic": "Chevrolet Camaro",
+   "ev": "BMW i3"
+  },
+  "117": {
+   "all": "Toyota MR2",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Subaru Forester",
+   "usa": "Tesla Model X",
+   "euro": "Land Rover Range Rover",
+   "offroad": "Kia Sorento",
+   "classic": "Chevrolet Corvette",
+   "ev": "BYD Dolphin"
+  },
+  "118": {
+   "all": "Mercedes-Benz S-Class",
+   "super": "McLaren 720S",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Ford Fiesta",
+   "euro": "Porsche Taycan",
+   "offroad": "Nissan Patrol",
+   "classic": "Volkswagen Golf",
+   "ev": "Porsche Taycan"
+  },
+  "119": {
+   "all": "Ferrari 458 Italia",
+   "super": "Audi R8",
+   "jdm": "Lexus LX",
+   "usa": "Dodge Charger",
+   "euro": "Mercedes-Benz 300 SL",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Tesla Cybertruck"
+  },
+  "120": {
+   "all": "Ford Mustang Mach-E",
+   "super": "Lotus Esprit",
+   "jdm": "Honda NSX",
+   "usa": "Rivian R1T",
+   "euro": "Ferrari Testarossa",
+   "offroad": "Land Rover Evoque",
+   "classic": "Volkswagen Beetle",
+   "ev": "Volkswagen ID.4"
+  },
+  "121": {
+   "all": "BMW i3",
+   "super": "Lancia Stratos",
+   "jdm": "Toyota Corolla",
+   "usa": "Lucid Air",
+   "euro": "Fiat Panda",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "BMW 3 Series",
+   "ev": "Rivian R1T"
+  },
+  "122": {
+   "all": "Mercedes-Benz E-Class",
+   "super": "Lamborghini Diablo",
+   "jdm": "Nissan Altima",
+   "usa": "Tesla Cybertruck",
+   "euro": "Lamborghini Diablo",
+   "offroad": "Suzuki Jimny",
+   "classic": "Porsche 911",
+   "ev": "GMC Hummer EV"
+  },
+  "123": {
+   "all": "Ferrari LaFerrari",
+   "super": "Lamborghini Urus",
+   "jdm": "Mazda MX-5",
+   "usa": "Ford GT",
+   "euro": "Alfa Romeo Giulia",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Ford Mustang",
+   "ev": "Nissan Leaf"
+  },
+  "124": {
+   "all": "Rolls-Royce Cullinan",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota Celica",
+   "usa": "GMC Hummer EV",
+   "euro": "Mercedes-Benz G-Class",
+   "offroad": "Audi Q7",
+   "classic": "Ford F-150",
+   "ev": "Tesla Model 3"
+  },
+  "125": {
+   "all": "Porsche Boxster",
+   "super": "Bugatti Veyron",
+   "jdm": "Subaru Impreza",
+   "usa": "Chevrolet Corvette",
+   "euro": "Lotus Esprit",
+   "offroad": "Toyota Tacoma",
+   "classic": "Fiat 500",
+   "ev": "Tesla Model X"
+  },
+  "126": {
+   "all": "Mercedes-Benz SLS AMG",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota MR2",
+   "usa": "Dodge Durango",
+   "euro": "Fiat 500",
+   "offroad": "Jeep Wrangler",
+   "classic": "Ford Fiesta",
+   "ev": "Kia EV6"
+  },
+  "127": {
+   "all": "Peugeot 208",
+   "super": "Dodge Viper",
+   "jdm": "Mazda RX-7",
+   "usa": "Chevrolet Suburban",
+   "euro": "Volvo 240",
+   "offroad": "BYD Atto 3",
+   "classic": "Toyota Corolla",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "128": {
+   "all": "Hyundai Sonata",
+   "super": "Pagani Zonda",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Tesla Model S",
+   "euro": "Jaguar XJ",
+   "offroad": "Hummer H1",
+   "classic": "Honda Accord",
+   "ev": "BYD Seal"
+  },
+  "129": {
+   "all": "Honda Civic",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota Yaris",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Lancia Stratos",
+   "offroad": "Audi Q5",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "BYD Atto 3"
+  },
+  "130": {
+   "all": "BYD Seal",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Suzuki Jimny",
+   "usa": "Chevrolet Silverado",
+   "euro": "Citroen DS",
+   "offroad": "Tesla Model Y",
+   "classic": "Mini Cooper",
+   "ev": "Lucid Air"
+  },
+  "131": {
+   "all": "Lamborghini Urus",
+   "super": "Nissan GT-R",
+   "jdm": "Toyota Prius",
+   "usa": "Dodge Challenger",
+   "euro": "Volkswagen Polo",
+   "offroad": "Kia Sportage",
+   "classic": "Volkswagen Transporter",
+   "ev": "BMW i3"
+  },
+  "132": {
+   "all": "Ferrari Testarossa",
+   "super": "Ferrari Testarossa",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Ford Bronco",
+   "euro": "Mercedes-Benz E-Class",
+   "offroad": "Subaru Forester",
+   "classic": "Citroen 2CV",
+   "ev": "BYD Dolphin"
+  },
+  "133": {
+   "all": "Hyundai Accent",
+   "super": "McLaren P1",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Ford Mustang",
+   "euro": "Citroen 2CV",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Volkswagen Polo",
+   "ev": "Tesla Model Y"
+  },
+  "134": {
+   "all": "Porsche Cayenne",
+   "super": "Audi R8",
+   "jdm": "Lexus ES",
+   "usa": "Chevrolet Camaro",
+   "euro": "Lamborghini Miura",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Dodge Challenger",
+   "ev": "Tesla Model S"
+  },
+  "135": {
+   "all": "Hummer H1",
+   "super": "Honda NSX",
+   "jdm": "Honda Accord",
+   "usa": "Tesla Model X",
+   "euro": "Renault Clio",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "BMW 5 Series",
+   "ev": "Tesla Cybertruck"
+  },
+  "136": {
+   "all": "Tesla Model S",
+   "super": "Lamborghini Miura",
+   "jdm": "Nissan Juke",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Audi Q5",
+   "offroad": "Lamborghini Urus",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "Rivian R1T"
+  },
+  "137": {
+   "all": "Ford Explorer",
+   "super": "BMW i8",
+   "jdm": "Toyota Hilux",
+   "usa": "Hummer H1",
+   "euro": "Porsche Cayenne",
+   "offroad": "Ford F-150",
+   "classic": "Land Rover Range Rover",
+   "ev": "Volkswagen ID.4"
+  },
+  "138": {
+   "all": "Hyundai Tucson",
+   "super": "Lancia Stratos",
+   "jdm": "Nissan Sunny",
+   "usa": "Ford F-150",
+   "euro": "Porsche Boxster",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Volkswagen Passat",
+   "ev": "GMC Hummer EV"
+  },
+  "139": {
+   "all": "Lamborghini Miura",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Toyota Supra",
+   "usa": "Tesla Model Y",
+   "euro": "Mercedes-Benz AMG GT",
+   "offroad": "Ford Explorer",
+   "classic": "Lamborghini Miura",
+   "ev": "Nissan Leaf"
+  },
+  "140": {
+   "all": "Land Rover Range Rover",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Nissan Leaf",
+   "usa": "Dodge Viper",
+   "euro": "BMW i8",
+   "offroad": "Hyundai Tucson",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model 3"
+  },
+  "141": {
+   "all": "Lamborghini Countach",
+   "super": "Ford GT",
+   "jdm": "Honda Civic",
+   "usa": "Ford GT",
+   "euro": "McLaren P1",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Honda Civic",
+   "ev": "Porsche Taycan"
+  },
+  "142": {
+   "all": "McLaren F1",
+   "super": "Ferrari F40",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "GMC Hummer EV",
+   "euro": "Pagani Zonda",
+   "offroad": "Porsche Cayenne",
+   "classic": "Nissan Sunny",
+   "ev": "Kia EV6"
+  },
+  "143": {
+   "all": "Lamborghini Aventador",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Honda NSX",
+   "usa": "Ford Focus",
+   "euro": "Bentley Continental GT",
+   "offroad": "Toyota Hilux",
+   "classic": "Suzuki Jimny",
+   "ev": "Tesla Model X"
+  },
+  "144": {
+   "all": "Toyota FJ Cruiser",
+   "super": "Ferrari Enzo",
+   "jdm": "Mazda MX-5",
+   "usa": "Toyota Tacoma",
+   "euro": "Lamborghini Huracan",
+   "offroad": "Volvo XC90",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "145": {
+   "all": "Mitsubishi Lancer Evolution",
+   "super": "Lamborghini Aventador",
+   "jdm": "Suzuki Vitara",
+   "usa": "Tesla Model 3",
+   "euro": "Lamborghini Countach",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Chevrolet Camaro",
+   "ev": "BYD Seal"
+  },
+  "146": {
+   "all": "Mazda RX-7",
+   "super": "McLaren F1",
+   "jdm": "Toyota Camry",
+   "usa": "Ford Explorer",
+   "euro": "Mini Cooper",
+   "offroad": "Land Rover Evoque",
+   "classic": "Volkswagen Golf",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "147": {
+   "all": "Kia Sportage",
+   "super": "McLaren 720S",
+   "jdm": "Lexus LX",
+   "usa": "Jeep Wrangler",
+   "euro": "Volkswagen Transporter",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Chevrolet Suburban",
+   "ev": "BYD Dolphin"
+  },
+  "148": {
+   "all": "Lotus Esprit",
+   "super": "Lamborghini Urus",
+   "jdm": "Nissan GT-R",
+   "usa": "Rivian R1T",
+   "euro": "Peugeot 208",
+   "offroad": "Rivian R1T",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Tesla Model Y"
+  },
+  "149": {
+   "all": "GMC Hummer EV",
+   "super": "Lamborghini Diablo",
+   "jdm": "Subaru Forester",
+   "usa": "Chevrolet Corvette",
+   "euro": "Volvo XC90",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "Volvo 240",
+   "ev": "BYD Atto 3"
+  },
+  "150": {
+   "all": "Citroen 2CV",
+   "super": "Lotus Esprit",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Ford Fiesta",
+   "euro": "Porsche 918 Spyder",
+   "offroad": "BMW X5",
+   "classic": "Jaguar XJ",
+   "ev": "BMW i3"
+  },
+  "151": {
+   "all": "Citroen DS",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Nissan Altima",
+   "usa": "Cadillac Escalade",
+   "euro": "Volkswagen Tiguan",
+   "offroad": "Kia Sorento",
+   "classic": "Dodge Charger",
+   "ev": "Rivian R1T"
+  },
+  "152": {
+   "all": "BMW 7 Series",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Toyota Prius",
+   "usa": "Lucid Air",
+   "euro": "Bugatti Chiron",
+   "offroad": "Suzuki Vitara",
+   "classic": "Porsche 911",
+   "ev": "Volkswagen ID.4"
+  },
+  "153": {
+   "all": "Peugeot 205",
+   "super": "Ferrari Testarossa",
+   "jdm": "Lexus ES",
+   "usa": "DeLorean DMC-12",
+   "euro": "McLaren 720S",
+   "offroad": "BYD Atto 3",
+   "classic": "Citroen DS",
+   "ev": "Tesla Model S"
+  },
+  "154": {
+   "all": "Nissan Leaf",
+   "super": "Pagani Zonda",
+   "jdm": "Honda CR-V",
+   "usa": "Dodge Charger",
+   "euro": "Volkswagen ID.4",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Chevrolet Corvette",
+   "ev": "GMC Hummer EV"
+  },
+  "155": {
+   "all": "Nissan Patrol",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Toyota Corolla",
+   "usa": "Dodge Durango",
+   "euro": "Volkswagen Golf",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Nissan Patrol",
+   "ev": "Lucid Air"
+  },
+  "156": {
+   "all": "Ferrari F40",
+   "super": "McLaren P1",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Tesla Cybertruck",
+   "euro": "Aston Martin DB5",
+   "offroad": "Jeep Wrangler",
+   "classic": "Fiat 500",
+   "ev": "Nissan Leaf"
+  },
+  "157": {
+   "all": "Suzuki Vitara",
+   "super": "Ferrari F40",
+   "jdm": "Honda S2000",
+   "usa": "Chevrolet Suburban",
+   "euro": "Mercedes-Benz S-Class",
+   "offroad": "Subaru Forester",
+   "classic": "Honda Accord",
+   "ev": "Porsche Taycan"
+  },
+  "158": {
+   "all": "Volkswagen Beetle",
+   "super": "Lancia Stratos",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Chevrolet Silverado",
+   "euro": "BMW 7 Series",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Toyota Land Cruiser",
+   "ev": "Tesla Model X"
+  },
+  "159": {
+   "all": "Hyundai Santa Fe",
+   "super": "Bugatti Chiron",
+   "jdm": "Honda Accord",
+   "usa": "Ford Bronco",
+   "euro": "Mercedes-Benz SLS AMG",
+   "offroad": "GMC Hummer EV",
+   "classic": "Aston Martin DB5",
+   "ev": "Kia EV6"
+  },
+  "160": {
+   "all": "Bugatti Chiron",
+   "super": "Lamborghini Aventador",
+   "jdm": "Toyota RAV4",
+   "usa": "Tesla Model Y",
+   "euro": "Ferrari LaFerrari",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Toyota Supra",
+   "ev": "Tesla Cybertruck"
+  },
+  "161": {
+   "all": "Jaguar XJ",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota MR2",
+   "usa": "GMC Hummer EV",
+   "euro": "Lamborghini Aventador",
+   "offroad": "Tesla Model Y",
+   "classic": "Volkswagen Beetle",
+   "ev": "Tesla Model 3"
+  },
+  "162": {
+   "all": "Subaru Impreza",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Suzuki Jimny",
+   "usa": "Tesla Model S",
+   "euro": "Rolls-Royce Cullinan",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "Toyota Celica",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "163": {
+   "all": "Kia Picanto",
+   "super": "Dodge Viper",
+   "jdm": "Toyota Yaris",
+   "usa": "Ford GT",
+   "euro": "Aston Martin DB11",
+   "offroad": "Lexus LX",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "BYD Dolphin"
+  },
+  "164": {
+   "all": "Toyota Camry",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota Celica",
+   "usa": "Ford Mustang",
+   "euro": "Jaguar E-Type",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Ford Bronco",
+   "ev": "Tesla Model Y"
+  },
+  "165": {
+   "all": "Rivian R1T",
+   "super": "Honda NSX",
+   "jdm": "Nissan 370Z",
+   "usa": "Chevrolet Corvette",
+   "euro": "Audi A4",
+   "offroad": "Kia EV6",
+   "classic": "Citroen 2CV",
+   "ev": "BYD Atto 3"
+  },
+  "166": {
+   "all": "Nissan Juke",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Nissan Patrol",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Maserati GranTurismo",
+   "offroad": "Hummer H1",
+   "classic": "BMW 3 Series",
+   "ev": "BYD Seal"
+  },
+  "167": {
+   "all": "Toyota Prius",
+   "super": "Ford GT",
+   "jdm": "Mazda RX-7",
+   "usa": "Dodge Viper",
+   "euro": "BMW X5",
+   "offroad": "Nissan Juke",
+   "classic": "Ford F-150",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "168": {
+   "all": "Porsche Taycan",
+   "super": "Ferrari Enzo",
+   "jdm": "Subaru Impreza",
+   "usa": "Jeep Wrangler",
+   "euro": "Lamborghini Gallardo",
+   "offroad": "Toyota Tacoma",
+   "classic": "Ford Fiesta",
+   "ev": "Rivian R1T"
+  },
+  "169": {
+   "all": "Chevrolet Camaro",
+   "super": "Lamborghini Miura",
+   "jdm": "Subaru Forester",
+   "usa": "Ford F-150",
+   "euro": "BMW 5 Series",
+   "offroad": "Honda CR-V",
+   "classic": "Ford Mustang",
+   "ev": "Volkswagen ID.4"
+  },
+  "170": {
+   "all": "Volkswagen Golf",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Toyota Hilux",
+   "usa": "Tesla Model 3",
+   "euro": "Rolls-Royce Phantom",
+   "offroad": "Toyota RAV4",
+   "classic": "Lotus Esprit",
+   "ev": "Tesla Model S"
+  },
+  "171": {
+   "all": "BMW 3 Series",
+   "super": "Nissan GT-R",
+   "jdm": "Lexus LX",
+   "usa": "Toyota Tacoma",
+   "euro": "Audi A3",
+   "offroad": "Dodge Durango",
+   "classic": "Volkswagen Transporter",
+   "ev": "BMW i3"
+  },
+  "172": {
+   "all": "Subaru Forester",
+   "super": "BMW i8",
+   "jdm": "Suzuki Vitara",
+   "usa": "Lucid Air",
+   "euro": "Volkswagen Passat",
+   "offroad": "Tesla Model X",
+   "classic": "Mini Cooper",
+   "ev": "Porsche Taycan"
+  },
+  "173": {
+   "all": "Jaguar F-Type",
+   "super": "Audi R8",
+   "jdm": "Nissan Leaf",
+   "usa": "Tesla Cybertruck",
+   "euro": "Audi Q7",
+   "offroad": "Nissan Patrol",
+   "classic": "Toyota Hilux",
+   "ev": "Lucid Air"
+  },
+  "174": {
+   "all": "Ford Mustang",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Mazda MX-5",
+   "usa": "Hummer H1",
+   "euro": "Lotus Elise",
+   "offroad": "Suzuki Jimny",
+   "classic": "Saab 900",
+   "ev": "GMC Hummer EV"
+  },
+  "175": {
+   "all": "Toyota RAV4",
+   "super": "Lamborghini Huracan",
+   "jdm": "Lexus ES",
+   "usa": "Ford Fiesta",
+   "euro": "Ferrari 458 Italia",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Mazda RX-7",
+   "ev": "Nissan Leaf"
+  },
+  "176": {
+   "all": "Mercedes-Benz C-Class",
+   "super": "McLaren F1",
+   "jdm": "Toyota Corolla",
+   "usa": "Cadillac Escalade",
+   "euro": "BMW 3 Series",
+   "offroad": "Cadillac Escalade",
+   "classic": "Jaguar E-Type",
+   "ev": "Tesla Model X"
+  },
+  "177": {
+   "all": "Ferrari Enzo",
+   "super": "McLaren 720S",
+   "jdm": "Honda S2000",
+   "usa": "Ford Focus",
+   "euro": "Jaguar F-Type",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "BMW 7 Series",
+   "ev": "Tesla Cybertruck"
+  },
+  "178": {
+   "all": "Tesla Model 3",
+   "super": "Lamborghini Diablo",
+   "jdm": "Nissan GT-R",
+   "usa": "Chevrolet Camaro",
+   "euro": "Land Rover Evoque",
+   "offroad": "Kia Sportage",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Kia EV6"
+  },
+  "179": {
+   "all": "Pagani Zonda",
+   "super": "Lotus Esprit",
+   "jdm": "Toyota MR2",
+   "usa": "Tesla Model X",
+   "euro": "Porsche 911",
+   "offroad": "Audi Q7",
+   "classic": "Lamborghini Countach",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "180": {
+   "all": "Toyota Corolla",
+   "super": "Lamborghini Urus",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Dodge Durango",
+   "euro": "Ferrari Enzo",
+   "offroad": "Ford Bronco",
+   "classic": "Toyota Corolla",
+   "ev": "Tesla Model 3"
+  },
+  "181": {
+   "all": "Ford Fiesta",
+   "super": "Bugatti Veyron",
+   "jdm": "Nissan Sunny",
+   "usa": "Dodge Challenger",
+   "euro": "Peugeot 205",
+   "offroad": "Tesla Cybertruck",
+   "classic": "BMW 5 Series",
+   "ev": "Tesla Model Y"
+  },
+  "182": {
+   "all": "Honda NSX",
+   "super": "Dodge Viper",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Ford Explorer",
+   "euro": "Ferrari F40",
+   "offroad": "Audi Q5",
+   "classic": "Dodge Challenger",
+   "ev": "BYD Dolphin"
+  },
+  "183": {
+   "all": "McLaren P1",
+   "super": "Ferrari Testarossa",
+   "jdm": "Honda Accord",
+   "usa": "Dodge Charger",
+   "euro": "Lamborghini Urus",
+   "offroad": "Land Rover Range Rover",
+   "classic": "Suzuki Jimny",
+   "ev": "BYD Seal"
+  },
+  "184": {
+   "all": "Jeep Wrangler",
+   "super": "Ferrari F40",
+   "jdm": "Toyota Supra",
+   "usa": "Rivian R1T",
+   "euro": "Volkswagen Beetle",
+   "offroad": "BMW X5",
+   "classic": "Volkswagen Passat",
+   "ev": "Rivian R1T"
+  },
+  "185": {
+   "all": "Mercedes-Benz G-Class",
+   "super": "Honda NSX",
+   "jdm": "Subaru Impreza",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "BMW i3",
+   "offroad": "Ford F-150",
+   "classic": "Volkswagen Polo",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "186": {
+   "all": "Volkswagen Tiguan",
+   "super": "McLaren P1",
+   "jdm": "Honda NSX",
+   "usa": "DeLorean DMC-12",
+   "euro": "McLaren F1",
+   "offroad": "Porsche Cayenne",
+   "classic": "Chevrolet Corvette",
+   "ev": "Tesla Model S"
+  },
+  "187": {
+   "all": "Volvo XC90",
+   "super": "Ford GT",
+   "jdm": "Toyota RAV4",
+   "usa": "Dodge Viper",
+   "euro": "Bugatti Veyron",
+   "offroad": "Ford Explorer",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "Volkswagen ID.4"
+  },
+  "188": {
+   "all": "Ford Focus",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Chevrolet Suburban",
+   "euro": "Saab 900",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Chevrolet Camaro",
+   "ev": "BMW i3"
+  },
+  "189": {
+   "all": "BMW M3",
+   "super": "Pagani Zonda",
+   "jdm": "Nissan Altima",
+   "usa": "Chevrolet Silverado",
+   "euro": "Mercedes-Benz C-Class",
+   "offroad": "Toyota Hilux",
+   "classic": "Toyota Celica",
+   "ev": "Porsche Taycan"
+  },
+  "190": {
+   "all": "Honda Accord",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Toyota Celica",
+   "usa": "Ford Bronco",
+   "euro": "BMW M3",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Volkswagen Golf",
+   "ev": "GMC Hummer EV"
+  },
+  "191": {
+   "all": "Lancia Stratos",
+   "super": "Bugatti Chiron",
+   "jdm": "Suzuki Jimny",
+   "usa": "Tesla Model 3",
+   "euro": "Audi R8",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Dodge Charger",
+   "ev": "Nissan Leaf"
+  },
+  "192": {
+   "all": "Porsche 918 Spyder",
+   "super": "McLaren 720S",
+   "jdm": "Toyota Yaris",
+   "usa": "GMC Hummer EV",
+   "euro": "Audi TT",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "Honda Civic",
+   "ev": "BYD Atto 3"
+  },
+  "193": {
+   "all": "Nissan Sunny",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Mazda RX-7",
+   "usa": "Toyota Tacoma",
+   "euro": "Lamborghini Huracan",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Nissan Sunny",
+   "ev": "Lucid Air"
+  },
+  "194": {
+   "all": "Nissan 370Z",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota Camry",
+   "usa": "Ford Focus",
+   "euro": "Mercedes-Benz E-Class",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "Fiat 500",
+   "ev": "Kia EV6"
+  },
+  "195": {
+   "all": "Dodge Viper",
+   "super": "Lamborghini Miura",
+   "jdm": "Honda Civic",
+   "usa": "Chevrolet Corvette",
+   "euro": "Porsche Boxster",
+   "offroad": "Land Rover Evoque",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Tesla Model 3"
+  },
+  "196": {
+   "all": "Maserati GranTurismo",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota Prius",
+   "usa": "Ford F-150",
+   "euro": "Volkswagen Golf",
+   "offroad": "Tesla Model Y",
+   "classic": "Chevrolet Suburban",
+   "ev": "Tesla Cybertruck"
+  },
+  "197": {
+   "all": "Toyota Hilux",
+   "super": "Nissan GT-R",
+   "jdm": "Honda CR-V",
+   "usa": "Tesla Model S",
+   "euro": "Porsche Taycan",
+   "offroad": "Suzuki Vitara",
+   "classic": "Nissan Patrol",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "198": {
+   "all": "Ford GT",
+   "super": "Lamborghini Urus",
+   "jdm": "Nissan Juke",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Volkswagen Tiguan",
+   "offroad": "Hyundai Tucson",
+   "classic": "Porsche 911",
+   "ev": "Tesla Model X"
+  },
+  "199": {
+   "all": "Lotus Elise",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Nissan 370Z",
+   "usa": "Ford GT",
+   "euro": "BMW 7 Series",
+   "offroad": "Suzuki Jimny",
+   "classic": "Land Rover Range Rover",
+   "ev": "BYD Seal"
+  },
+  "200": {
+   "all": "Tesla Model Y",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Ford Mustang",
+   "euro": "Jaguar XJ",
+   "offroad": "BYD Atto 3",
+   "classic": "Mazda RX-7",
+   "ev": "Tesla Model Y"
+  },
+  "201": {
+   "all": "Ford F-150",
+   "super": "BMW i8",
+   "jdm": "Nissan Patrol",
+   "usa": "Lucid Air",
+   "euro": "Fiat 500",
+   "offroad": "Nissan Patrol",
+   "classic": "Citroen DS",
+   "ev": "Rivian R1T"
+  },
+  "202": {
+   "all": "Toyota Land Cruiser",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Subaru Forester",
+   "usa": "Cadillac Escalade",
+   "euro": "Mercedes-Benz G-Class",
+   "offroad": "Cadillac Escalade",
+   "classic": "Volvo 240",
+   "ev": "BYD Dolphin"
+  },
+  "203": {
+   "all": "Bugatti Veyron",
+   "super": "Lamborghini Diablo",
+   "jdm": "Honda NSX",
+   "usa": "Tesla Cybertruck",
+   "euro": "Bugatti Chiron",
+   "offroad": "Kia Sorento",
+   "classic": "Toyota Supra",
+   "ev": "Tesla Model S"
+  },
+  "204": {
+   "all": "Mini Cooper",
+   "super": "Lancia Stratos",
+   "jdm": "Toyota Hilux",
+   "usa": "Dodge Charger",
+   "euro": "Citroen DS",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Lamborghini Countach",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "205": {
+   "all": "Renault Clio",
+   "super": "Audi R8",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Hummer H1",
+   "euro": "Mini Cooper",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Honda Accord",
+   "ev": "GMC Hummer EV"
+  },
+  "206": {
+   "all": "Tesla Cybertruck",
+   "super": "McLaren F1",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Chevrolet Camaro",
+   "euro": "Lamborghini Miura",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Ford Mustang",
+   "ev": "Porsche Taycan"
+  },
+  "207": {
+   "all": "Lamborghini Gallardo",
+   "super": "Lamborghini Aventador",
+   "jdm": "Honda S2000",
+   "usa": "DeLorean DMC-12",
+   "euro": "BMW i8",
+   "offroad": "Rivian R1T",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "BMW i3"
+  },
+  "208": {
+   "all": "Toyota Supra",
+   "super": "Lotus Esprit",
+   "jdm": "Lexus LX",
+   "usa": "Dodge Challenger",
+   "euro": "Ferrari Testarossa",
+   "offroad": "Toyota RAV4",
+   "classic": "Jaguar E-Type",
+   "ev": "Lucid Air"
+  },
+  "209": {
+   "all": "Ferrari 458 Italia",
+   "super": "Bugatti Veyron",
+   "jdm": "Suzuki Jimny",
+   "usa": "Ford Explorer",
+   "euro": "Lamborghini Countach",
+   "offroad": "GMC Hummer EV",
+   "classic": "Saab 900",
+   "ev": "Nissan Leaf"
+  },
+  "210": {
+   "all": "Toyota Yaris",
+   "super": "Ferrari Enzo",
+   "jdm": "Honda Accord",
+   "usa": "Dodge Durango",
+   "euro": "Peugeot 208",
+   "offroad": "Honda CR-V",
+   "classic": "Citroen 2CV",
+   "ev": "BYD Atto 3"
+  },
+  "211": {
+   "all": "Kia Stinger",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Nissan GT-R",
+   "usa": "Jeep Wrangler",
+   "euro": "Lamborghini Aventador",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Ford Bronco",
+   "ev": "Tesla Model 3"
+  },
+  "212": {
+   "all": "Saab 900",
+   "super": "Ford GT",
+   "jdm": "Subaru Impreza",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Lamborghini Diablo",
+   "offroad": "Lexus LX",
+   "classic": "Mini Cooper",
+   "ev": "Volkswagen ID.4"
+  },
+  "213": {
+   "all": "Aston Martin DB11",
+   "super": "Honda NSX",
+   "jdm": "Toyota Yaris",
+   "usa": "Tesla Model Y",
+   "euro": "Renault Clio",
+   "offroad": "Nissan Juke",
+   "classic": "Aston Martin DB5",
+   "ev": "Kia EV6"
+  },
+  "214": {
+   "all": "Kia Sorento",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Honda CR-V",
+   "usa": "Tesla Model X",
+   "euro": "Aston Martin DB5",
+   "offroad": "Ford Bronco",
+   "classic": "Ford F-150",
+   "ev": "Tesla Model X"
+  },
+  "215": {
+   "all": "Mercedes-Benz SLS AMG",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Toyota Celica",
+   "usa": "Rivian R1T",
+   "euro": "Ferrari LaFerrari",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Volkswagen Beetle",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "216": {
+   "all": "Volkswagen Polo",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Toyota Prius",
+   "usa": "Ford Fiesta",
+   "euro": "Volvo XC90",
+   "offroad": "Tesla Model X",
+   "classic": "Ford Fiesta",
+   "ev": "Tesla Cybertruck"
+  },
+  "217": {
+   "all": "Toyota Celica",
+   "super": "Pagani Zonda",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Tesla Model 3",
+   "euro": "Rolls-Royce Cullinan",
+   "offroad": "Tesla Cybertruck",
+   "classic": "BMW 7 Series",
+   "ev": "Tesla Model Y"
+  },
+  "218": {
+   "all": "BYD Seal",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota Corolla",
+   "usa": "Chevrolet Corvette",
+   "euro": "Lancia Stratos",
+   "offroad": "Toyota Tacoma",
+   "classic": "Lamborghini Miura",
+   "ev": "BYD Seal"
+  },
+  "219": {
+   "all": "Audi Q7",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota Supra",
+   "usa": "Tesla Model S",
+   "euro": "Volkswagen Polo",
+   "offroad": "Lamborghini Urus",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Rivian R1T"
+  },
+  "220": {
+   "all": "Land Rover Range Rover",
+   "super": "Ferrari Testarossa",
+   "jdm": "Nissan 370Z",
+   "usa": "Ford GT",
+   "euro": "Porsche 918 Spyder",
+   "offroad": "Subaru Forester",
+   "classic": "Toyota Hilux",
+   "ev": "GMC Hummer EV"
+  },
+  "221": {
+   "all": "Kia EV6",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Honda Civic",
+   "usa": "Ford Focus",
+   "euro": "Volkswagen Passat",
+   "offroad": "Volvo XC90",
+   "classic": "Toyota Corolla",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "222": {
+   "all": "Peugeot 208",
+   "super": "Lamborghini Urus",
+   "jdm": "Lexus ES",
+   "usa": "GMC Hummer EV",
+   "euro": "Ferrari F40",
+   "offroad": "Jeep Wrangler",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "BMW i3"
+  },
+  "223": {
+   "all": "Lamborghini Urus",
+   "super": "Dodge Viper",
+   "jdm": "Nissan Leaf",
+   "usa": "Ford Mustang",
+   "euro": "Volkswagen Transporter",
+   "offroad": "Dodge Durango",
+   "classic": "Jaguar XJ",
+   "ev": "Lucid Air"
+  },
+  "224": {
+   "all": "Hyundai Elantra",
+   "super": "Lancia Stratos",
+   "jdm": "Nissan Sunny",
+   "usa": "Chevrolet Silverado",
+   "euro": "Audi A3",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Toyota Land Cruiser",
+   "ev": "Nissan Leaf"
+  },
+  "225": {
+   "all": "Ford Explorer",
+   "super": "Nissan GT-R",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Aston Martin DB11",
+   "offroad": "Kia EV6",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model S"
+  },
+  "226": {
+   "all": "Tesla Model X",
+   "super": "Ferrari F40",
+   "jdm": "Toyota Camry",
+   "usa": "Hummer H1",
+   "euro": "Alfa Romeo Giulia",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Lotus Esprit",
+   "ev": "BYD Dolphin"
+  },
+  "227": {
+   "all": "Porsche 911",
+   "super": "McLaren F1",
+   "jdm": "Suzuki Vitara",
+   "usa": "Tesla Cybertruck",
+   "euro": "McLaren 720S",
+   "offroad": "Audi Q5",
+   "classic": "Volkswagen Transporter",
+   "ev": "BYD Atto 3"
+  },
+  "228": {
+   "all": "Bentley Continental GT",
+   "super": "Bugatti Veyron",
+   "jdm": "Mazda MX-5",
+   "usa": "Dodge Durango",
+   "euro": "Citroen 2CV",
+   "offroad": "Audi Q7",
+   "classic": "BMW 3 Series",
+   "ev": "Tesla Model 3"
+  },
+  "229": {
+   "all": "BYD Dolphin",
+   "super": "BMW i8",
+   "jdm": "Toyota RAV4",
+   "usa": "Cadillac Escalade",
+   "euro": "Mercedes-Benz C-Class",
+   "offroad": "Land Rover Range Rover",
+   "classic": "Lamborghini Countach",
+   "ev": "Kia EV6"
+  },
+  "230": {
+   "all": "Audi A4",
+   "super": "McLaren 720S",
+   "jdm": "Mazda RX-7",
+   "usa": "Tesla Model Y",
+   "euro": "Lotus Elise",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Volkswagen Polo",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "231": {
+   "all": "BMW X5",
+   "super": "Lamborghini Diablo",
+   "jdm": "Toyota MR2",
+   "usa": "Jeep Wrangler",
+   "euro": "Bugatti Veyron",
+   "offroad": "Kia Sportage",
+   "classic": "Toyota Supra",
+   "ev": "Tesla Model X"
+  },
+  "232": {
+   "all": "Lexus ES",
+   "super": "Ferrari Enzo",
+   "jdm": "Nissan Patrol",
+   "usa": "Ford Explorer",
+   "euro": "Volkswagen Beetle",
+   "offroad": "Hummer H1",
+   "classic": "Nissan Sunny",
+   "ev": "Porsche Taycan"
+  },
+  "233": {
+   "all": "Aston Martin DB5",
+   "super": "Lotus Esprit",
+   "jdm": "Nissan Altima",
+   "usa": "Chevrolet Camaro",
+   "euro": "Ferrari Enzo",
+   "offroad": "Suzuki Jimny",
+   "classic": "Fiat 500",
+   "ev": "Volkswagen ID.4"
+  },
+  "234": {
+   "all": "Audi Q5",
+   "super": "McLaren P1",
+   "jdm": "Nissan Juke",
+   "usa": "Toyota Tacoma",
+   "euro": "Lotus Esprit",
+   "offroad": "Toyota Hilux",
+   "classic": "Nissan Patrol",
+   "ev": "Tesla Cybertruck"
+  },
+  "235": {
+   "all": "Toyota MR2",
+   "super": "Audi R8",
+   "jdm": "Honda Accord",
+   "usa": "Dodge Charger",
+   "euro": "McLaren F1",
+   "offroad": "Cadillac Escalade",
+   "classic": "Porsche 911",
+   "ev": "Tesla Model Y"
+  },
+  "236": {
+   "all": "Porsche Panamera",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Ford Fiesta",
+   "euro": "Rolls-Royce Ghost",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "237": {
+   "all": "Rolls-Royce Ghost",
+   "super": "Lamborghini Miura",
+   "jdm": "Honda CR-V",
+   "usa": "Dodge Viper",
+   "euro": "Lamborghini Gallardo",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Honda Civic",
+   "ev": "BMW i3"
+  },
+  "238": {
+   "all": "Kia Sportage",
+   "super": "Lamborghini Aventador",
+   "jdm": "Subaru Impreza",
+   "usa": "Ford Bronco",
+   "euro": "BMW M3",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Chevrolet Suburban",
+   "ev": "Rivian R1T"
+  },
+  "239": {
+   "all": "Porsche Cayenne",
+   "super": "Lamborghini Huracan",
+   "jdm": "Subaru Forester",
+   "usa": "Ford F-150",
+   "euro": "Audi Q7",
+   "offroad": "Rivian R1T",
+   "classic": "Toyota Celica",
+   "ev": "Nissan Leaf"
+  },
+  "240": {
+   "all": "Toyota Tacoma",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Dodge Challenger",
+   "euro": "Mercedes-Benz SLS AMG",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Lucid Air"
+  },
+  "241": {
+   "all": "Lamborghini Diablo",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota Hilux",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "BMW 5 Series",
+   "offroad": "Honda CR-V",
+   "classic": "Chevrolet Corvette",
+   "ev": "BYD Seal"
+  },
+  "242": {
+   "all": "Mitsubishi Pajero",
+   "super": "Ford GT",
+   "jdm": "Nissan GT-R",
+   "usa": "Chevrolet Suburban",
+   "euro": "Peugeot 205",
+   "offroad": "Ford Bronco",
+   "classic": "Volkswagen Beetle",
+   "ev": "GMC Hummer EV"
+  },
+  "243": {
+   "all": "Hyundai Ioniq 5",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Nissan 370Z",
+   "usa": "DeLorean DMC-12",
+   "euro": "Porsche 911",
+   "offroad": "Suzuki Vitara",
+   "classic": "Lamborghini Miura",
+   "ev": "BYD Dolphin"
+  },
+  "244": {
+   "all": "Lexus LX",
+   "super": "Ferrari F40",
+   "jdm": "Lexus ES",
+   "usa": "Tesla Model X",
+   "euro": "Rolls-Royce Phantom",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Citroen DS",
+   "ev": "Kia EV6"
+  },
+  "245": {
+   "all": "DeLorean DMC-12",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Suzuki Jimny",
+   "usa": "Rivian R1T",
+   "euro": "Mercedes-Benz S-Class",
+   "offroad": "Tesla Model Y",
+   "classic": "Dodge Charger",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "246": {
+   "all": "Fiat Panda",
+   "super": "Nissan GT-R",
+   "jdm": "Suzuki Vitara",
+   "usa": "Lucid Air",
+   "euro": "Mercedes-Benz AMG GT",
+   "offroad": "BYD Atto 3",
+   "classic": "Volvo 240",
+   "ev": "Tesla Model X"
+  },
+  "247": {
+   "all": "Lamborghini Aventador",
+   "super": "Lamborghini Urus",
+   "jdm": "Mazda RX-7",
+   "usa": "Chevrolet Silverado",
+   "euro": "Volkswagen ID.4",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "Ford F-150",
+   "ev": "Tesla Model S"
+  },
+  "248": {
+   "all": "Hyundai Santa Fe",
+   "super": "Lotus Esprit",
+   "jdm": "Toyota RAV4",
+   "usa": "Tesla Model Y",
+   "euro": "Fiat Panda",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Suzuki Jimny",
+   "ev": "BYD Atto 3"
+  },
+  "249": {
+   "all": "Chevrolet Suburban",
+   "super": "Lamborghini Diablo",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Ford Explorer",
+   "euro": "Bentley Continental GT",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Dodge Challenger",
+   "ev": "Porsche Taycan"
+  },
+  "250": {
+   "all": "BMW i8",
+   "super": "Audi R8",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Tesla Cybertruck",
+   "euro": "Porsche Cayenne",
+   "offroad": "Nissan Patrol",
+   "classic": "Volkswagen Golf",
+   "ev": "Volkswagen ID.4"
+  },
+  "251": {
+   "all": "Hyundai Sonata",
+   "super": "Bugatti Veyron",
+   "jdm": "Honda NSX",
+   "usa": "Dodge Charger",
+   "euro": "Saab 900",
+   "offroad": "Hyundai Tucson",
+   "classic": "Jaguar E-Type",
+   "ev": "Tesla Cybertruck"
+  },
+  "252": {
+   "all": "Chevrolet Corvette",
+   "super": "McLaren F1",
+   "jdm": "Lexus LX",
+   "usa": "Ford Focus",
+   "euro": "Lamborghini Urus",
+   "offroad": "Ford Explorer",
+   "classic": "Toyota Corolla",
+   "ev": "Tesla Model 3"
+  },
+  "253": {
+   "all": "Peugeot 205",
+   "super": "Lamborghini Aventador",
+   "jdm": "Toyota Yaris",
+   "usa": "Cadillac Escalade",
+   "euro": "Audi TT",
+   "offroad": "BMW X5",
+   "classic": "Lotus Esprit",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "254": {
+   "all": "Land Rover Evoque",
+   "super": "BMW i8",
+   "jdm": "Nissan Juke",
+   "usa": "GMC Hummer EV",
+   "euro": "Audi Q5",
+   "offroad": "Tesla Cybertruck",
+   "classic": "Ford Bronco",
+   "ev": "Tesla Model Y"
+  },
+  "255": {
+   "all": "Volkswagen Beetle",
+   "super": "Lamborghini Miura",
+   "jdm": "Nissan Sunny",
+   "usa": "Dodge Durango",
+   "euro": "Maserati GranTurismo",
+   "offroad": "Land Rover Evoque",
+   "classic": "Citroen 2CV",
+   "ev": "BMW i3"
+  },
+  "256": {
+   "all": "Hyundai Accent",
+   "super": "Pagani Zonda",
+   "jdm": "Toyota Celica",
+   "usa": "Dodge Viper",
+   "euro": "BMW X5",
+   "offroad": "Ford F-150",
+   "classic": "Saab 900",
+   "ev": "Nissan Leaf"
+  },
+  "257": {
+   "all": "Ferrari F40",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Honda Civic",
+   "usa": "Ford Fiesta",
+   "euro": "Audi R8",
+   "offroad": "Hummer H1",
+   "classic": "BMW 7 Series",
+   "ev": "BYD Seal"
+  },
+  "258": {
+   "all": "Ford Bronco",
+   "super": "Ferrari Testarossa",
+   "jdm": "Toyota Supra",
+   "usa": "Tesla Model S",
+   "euro": "Pagani Zonda",
+   "offroad": "Dodge Durango",
+   "classic": "Mini Cooper",
+   "ev": "Rivian R1T"
+  },
+  "259": {
+   "all": "Ferrari Enzo",
+   "super": "Lancia Stratos",
+   "jdm": "Nissan Leaf",
+   "usa": "Chevrolet Suburban",
+   "euro": "BMW i3",
+   "offroad": "Lamborghini Urus",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Lucid Air"
+  },
+  "260": {
+   "all": "Porsche Boxster",
+   "super": "Ferrari Enzo",
+   "jdm": "Nissan Patrol",
+   "usa": "Dodge Challenger",
+   "euro": "BMW 3 Series",
+   "offroad": "Land Rover Range Rover",
+   "classic": "BMW 5 Series",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "261": {
+   "all": "Toyota RAV4",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Toyota Corolla",
+   "usa": "Hummer H1",
+   "euro": "Porsche Panamera",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Honda Accord",
+   "ev": "GMC Hummer EV"
+  },
+  "262": {
+   "all": "Nissan Juke",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Toyota Prius",
+   "usa": "Tesla Model X",
+   "euro": "Ferrari 458 Italia",
+   "offroad": "Kia Sportage",
+   "classic": "Ford Mustang",
+   "ev": "Tesla Model X"
+  },
+  "263": {
+   "all": "Ferrari LaFerrari",
+   "super": "McLaren 720S",
+   "jdm": "Nissan Altima",
+   "usa": "Chevrolet Camaro",
+   "euro": "Audi A4",
+   "offroad": "GMC Hummer EV",
+   "classic": "Mazda RX-7",
+   "ev": "Kia EV6"
+  },
+  "264": {
+   "all": "BMW 3 Series",
+   "super": "Dodge Viper",
+   "jdm": "Toyota MR2",
+   "usa": "Ford Mustang",
+   "euro": "Land Rover Evoque",
+   "offroad": "Kia EV6",
+   "classic": "Ford Fiesta",
+   "ev": "BYD Dolphin"
+  },
+  "265": {
+   "all": "Cadillac Escalade",
+   "super": "McLaren P1",
+   "jdm": "Mazda MX-5",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Volvo 240",
+   "offroad": "Audi Q7",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model S"
+  },
+  "266": {
+   "all": "Jaguar F-Type",
+   "super": "Honda NSX",
+   "jdm": "Honda S2000",
+   "usa": "Chevrolet Corvette",
+   "euro": "Jaguar F-Type",
+   "offroad": "Toyota RAV4",
+   "classic": "Land Rover Range Rover",
+   "ev": "Tesla Cybertruck"
+  },
+  "267": {
+   "all": "Mercedes-Benz E-Class",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota Camry",
+   "usa": "Rivian R1T",
+   "euro": "Land Rover Range Rover",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Toyota Land Cruiser",
+   "ev": "BYD Atto 3"
+  },
+  "268": {
+   "all": "Genesis G80",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "McLaren P1",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Porsche Taycan"
+  },
+  "269": {
+   "all": "Fiat 500",
+   "super": "Ferrari F40",
+   "jdm": "Subaru Impreza",
+   "usa": "Tesla Model 3",
+   "euro": "Mercedes-Benz 300 SL",
+   "offroad": "Jeep Wrangler",
+   "classic": "Volkswagen Passat",
+   "ev": "Volkswagen ID.4"
+  },
+  "270": {
+   "all": "Audi R8",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Suzuki Vitara",
+   "usa": "Ford F-150",
+   "euro": "Jaguar E-Type",
+   "offroad": "Porsche Cayenne",
+   "classic": "Volkswagen Transporter",
+   "ev": "Tesla Model 3"
+  },
+  "271": {
+   "all": "Lancia Stratos",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Honda NSX",
+   "usa": "Lucid Air",
+   "euro": "Audi A3",
+   "offroad": "Nissan Juke",
+   "classic": "Jaguar XJ",
+   "ev": "BMW i3"
+  },
+  "272": {
+   "all": "BMW M3",
+   "super": "Bugatti Chiron",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Jeep Wrangler",
+   "euro": "Citroen DS",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "Tesla Model Y"
+  },
+  "273": {
+   "all": "Hummer H1",
+   "super": "Ferrari Testarossa",
+   "jdm": "Suzuki Jimny",
+   "usa": "Toyota Tacoma",
+   "euro": "Mercedes-Benz E-Class",
+   "offroad": "Subaru Forester",
+   "classic": "Toyota Hilux",
+   "ev": "Nissan Leaf"
+  },
+  "274": {
+   "all": "Suzuki Jimny",
+   "super": "Bugatti Veyron",
+   "jdm": "Toyota Hilux",
+   "usa": "Ford GT",
+   "euro": "Mercedes-Benz C-Class",
+   "offroad": "Tesla Model X",
+   "classic": "Aston Martin DB5",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "275": {
+   "all": "Rolls-Royce Cullinan",
+   "super": "Lamborghini Miura",
+   "jdm": "Nissan 370Z",
+   "usa": "Ford Bronco",
+   "euro": "Fiat 500",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "BMW 3 Series",
+   "ev": "Rivian R1T"
+  },
+  "276": {
+   "all": "Ferrari Testarossa",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Nissan Sunny",
+   "usa": "DeLorean DMC-12",
+   "euro": "Ferrari Testarossa",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Chevrolet Camaro",
+   "ev": "GMC Hummer EV"
+  },
+  "277": {
+   "all": "Jaguar XJ",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Lexus ES",
+   "usa": "Dodge Viper",
+   "euro": "Lamborghini Diablo",
+   "offroad": "Audi Q5",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "BYD Seal"
+  },
+  "278": {
+   "all": "Lamborghini Miura",
+   "super": "Ferrari Enzo",
+   "jdm": "Nissan Patrol",
+   "usa": "Chevrolet Silverado",
+   "euro": "Lamborghini Aventador",
+   "offroad": "Volvo XC90",
+   "classic": "Ford F-150",
+   "ev": "Tesla Model X"
+  },
+  "279": {
+   "all": "McLaren P1",
+   "super": "Audi R8",
+   "jdm": "Nissan Leaf",
+   "usa": "Tesla Model X",
+   "euro": "Volkswagen Tiguan",
+   "offroad": "Kia Sorento",
+   "classic": "Suzuki Jimny",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "280": {
+   "all": "Honda S2000",
+   "super": "Lamborghini Aventador",
+   "jdm": "Toyota Prius",
+   "usa": "Tesla Model Y",
+   "euro": "Porsche 918 Spyder",
+   "offroad": "Lexus LX",
+   "classic": "Lamborghini Miura",
+   "ev": "Lucid Air"
+  },
+  "281": {
+   "all": "Mercedes-Benz C-Class",
+   "super": "Dodge Viper",
+   "jdm": "Lexus LX",
+   "usa": "Ford Focus",
+   "euro": "Rolls-Royce Ghost",
+   "offroad": "Toyota Tacoma",
+   "classic": "Toyota Celica",
+   "ev": "Kia EV6"
+  },
+  "282": {
+   "all": "Lucid Air",
+   "super": "Nissan GT-R",
+   "jdm": "Honda Accord",
+   "usa": "Chevrolet Camaro",
+   "euro": "Porsche Boxster",
+   "offroad": "Hyundai Tucson",
+   "classic": "Volvo 240",
+   "ev": "BYD Dolphin"
+  },
+  "283": {
+   "all": "Mercedes-Benz G-Class",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota Celica",
+   "usa": "Chevrolet Suburban",
+   "euro": "Volkswagen Transporter",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Dodge Charger",
+   "ev": "Porsche Taycan"
+  },
+  "284": {
+   "all": "Ford Fiesta",
+   "super": "Lamborghini Urus",
+   "jdm": "Toyota Yaris",
+   "usa": "Dodge Challenger",
+   "euro": "Rolls-Royce Phantom",
+   "offroad": "Land Rover Evoque",
+   "classic": "Porsche 911",
+   "ev": "BYD Atto 3"
+  },
+  "285": {
+   "all": "Mercedes-Benz S-Class",
+   "super": "McLaren F1",
+   "jdm": "Nissan GT-R",
+   "usa": "Ford Mustang",
+   "euro": "Lamborghini Gallardo",
+   "offroad": "Ford Bronco",
+   "classic": "Dodge Challenger",
+   "ev": "Tesla Cybertruck"
+  },
+  "286": {
+   "all": "Subaru Impreza",
+   "super": "McLaren 720S",
+   "jdm": "Mazda MX-5",
+   "usa": "Ford Explorer",
+   "euro": "Jaguar XJ",
+   "offroad": "Tesla Cybertruck",
+   "classic": "Volkswagen Golf",
+   "ev": "Tesla Model 3"
+  },
+  "287": {
+   "all": "Ford Mustang Mach-E",
+   "super": "McLaren P1",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Rivian R1T",
+   "euro": "Volvo XC90",
+   "offroad": "Honda CR-V",
+   "classic": "Ford Mustang",
+   "ev": "Volkswagen ID.4"
+  },
+  "288": {
+   "all": "Chevrolet Camaro",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Nissan Juke",
+   "usa": "Lucid Air",
+   "euro": "Lamborghini Miura",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Fiat 500",
+   "ev": "Tesla Model S"
+  },
+  "289": {
+   "all": "Audi TT",
+   "super": "BMW i8",
+   "jdm": "Toyota Corolla",
+   "usa": "Tesla Model S",
+   "euro": "Fiat Panda",
+   "offroad": "Dodge Durango",
+   "classic": "Nissan Sunny",
+   "ev": "Nissan Leaf"
+  },
+  "290": {
+   "all": "McLaren 720S",
+   "super": "Lamborghini Diablo",
+   "jdm": "Toyota MR2",
+   "usa": "Dodge Charger",
+   "euro": "Lotus Esprit",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Volkswagen Polo",
+   "ev": "Rivian R1T"
+  },
+  "291": {
+   "all": "Nissan Altima",
+   "super": "Pagani Zonda",
+   "jdm": "Subaru Forester",
+   "usa": "Hummer H1",
+   "euro": "Alfa Romeo Giulia",
+   "offroad": "Suzuki Jimny",
+   "classic": "Mazda RX-7",
+   "ev": "GMC Hummer EV"
+  },
+  "292": {
+   "all": "Nissan Leaf",
+   "super": "Lancia Stratos",
+   "jdm": "Nissan Altima",
+   "usa": "Dodge Durango",
+   "euro": "Mercedes-Benz S-Class",
+   "offroad": "Cadillac Escalade",
+   "classic": "Toyota Land Cruiser",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "293": {
+   "all": "Kia Picanto",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Mazda RX-7",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Porsche Taycan",
+   "offroad": "Nissan Patrol",
+   "classic": "Ford Fiesta",
+   "ev": "Tesla Model Y"
+  },
+  "294": {
+   "all": "Rivian R1T",
+   "super": "Lamborghini Huracan",
+   "jdm": "Honda Civic",
+   "usa": "Cadillac Escalade",
+   "euro": "Volkswagen ID.4",
+   "offroad": "Rivian R1T",
+   "classic": "Mini Cooper",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "295": {
+   "all": "McLaren F1",
+   "super": "Lotus Esprit",
+   "jdm": "Honda S2000",
+   "usa": "Chevrolet Corvette",
+   "euro": "Lamborghini Huracan",
+   "offroad": "Tesla Model Y",
+   "classic": "Toyota Supra",
+   "ev": "BMW i3"
+  },
+  "296": {
+   "all": "Dodge Challenger",
+   "super": "Ford GT",
+   "jdm": "Toyota Camry",
+   "usa": "Ford F-150",
+   "euro": "Peugeot 208",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Volkswagen Beetle",
+   "ev": "BYD Seal"
+  },
+  "297": {
+   "all": "Toyota Corolla",
+   "super": "Honda NSX",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Ford Bronco",
+   "euro": "Mercedes-Benz SLS AMG",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "BMW 7 Series",
+   "ev": "Kia EV6"
+  },
+  "298": {
+   "all": "Lamborghini Huracan",
+   "super": "Audi R8",
+   "jdm": "Honda CR-V",
+   "usa": "Ford Fiesta",
+   "euro": "Volkswagen Beetle",
+   "offroad": "Toyota Hilux",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model X"
+  },
+  "299": {
+   "all": "Volkswagen Tiguan",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Toyota RAV4",
+   "usa": "Tesla Cybertruck",
+   "euro": "Porsche Cayenne",
+   "offroad": "Audi Q7",
+   "classic": "Lamborghini Countach",
+   "ev": "BYD Atto 3"
+  },
+  "300": {
+   "all": "Volvo 240",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Toyota Supra",
+   "usa": "Toyota Tacoma",
+   "euro": "Peugeot 205",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Land Rover Range Rover",
+   "ev": "Tesla Cybertruck"
+  },
+  "301": {
+   "all": "Mazda RX-7",
+   "super": "Ferrari Enzo",
+   "jdm": "Toyota Yaris",
+   "usa": "Ford GT",
+   "euro": "Ferrari Enzo",
+   "offroad": "Lamborghini Urus",
+   "classic": "BMW 5 Series",
+   "ev": "Porsche Taycan"
+  },
+  "302": {
+   "all": "Hyundai Tucson",
+   "super": "Lamborghini Miura",
+   "jdm": "Suzuki Jimny",
+   "usa": "GMC Hummer EV",
+   "euro": "Maserati GranTurismo",
+   "offroad": "Land Rover Range Rover",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Lucid Air"
+  },
+  "303": {
+   "all": "Toyota Prius",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Suzuki Vitara",
+   "usa": "Jeep Wrangler",
+   "euro": "BMW 5 Series",
+   "offroad": "Nissan Juke",
+   "classic": "Jaguar E-Type",
+   "ev": "Volkswagen ID.4"
+  },
+  "304": {
+   "all": "Citroen DS",
+   "super": "Ferrari Testarossa",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "BMW X5",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Lotus Esprit",
+   "ev": "Tesla Model S"
+  },
+  "305": {
+   "all": "Dodge Durango",
+   "super": "Nissan GT-R",
+   "jdm": "Nissan Sunny",
+   "usa": "DeLorean DMC-12",
+   "euro": "Renault Clio",
+   "offroad": "Suzuki Vitara",
+   "classic": "Chevrolet Camaro",
+   "ev": "Tesla Model 3"
+  },
+  "306": {
+   "all": "Honda NSX",
+   "super": "Ferrari F40",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Tesla Model 3",
+   "euro": "McLaren F1",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "Saab 900",
+   "ev": "BYD Dolphin"
+  },
+  "307": {
+   "all": "Citroen 2CV",
+   "super": "Lamborghini Aventador",
+   "jdm": "Subaru Impreza",
+   "usa": "Ford Explorer",
+   "euro": "Lotus Elise",
+   "offroad": "BMW X5",
+   "classic": "Toyota Corolla",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "308": {
+   "all": "Honda CR-V",
+   "super": "Lamborghini Countach",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Tesla Model S",
+   "euro": "Aston Martin DB11",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Citroen 2CV",
+   "ev": "GMC Hummer EV"
+  },
+  "309": {
+   "all": "Mazda MX-5",
+   "super": "Lamborghini Urus",
+   "jdm": "Subaru Forester",
+   "usa": "Dodge Charger",
+   "euro": "Aston Martin DB5",
+   "offroad": "Hummer H1",
+   "classic": "Toyota Hilux",
+   "ev": "Rivian R1T"
+  },
+  "310": {
+   "all": "BMW 5 Series",
+   "super": "Bugatti Veyron",
+   "jdm": "Toyota MR2",
+   "usa": "Chevrolet Camaro",
+   "euro": "Bugatti Veyron",
+   "offroad": "BYD Atto 3",
+   "classic": "Aston Martin DB5",
+   "ev": "Tesla Model Y"
+  },
+  "311": {
+   "all": "Mitsubishi Lancer Evolution",
+   "super": "Lancia Stratos",
+   "jdm": "Nissan Altima",
+   "usa": "Tesla Model Y",
+   "euro": "Audi Q5",
+   "offroad": "Toyota Tacoma",
+   "classic": "Volkswagen Passat",
+   "ev": "BMW i3"
+  },
+  "312": {
+   "all": "Lotus Esprit",
+   "super": "BMW i8",
+   "jdm": "Lexus LX",
+   "usa": "Ford Focus",
+   "euro": "Citroen 2CV",
+   "offroad": "Kia Sorento",
+   "classic": "Chevrolet Corvette",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "313": {
+   "all": "Honda Accord",
+   "super": "Dodge Viper",
+   "jdm": "Mazda RX-7",
+   "usa": "Ford Bronco",
+   "euro": "McLaren 720S",
+   "offroad": "Ford F-150",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Tesla Model X"
+  },
+  "314": {
+   "all": "Toyota Camry",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Dodge Durango",
+   "euro": "BMW 3 Series",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Jaguar XJ",
+   "ev": "BYD Seal"
+  },
+  "315": {
+   "all": "Volkswagen Golf",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Nissan Patrol",
+   "usa": "Tesla Model X",
+   "euro": "Pagani Zonda",
+   "offroad": "Jeep Wrangler",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "Tesla Cybertruck"
+  },
+  "316": {
+   "all": "Ford Focus",
+   "super": "McLaren P1",
+   "jdm": "Toyota RAV4",
+   "usa": "Ford Mustang",
+   "euro": "Lamborghini Urus",
+   "offroad": "Tesla Model X",
+   "classic": "Volkswagen Transporter",
+   "ev": "Porsche Taycan"
+  },
+  "317": {
+   "all": "BMW i3",
+   "super": "McLaren 720S",
+   "jdm": "Honda S2000",
+   "usa": "Dodge Viper",
+   "euro": "Bentley Continental GT",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Honda Accord",
+   "ev": "Nissan Leaf"
+  },
+  "318": {
+   "all": "Pagani Zonda",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Lexus ES",
+   "usa": "GMC Hummer EV",
+   "euro": "Ferrari 458 Italia",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Citroen DS",
+   "ev": "Volkswagen ID.4"
+  },
+  "319": {
+   "all": "Toyota FJ Cruiser",
+   "super": "Honda NSX",
+   "jdm": "Honda CR-V",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "McLaren P1",
+   "offroad": "Toyota RAV4",
+   "classic": "Chevrolet Suburban",
+   "ev": "BYD Atto 3"
+  },
+  "320": {
+   "all": "Audi A3",
+   "super": "Lamborghini Huracan",
+   "jdm": "Toyota Prius",
+   "usa": "Toyota Tacoma",
+   "euro": "Audi Q7",
+   "offroad": "Volvo XC90",
+   "classic": "Nissan Patrol",
+   "ev": "Lucid Air"
+  },
+  "321": {
+   "all": "Suzuki Vitara",
+   "super": "Ford GT",
+   "jdm": "Nissan Leaf",
+   "usa": "Jeep Wrangler",
+   "euro": "Volkswagen Passat",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Ford Bronco",
+   "ev": "BYD Dolphin"
+  },
+  "322": {
+   "all": "Jaguar E-Type",
+   "super": "McLaren F1",
+   "jdm": "Nissan GT-R",
+   "usa": "Chevrolet Suburban",
+   "euro": "Volkswagen Golf",
+   "offroad": "GMC Hummer EV",
+   "classic": "Honda Civic",
+   "ev": "Tesla Model 3"
+  },
+  "323": {
+   "all": "Jeep Wrangler",
+   "super": "Lamborghini Diablo",
+   "jdm": "Toyota Celica",
+   "usa": "Chevrolet Corvette",
+   "euro": "Ferrari F40",
+   "offroad": "Kia EV6",
+   "classic": "BMW 3 Series",
+   "ev": "Tesla Model S"
+  },
+  "324": {
+   "all": "Subaru Forester",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Toyota Camry",
+   "usa": "Ford GT",
+   "euro": "Land Rover Range Rover",
+   "offroad": "Porsche Cayenne",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "Kia EV6"
+  },
+  "325": {
+   "all": "Rolls-Royce Phantom",
+   "super": "Lotus Esprit",
+   "jdm": "Mazda MX-5",
+   "usa": "Cadillac Escalade",
+   "euro": "Audi TT",
+   "offroad": "Ford Explorer",
+   "classic": "Volvo 240",
+   "ev": "GMC Hummer EV"
+  },
+  "326": {
+   "all": "Tesla Model S",
+   "super": "Pagani Zonda",
+   "jdm": "Honda NSX",
+   "usa": "Rivian R1T",
+   "euro": "BMW M3",
+   "offroad": "Audi Q5",
+   "classic": "Lancia Stratos",
+   "ev": "Rivian R1T"
+  },
+  "327": {
+   "all": "BMW 7 Series",
+   "super": "Bugatti Veyron",
+   "jdm": "Toyota Hilux",
+   "usa": "Tesla Model 3",
+   "euro": "Ferrari LaFerrari",
+   "offroad": "Subaru Forester",
+   "classic": "Dodge Challenger",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "328": {
+   "all": "Chevrolet Silverado",
+   "super": "Lamborghini Miura",
+   "jdm": "Toyota Corolla",
+   "usa": "Ford Fiesta",
+   "euro": "Lamborghini Countach",
+   "offroad": "Lexus LX",
+   "classic": "Lamborghini Countach",
+   "ev": "Tesla Model Y"
+  },
+  "329": {
+   "all": "GMC Hummer EV",
+   "super": "Ferrari F40",
+   "jdm": "Nissan 370Z",
+   "usa": "Hummer H1",
+   "euro": "Bugatti Chiron",
+   "offroad": "Kia Sportage",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "330": {
+   "all": "Volkswagen ID.4",
+   "super": "Ferrari Testarossa",
+   "jdm": "Nissan Juke",
+   "usa": "Ford F-150",
+   "euro": "Lancia Stratos",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "BMW 5 Series",
+   "ev": "BMW i3"
+  },
+  "331": {
+   "all": "Tesla Model 3",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Toyota Supra",
+   "usa": "Chevrolet Silverado",
+   "euro": "Mini Cooper",
+   "offroad": "Toyota Hilux",
+   "classic": "Lotus Esprit",
+   "ev": "Porsche Taycan"
+  },
+  "332": {
+   "all": "Nissan GT-R",
+   "super": "McLaren 720S",
+   "jdm": "Honda Accord",
+   "usa": "Dodge Challenger",
+   "euro": "Jaguar F-Type",
+   "offroad": "Tesla Model Y",
+   "classic": "Lamborghini Miura",
+   "ev": "Tesla Cybertruck"
+  },
+  "333": {
+   "all": "Volkswagen Passat",
+   "super": "Bugatti Chiron",
+   "jdm": "Honda Civic",
+   "usa": "Lucid Air",
+   "euro": "Audi A4",
+   "offroad": "Land Rover Range Rover",
+   "classic": "Toyota Supra",
+   "ev": "Volkswagen ID.4"
+  },
+  "334": {
+   "all": "Alfa Romeo Giulia",
+   "super": "BMW i8",
+   "jdm": "Nissan Altima",
+   "usa": "Tesla Cybertruck",
+   "euro": "Mercedes-Benz G-Class",
+   "offroad": "Cadillac Escalade",
+   "classic": "Volkswagen Golf",
+   "ev": "Nissan Leaf"
+  },
+  "335": {
+   "all": "Mercedes-Benz AMG GT",
+   "super": "Lamborghini Urus",
+   "jdm": "Suzuki Jimny",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Audi R8",
+   "offroad": "Suzuki Jimny",
+   "classic": "Mazda RX-7",
+   "ev": "BYD Seal"
+  },
+  "336": {
+   "all": "Nissan Patrol",
+   "super": "Lamborghini Countach",
+   "jdm": "Toyota MR2",
+   "usa": "DeLorean DMC-12",
+   "euro": "Rolls-Royce Cullinan",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Aston Martin DB5",
+   "ev": "BYD Dolphin"
+  },
+  "337": {
+   "all": "Mercedes-Benz 300 SL",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Ford Focus",
+   "euro": "Mercedes-Benz 300 SL",
+   "offroad": "Jeep Grand Cherokee",
+   "classic": "BMW 7 Series",
+   "ev": "BYD Atto 3"
+  },
+  "338": {
+   "all": "Ford Mustang",
+   "super": "Lancia Stratos",
+   "jdm": "Subaru Impreza",
+   "usa": "Tesla Model Y",
+   "euro": "BMW i3",
+   "offroad": "Tesla Cybertruck",
+   "classic": "Toyota Corolla",
+   "ev": "Lucid Air"
+  },
+  "339": {
+   "all": "Lamborghini Countach",
+   "super": "Ferrari Enzo",
+   "jdm": "Nissan Leaf",
+   "usa": "Dodge Durango",
+   "euro": "Porsche 911",
+   "offroad": "Hyundai Santa Fe",
+   "classic": "Ford Fiesta",
+   "ev": "Tesla Model 3"
+  },
+  "340": {
+   "all": "Bugatti Chiron",
+   "super": "Nissan GT-R",
+   "jdm": "Lexus LX",
+   "usa": "Chevrolet Corvette",
+   "euro": "Saab 900",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "Tesla Model X"
+  },
+  "341": {
+   "all": "Volkswagen Transporter",
+   "super": "McLaren P1",
+   "jdm": "Honda CR-V",
+   "usa": "GMC Hummer EV",
+   "euro": "Porsche Panamera",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Tesla Model S"
+  },
+  "342": {
+   "all": "Porsche Taycan",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Lexus ES",
+   "usa": "Ford Explorer",
+   "euro": "Mercedes-Benz AMG GT",
+   "offroad": "Land Rover Evoque",
+   "classic": "Suzuki Jimny",
+   "ev": "Kia EV6"
+  },
+  "343": {
+   "all": "Honda Civic",
+   "super": "Audi R8",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Rivian R1T",
+   "euro": "BMW 7 Series",
+   "offroad": "Nissan Patrol",
+   "classic": "Jaguar E-Type",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "344": {
+   "all": "BYD Atto 3",
+   "super": "Honda NSX",
+   "jdm": "Toyota Celica",
+   "usa": "Jeep Wrangler",
+   "euro": "Land Rover Evoque",
+   "offroad": "Toyota Tacoma",
+   "classic": "Volkswagen Passat",
+   "ev": "Tesla Model Y"
+  },
+  "345": {
+   "all": "Dodge Charger",
+   "super": "Ford GT",
+   "jdm": "Toyota Yaris",
+   "usa": "Chevrolet Suburban",
+   "euro": "Jaguar E-Type",
+   "offroad": "Audi Q7",
+   "classic": "Chevrolet Camaro",
+   "ev": "GMC Hummer EV"
+  },
+  "346": {
+   "all": "Porsche 918 Spyder",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Toyota Corolla",
+   "usa": "Dodge Viper",
+   "euro": "Volkswagen Polo",
+   "offroad": "Honda CR-V",
+   "classic": "Ford Mustang",
+   "ev": "Rivian R1T"
+  },
+  "347": {
+   "all": "Volvo XC90",
+   "super": "Lamborghini Aventador",
+   "jdm": "Honda NSX",
+   "usa": "Ford GT",
+   "euro": "Volvo 240",
+   "offroad": "Suzuki Vitara",
+   "classic": "Mini Cooper",
+   "ev": "Porsche Taycan"
+  },
+  "348": {
+   "all": "Jeep Grand Cherokee",
+   "super": "Lotus Esprit",
+   "jdm": "Nissan Patrol",
+   "usa": "Ford Bronco",
+   "euro": "BMW i8",
+   "offroad": "Kia EV6",
+   "classic": "Honda Civic",
+   "ev": "Tesla Cybertruck"
+  },
+  "349": {
+   "all": "Saab 900",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Mazda RX-7",
+   "usa": "Cadillac Escalade",
+   "euro": "Rolls-Royce Ghost",
+   "offroad": "Tesla Model X",
+   "classic": "Porsche 911",
+   "ev": "Volkswagen ID.4"
+  },
+  "350": {
+   "all": "Rolls-Royce Ghost",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Nissan GT-R",
+   "usa": "Hummer H1",
+   "euro": "Lamborghini Miura",
+   "offroad": "Kia Sorento",
+   "classic": "Chevrolet Suburban",
+   "ev": "Nissan Leaf"
+  },
+  "351": {
+   "all": "Aston Martin DB11",
+   "super": "McLaren F1",
+   "jdm": "Nissan Sunny",
+   "usa": "Dodge Charger",
+   "euro": "Mercedes-Benz SLS AMG",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Ford Bronco",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "352": {
+   "all": "Ford F-150",
+   "super": "Pagani Zonda",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Tesla Cybertruck",
+   "euro": "BMW X5",
+   "offroad": "Ford Bronco",
+   "classic": "Nissan Patrol",
+   "ev": "BYD Dolphin"
+  },
+  "353": {
+   "all": "Hyundai Santa Fe",
+   "super": "Lamborghini Diablo",
+   "jdm": "Toyota Prius",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Bugatti Veyron",
+   "offroad": "Dodge Durango",
+   "classic": "Volkswagen Transporter",
+   "ev": "BYD Seal"
+  },
+  "354": {
+   "all": "Kia EV6",
+   "super": "Lamborghini Huracan",
+   "jdm": "Nissan 370Z",
+   "usa": "Chevrolet Camaro",
+   "euro": "Porsche Cayenne",
+   "offroad": "Volvo XC90",
+   "classic": "Dodge Charger",
+   "ev": "Tesla Model 3"
+  },
+  "355": {
+   "all": "Volkswagen Polo",
+   "super": "Dodge Viper",
+   "jdm": "Honda Civic",
+   "usa": "Lucid Air",
+   "euro": "Volkswagen Tiguan",
+   "offroad": "Rolls-Royce Cullinan",
+   "classic": "BMW 3 Series",
+   "ev": "BMW i3"
+  },
+  "356": {
+   "all": "Volkswagen Beetle",
+   "super": "Lamborghini Miura",
+   "jdm": "Honda S2000",
+   "usa": "Dodge Challenger",
+   "euro": "Citroen 2CV",
+   "offroad": "Toyota FJ Cruiser",
+   "classic": "Honda Accord",
+   "ev": "Lucid Air"
+  },
+  "357": {
+   "all": "Lamborghini Gallardo",
+   "super": "Bugatti Chiron",
+   "jdm": "Toyota Camry",
+   "usa": "Toyota Tacoma",
+   "euro": "Ferrari Enzo",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Land Rover Range Rover",
+   "ev": "BYD Atto 3"
+  },
+  "358": {
+   "all": "BYD Seal",
+   "super": "Bugatti Veyron",
+   "jdm": "Nissan Juke",
+   "usa": "Ford Mustang",
+   "euro": "Porsche Boxster",
+   "offroad": "Porsche Cayenne",
+   "classic": "Citroen 2CV",
+   "ev": "Tesla Model S"
+  },
+  "359": {
+   "all": "Hyundai Elantra",
+   "super": "Lancia Stratos",
+   "jdm": "Toyota Supra",
+   "usa": "Ford Fiesta",
+   "euro": "Fiat 500",
+   "offroad": "Kia Sportage",
+   "classic": "Toyota Land Cruiser",
+   "ev": "Tesla Model X"
+  },
+  "360": {
+   "all": "Porsche 911",
+   "super": "Lamborghini Countach",
+   "jdm": "Mazda MX-5",
+   "usa": "Tesla Model S",
+   "euro": "Mercedes-Benz C-Class",
+   "offroad": "BMW X5",
+   "classic": "Ford F-150",
+   "ev": "Kia EV6"
+  },
+  "361": {
+   "all": "Audi R8",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Toyota RAV4",
+   "usa": "Tesla Model X",
+   "euro": "Lamborghini Huracan",
+   "offroad": "Subaru Forester",
+   "classic": "Citroen DS",
+   "ev": "Tesla Model Y"
+  },
+  "362": {
+   "all": "Bugatti Veyron",
+   "super": "Ferrari Testarossa",
+   "jdm": "Suzuki Vitara",
+   "usa": "Chevrolet Silverado",
+   "euro": "Volkswagen Passat",
+   "offroad": "Rivian R1T",
+   "classic": "Nissan Sunny",
+   "ev": "GMC Hummer EV"
+  },
+  "363": {
+   "all": "Lancia Stratos",
+   "super": "Honda NSX",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Tesla Model 3",
+   "euro": "Lamborghini Gallardo",
+   "offroad": "Volkswagen ID.4",
+   "classic": "Toyota Celica",
+   "ev": "Porsche Taycan"
+  },
+  "364": {
+   "all": "Lamborghini Aventador",
+   "super": "Ferrari F40",
+   "jdm": "Subaru Forester",
+   "usa": "DeLorean DMC-12",
+   "euro": "Porsche Taycan",
+   "offroad": "Nissan Juke",
+   "classic": "Volkswagen Polo",
+   "ev": "Rivian R1T"
+  },
+  "365": {
+   "all": "Fiat 500",
+   "super": "McLaren 720S",
+   "jdm": "Toyota Hilux",
+   "usa": "Ford F-150",
+   "euro": "Audi Q7",
+   "offroad": "Chevrolet Silverado",
+   "classic": "Saab 900",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "366": {
+   "all": "Nissan Sunny",
+   "super": "Nissan GT-R",
+   "jdm": "Honda Accord",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Jaguar XJ",
+   "offroad": "Audi Q5",
+   "classic": "Volkswagen Beetle",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "367": {
+   "all": "Land Rover Range Rover",
+   "super": "BMW i8",
+   "jdm": "Nissan Leaf",
+   "usa": "Chevrolet Corvette",
+   "euro": "Peugeot 205",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Rolls-Royce Phantom",
+   "ev": "BYD Dolphin"
+  },
+  "368": {
+   "all": "Chevrolet Suburban",
+   "super": "Lamborghini Diablo",
+   "jdm": "Honda CR-V",
+   "usa": "Tesla Model Y",
+   "euro": "Lamborghini Diablo",
+   "offroad": "BYD Atto 3",
+   "classic": "Toyota Hilux",
+   "ev": "Nissan Leaf"
+  },
+  "369": {
+   "all": "Mercedes-Benz S-Class",
+   "super": "McLaren F1",
+   "jdm": "Nissan Sunny",
+   "usa": "Ford Bronco",
+   "euro": "Lotus Esprit",
+   "offroad": "Mitsubishi Pajero",
+   "classic": "Jaguar XJ",
+   "ev": "BYD Seal"
+  },
+  "370": {
+   "all": "Nissan Altima",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Nissan Altima",
+   "usa": "Dodge Durango",
+   "euro": "Volkswagen ID.4",
+   "offroad": "Mercedes-Benz G-Class",
+   "classic": "Chevrolet Corvette",
+   "ev": "Tesla Cybertruck"
+  },
+  "371": {
+   "all": "Ferrari Enzo",
+   "super": "Pagani Zonda",
+   "jdm": "Mitsubishi Pajero",
+   "usa": "Ford Focus",
+   "euro": "Volkswagen Beetle",
+   "offroad": "Ford F-150",
+   "classic": "Fiat 500",
+   "ev": "Tesla Model 3"
+  },
+  "372": {
+   "all": "Audi TT",
+   "super": "Lamborghini Urus",
+   "jdm": "Lexus ES",
+   "usa": "Chevrolet Camaro",
+   "euro": "Aston Martin DB5",
+   "offroad": "Jeep Wrangler",
+   "classic": "Mercedes-Benz 300 SL",
+   "ev": "Lucid Air"
+  },
+  "373": {
+   "all": "Bentley Continental GT",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Toyota Celica",
+   "usa": "Toyota Tacoma",
+   "euro": "McLaren F1",
+   "offroad": "GMC Hummer EV",
+   "classic": "Dodge Challenger",
+   "ev": "BMW i3"
+  },
+  "374": {
+   "all": "Land Rover Evoque",
+   "super": "Ferrari Enzo",
+   "jdm": "Lexus LX",
+   "usa": "Jeep Wrangler",
+   "euro": "Pagani Zonda",
+   "offroad": "Lamborghini Urus",
+   "classic": "Volvo 240",
+   "ev": "Volkswagen ID.4"
+  },
+  "375": {
+   "all": "BYD Dolphin",
+   "super": "Ford GT",
+   "jdm": "Toyota Camry",
+   "usa": "Tesla Cybertruck",
+   "euro": "Citroen DS",
+   "offroad": "Hummer H1",
+   "classic": "Mercedes-Benz G-Class",
+   "ev": "Tesla Model S"
+  },
+  "376": {
+   "all": "DeLorean DMC-12",
+   "super": "Dodge Viper",
+   "jdm": "Toyota Supra",
+   "usa": "Dodge Charger",
+   "euro": "Lamborghini Countach",
+   "offroad": "Ford Explorer",
+   "classic": "Lamborghini Countach",
+   "ev": "Tesla Model X"
+  },
+  "377": {
+   "all": "Mitsubishi Pajero",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Honda Civic",
+   "usa": "Dodge Challenger",
+   "euro": "Lamborghini Aventador",
+   "offroad": "Lexus LX",
+   "classic": "Mercedes-Benz S-Class",
+   "ev": "BYD Atto 3"
+  },
+  "378": {
+   "all": "Rivian R1T",
+   "super": "Lotus Esprit",
+   "jdm": "Mazda MX-5",
+   "usa": "Cadillac Escalade",
+   "euro": "Mercedes-Benz S-Class",
+   "offroad": "Hyundai Tucson",
+   "classic": "Toyota Corolla",
+   "ev": "Kia EV6"
+  },
+  "379": {
+   "all": "Ferrari Testarossa",
+   "super": "Lamborghini Aventador",
+   "jdm": "Suzuki Vitara",
+   "usa": "GMC Hummer EV",
+   "euro": "Mini Cooper",
+   "offroad": "Toyota RAV4",
+   "classic": "Dodge Charger",
+   "ev": "GMC Hummer EV"
+  },
+  "380": {
+   "all": "Toyota Hilux",
+   "super": "McLaren P1",
+   "jdm": "Mazda RX-7",
+   "usa": "DeLorean DMC-12",
+   "euro": "Mercedes-Benz G-Class",
+   "offroad": "Tesla Model X",
+   "classic": "Toyota Supra",
+   "ev": "Tesla Model Y"
+  },
+  "381": {
+   "all": "Lotus Elise",
+   "super": "Audi R8",
+   "jdm": "Subaru Forester",
+   "usa": "Tesla Model 3",
+   "euro": "Audi A3",
+   "offroad": "Kia EV6",
+   "classic": "Mini Cooper",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "382": {
+   "all": "Aston Martin DB5",
+   "super": "Lamborghini Huracan",
+   "jdm": "Nissan Juke",
+   "usa": "Ford Explorer",
+   "euro": "Lancia Stratos",
+   "offroad": "Audi Q7",
+   "classic": "Volkswagen Transporter",
+   "ev": "Porsche Taycan"
+  },
+  "383": {
+   "all": "Honda S2000",
+   "super": "Mercedes-Benz AMG GT",
+   "jdm": "Toyota Prius",
+   "usa": "Jeep Grand Cherokee",
+   "euro": "Lamborghini Urus",
+   "offroad": "Nissan Patrol",
+   "classic": "Nissan Patrol",
+   "ev": "Hyundai Ioniq 5"
+  },
+  "384": {
+   "all": "Ford Fiesta",
+   "super": "Ferrari LaFerrari",
+   "jdm": "Nissan GT-R",
+   "usa": "Tesla Model X",
+   "euro": "Saab 900",
+   "offroad": "Porsche Cayenne",
+   "classic": "Suzuki Jimny",
+   "ev": "BYD Seal"
+  },
+  "385": {
+   "all": "Peugeot 205",
+   "super": "McLaren 720S",
+   "jdm": "Honda Accord",
+   "usa": "Rivian R1T",
+   "euro": "Aston Martin DB11",
+   "offroad": "Toyota Tacoma",
+   "classic": "Land Rover Range Rover",
+   "ev": "Rivian R1T"
+  },
+  "386": {
+   "all": "Chevrolet Camaro",
+   "super": "Lancia Stratos",
+   "jdm": "Mitsubishi Lancer Evolution",
+   "usa": "Ford GT",
+   "euro": "Bentley Continental GT",
+   "offroad": "Ford Mustang Mach-E",
+   "classic": "Volkswagen Passat",
+   "ev": "Tesla Cybertruck"
+  },
+  "387": {
+   "all": "Jaguar XJ",
+   "super": "Bugatti Veyron",
+   "jdm": "Nissan Patrol",
+   "usa": "Tesla Model S",
+   "euro": "BMW 5 Series",
+   "offroad": "Subaru Forester",
+   "classic": "Honda Civic",
+   "ev": "Tesla Model 3"
+  },
+  "388": {
+   "all": "Nissan 370Z",
+   "super": "Mercedes-Benz SLS AMG",
+   "jdm": "Honda NSX",
+   "usa": "Dodge Viper",
+   "euro": "Ferrari LaFerrari",
+   "offroad": "Hyundai Ioniq 5",
+   "classic": "BMW 5 Series",
+   "ev": "BYD Dolphin"
+  },
+  "389": {
+   "all": "Renault Clio",
+   "super": "Nissan GT-R",
+   "jdm": "Toyota MR2",
+   "usa": "Ford F-150",
+   "euro": "Ferrari Testarossa",
+   "offroad": "Toyota Land Cruiser",
+   "classic": "Chevrolet Suburban",
+   "ev": "Volkswagen ID.4"
+  },
+  "390": {
+   "all": "Mini Cooper",
+   "super": "McLaren F1",
+   "jdm": "Honda S2000",
+   "usa": "Chevrolet Silverado",
+   "euro": "McLaren 720S",
+   "offroad": "Land Rover Evoque",
+   "classic": "Alfa Romeo Giulia",
+   "ev": "Lucid Air"
+  },
+  "391": {
+   "all": "Nissan Leaf",
+   "super": "Ferrari 458 Italia",
+   "jdm": "Toyota FJ Cruiser",
+   "usa": "Lucid Air",
+   "euro": "Volkswagen Transporter",
+   "offroad": "Volkswagen Tiguan",
+   "classic": "Aston Martin DB5",
+   "ev": "BMW i3"
+  },
+  "392": {
+   "all": "Dodge Viper",
+   "super": "Bugatti Chiron",
+   "jdm": "Suzuki Jimny",
+   "usa": "Ford Mustang Mach-E",
+   "euro": "Fiat Panda",
+   "offroad": "BMW X5",
+   "classic": "Lancia Stratos",
+   "ev": "Tesla Model X"
+  },
+  "393": {
+   "all": "Honda CR-V",
+   "super": "Ferrari Testarossa",
+   "jdm": "Toyota Hilux",
+   "usa": "Ford Mustang",
+   "euro": "Ferrari 458 Italia",
+   "offroad": "Volkswagen Transporter",
+   "classic": "Nissan Sunny",
+   "ev": "BYD Atto 3"
+  },
+  "394": {
+   "all": "Lotus Esprit",
+   "super": "Lamborghini Countach",
+   "jdm": "Subaru Impreza",
+   "usa": "Chevrolet Suburban",
+   "euro": "Alfa Romeo Giulia",
+   "offroad": "Ford Bronco",
+   "classic": "Citroen 2CV",
+   "ev": "Tesla Model S"
+  },
+  "395": {
+   "all": "Mazda MX-5",
+   "super": "Porsche 918 Spyder",
+   "jdm": "Toyota Corolla",
+   "usa": "Ford Fiesta",
+   "euro": "Volkswagen Golf",
+   "offroad": "Kia Sorento",
+   "classic": "Volkswagen Beetle",
+   "ev": "Kia EV6"
+  },
+  "396": {
+   "all": "Lamborghini Urus",
+   "super": "Lamborghini Diablo",
+   "jdm": "Toyota Land Cruiser",
+   "usa": "Hummer H1",
+   "euro": "McLaren P1",
+   "offroad": "Chevrolet Suburban",
+   "classic": "Saab 900",
+   "ev": "Nissan Leaf"
+  },
+  "397": {
+   "all": "McLaren 720S",
+   "super": "Lamborghini Gallardo",
+   "jdm": "Nissan 370Z",
+   "usa": "Tesla Model Y",
+   "euro": "BMW 3 Series",
+   "offroad": "Audi Q5",
+   "classic": "Fiat 500",
+   "ev": "GMC Hummer EV"
+  },
+  "398": {
+   "all": "Lexus ES",
+   "super": "BMW i8",
+   "jdm": "Toyota RAV4",
+   "usa": "Tesla Cybertruck",
+   "euro": "Audi Q5",
+   "offroad": "Jeep Wrangler",
+   "classic": "Volkswagen Golf",
+   "ev": "Ford Mustang Mach-E"
+  },
+  "399": {
+   "all": "Mazda RX-7",
+   "super": "Honda NSX",
+   "jdm": "Toyota Yaris",
+   "usa": "Jeep Wrangler",
+   "euro": "Renault Clio",
+   "offroad": "Volvo XC90",
+   "classic": "BMW 7 Series",
+   "ev": "Porsche Taycan"
+  }
+ }
+}

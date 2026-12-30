@@ -1,4 +1,4 @@
-name: Check the game
+name: Check CarClue and Mofi
 on:
   pull_request:
   push:
@@ -6,13 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
-  smoke:
+  browser-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
+    env:
+      HEADERS_FILE: "1"   # the test server applies _headers the way Netlify does
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: ./build.sh
-      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tests/smoke.js
+      - run: npm install --no-save playwright@1.63.0 axe-core@4 @playwright/test@1.63.0 && npx playwright install --with-deps chromium
+      # the suites launch the browser Playwright installed; CHROME_PATH overrides the hard-coded /usr/bin/google-chrome
+      - run: |
+          sed -i "s#executablePath: *'/usr/bin/google-chrome'#executablePath: process.env.CHROME_PATH || require('playwright').chromium.executablePath()#" tests/*.test.js
+      - run: mkdir -p results && node tests/smoke.js
+      - run: node tests/crawl.test.js _site
+      - run: node tests/carclue.test.js _site results/carclue.json
+      - run: node tests/mofi.test.js _site results/mofi.json
+      - run: node tests/security.test.js _site results/security.json
+      - run: node tests/mofi-damaged-save.test.js _site
+      - run: node tests/csp-mofi.test.js _site
+      # Category Selection V2 must leave days 0-36 exactly as the saved baseline (the page before V2)
+      - run: node tests/category-selection.test.js _site _site results/baseline-copy.json
+      # ChatGPT's two V3 specs, as written
+      - run: |
+          (node tests/serve.js _site 4173 &) && sleep 3 && export TEST_BASE_URL="$(cat results/test-base-url.txt)" && echo "serving $TEST_BASE_URL" && cd "tests/chatgpt specs" && npx playwright test --config playwright.config.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: test-results, path: results}
