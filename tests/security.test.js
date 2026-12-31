@@ -7,6 +7,7 @@ const {serve} = require('./server');
 const ROOT = path.resolve(process.argv[2] || '_site'), OUT = process.argv[3] || 'results/security.json', OLD = process.argv[4] && path.resolve(process.argv[4]);
 const PATCH = {'index.html': [['if(!openVs())start("daily");', 'window.__cc={get target(){return target},get guesses(){return guesses},get over(){return over},CARS,dayIdx,get S(){return S}};if(!openVs())start("daily");'], ["location.protocol==='https:'", "/^https?:$/.test(location.protocol)"]]};
 const PAYLOAD = '<img src=x onerror="window.__xss=(window.__xss||0)+1">';
+const TITLE_TAG = (fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<title>[^<]*<\/title>/) || ['<title>CarClue</title>'])[0]; // the page title, whatever it is in this build
 const headersOf = root => { const f = path.join(root, '_headers'); if (!fs.existsSync(f)) return {}; const out = {}; let on = false; for (const line of fs.readFileSync(f, 'utf8').split('\n')) { if (/^\S/.test(line)) on = line.trim() === '/*'; else if (on && line.includes(':')) { const i = line.indexOf(':'); out[line.slice(0, i).trim()] = line.slice(i + 1).trim(); } } return out; };
 (async () => {
   const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox']});
@@ -34,20 +35,20 @@ const headersOf = root => { const f = path.join(root, '_headers'); if (!fs.exist
 
   // 4. clickjacking: a page on another origin frames the game, with and without the _headers rules
   for (const [label, hdr] of [['withoutHeaders', {}], ['withHeaders', R.headersInFile]]) {
-    const beacon = {'index.html': [...PATCH['index.html'], ['<title>CarClue</title>', '<title>CarClue</title><script>if(window!==top)try{parent.postMessage("framed-ok","*")}catch(e){}</script>']]};
+    const beacon = {'index.html': [...PATCH['index.html'], [TITLE_TAG, TITLE_TAG + '<script>if(window!==top)try{parent.postMessage("framed-ok","*")}catch(e){}</script>']]};
     const {server, base} = await serve(ROOT, beacon, hdr); const {server: s2, base: b2} = await serve(path.join(__dirname), {});
     const c = await browser.newContext(); const p = await c.newPage(); await p.goto(b2 + 'frame-host.html?u=' + encodeURIComponent(base)); await p.waitForTimeout(2500);
     const framed = await p.evaluate(() => ({gameLoadedInsideFrame: window.__framed === true}));
     R['clickjacking_' + label] = {...framed, xFrameOptions: hdr['X-Frame-Options'] || null}; await c.close(); server.close(); s2.close();
   }
   // 5. service worker: scope, an update shows at once, Mofi offline fallback text
-  { let version = 'A'; const patch = {'index.html': [...PATCH['index.html'], ['<title>CarClue</title>', '<title>CarClue</title><meta name="build" content="' + 'VERSION_MARK' + '">']]};
+  { let version = 'A'; const patch = {'index.html': [...PATCH['index.html'], [TITLE_TAG, TITLE_TAG + '<meta name="build" content="' + 'VERSION_MARK' + '">']]};
     const http = require('http'), zlib = require('zlib'); // a server whose index switches version on demand
     const {server, base} = await serve(ROOT, patch); const c = await ctx(base); const p = await c.newPage(); await p.goto(base);
     const reg = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return {scope: r.scope, cachedMofiBeforeVisit: !!(await caches.match('mofi/index.html'))}; });
     await p.waitForTimeout(800);
     // simulate a new deploy: change the served index, reload online, the new copy must show (network first)
-    patch['index.html'][2] = ['<title>CarClue</title>', '<title>CarClue</title><meta name="build" content="B">'];
+    patch['index.html'][2] = [TITLE_TAG, TITLE_TAG + '<meta name="build" content="B">'];
     await p.reload({waitUntil: 'load'}); const seenB = await p.evaluate(() => (document.querySelector('meta[name=build]') || {}).content);
     await c.setOffline(true); await p.reload({waitUntil: 'load'}).catch(() => {}); const offlineBuild = await p.evaluate(() => (document.querySelector('meta[name=build]') || {}).content).catch(() => null);
     const p2 = await c.newPage(); let mofiOffline = 'no response'; try { await p2.goto(base + 'mofi/', {timeout: 8000}); mofiOffline = (await p2.textContent('body')).slice(0, 120); } catch (e) { mofiOffline = 'navigation failed: ' + e.message.slice(0, 50); }
